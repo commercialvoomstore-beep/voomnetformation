@@ -34,44 +34,50 @@ const FORMATIONS = [
     id: 'hebergement',
     title: 'Pôle Hébergement',
     icon: <BedDouble className="w-8 h-8" />,
-    description: 'Gestion des chambres, propreté et confort des résidents.',
-    longDescription: 'Formez-vous aux métiers de l\'étage. Garantissez le bien-être et le confort des clients tout au long de leur séjour grâce à un service impeccable.',
+    description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
+    longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
     image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
     roles: [
       {
         id: 'gouvernante',
         title: 'Gouvernante générale',
-        shortDesc: 'Responsable suprême de la propreté et du standing des étages.',
-        longDesc: 'Dirigez l\'équipe des valets et femmes de chambres, contrôlez la qualité des suites et gérez le linge et les stocks de l\'hôtel.',
+        shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
+        longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
         image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Organisation et supervision du service d'étage",
-          "Module 2 — Contrôle qualité et inspection",
-          "Module 3 — Gestion des stocks, du linge et des produits"
+          "Module 1 — Organisation et supervision du service d'étage : plannings, répartition des tâches et leadership d'équipe",
+          "Module 2 — Contrôle qualité et inspection des chambres et suites selon les standards 5 étoiles",
+          "Module 3 — Gestion des stocks, du linge, des produits d'entretien et des équipements",
+          "Module 4 — Protocoles d'hygiène, de sécurité et de confidentialité client",
+          "Module 5 — Relation avec la réception, la maintenance et les autres départements"
         ]
       },
       {
         id: 'valet-femme-chambre',
         title: 'Valet / Femme de chambre',
-        shortDesc: 'Les artisans de la propreté et du confort des chambres.',
-        longDesc: 'Maîtrisez les techniques rigoureuses de nettoyage et de mise en place des chambres et suites selon les standards 5 étoiles.',
+        shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
+        longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
         image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 4 — Techniques de nettoyage et remise en état",
-          "Module 5 — Normes d'hygiène, sécurité et protocoles",
-          "Module 6 — Organisation du travail quotidien et relation client"
+          "Module 1 — Techniques de nettoyage et de remise en état des chambres, suites et salles de bain",
+          "Module 2 — Normes d'hygiène, sécurité, HACCP et gestion des déchets",
+          "Module 3 — Mise en place du lit, linge, amenities et présentation finale selon les standards luxe",
+          "Module 4 — Organisation du travail quotidien, gestion du temps et relation client discrète",
+          "Module 5 — Prévention des accidents, signalement des dysfonctionnements et respect de la confidentialité"
         ]
       },
       {
         id: 'equipier-etage',
         title: 'Équipiers d\'étage / Agent sanitaire',
-        shortDesc: 'Garant de la propreté des grands espaces et de la désinfection.',
-        longDesc: 'Assurez l\'entretien des parties communes, la gestion des équipements lourds et l\'application stricte des protocoles sanitaires.',
+        shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
+        longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
         image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 7 — Entretien des parties communes et circulation",
-          "Module 8 — Hygiène sanitaire et gestion des déchets",
-          "Module 9 — Sécurité, maintenance de premier niveau"
+          "Module 1 — Entretien des parties communes, halls, couloirs, ascenseurs et circulations",
+          "Module 2 — Hygiène sanitaire, désinfection et gestion des déchets hospitaliers et hôteliers",
+          "Module 3 — Utilisation et entretien des équipements de nettoyage professionnels",
+          "Module 4 — Sécurité, prévention des risques et maintenance de premier niveau",
+          "Module 5 — Gestion des produits chimiques, EPI et respect des normes environnementales"
         ]
       }
     ]
@@ -80,43 +86,50 @@ const FORMATIONS = [
     id: 'restauration',
     title: 'Pôle Restauration',
     icon: <ChefHat className="w-8 h-8" />,
-    description: 'Maîtrisez l\'art culinaire et l\'excellence du service en salle.',
-    longDescription: 'Ce pôle regroupe les métiers de la cuisine et de la salle. De la création culinaire au service d\'exception, préparez-vous aux exigences des plus grands établissements.',
+    description: 'Maîtrisez l\'art culinaire, le service en salle et l\'accueil client pour exceller dans la restauration hôtelière et la haute gastronomie.',
+    longDescription: 'Ce pôle regroupe les métiers de la cuisine et de la salle, deux univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil et la gestion des réclamations, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe et immersion en entreprise pour vous préparer à intégrer les brigades et les salles des palaces et restaurants d\'exception.',
     image: 'https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg',
     roles: [
       {
         id: 'serveur-hotesse',
         title: 'Serveur / Hôtesse d\'accueil',
-        shortDesc: 'Le visage souriant et efficace du service client.',
-        longDesc: 'Maîtrisez les techniques de prise de commande, le port du plateau et l\'art du placement des clients avec élégance.',
+        shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
+        longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Accueil, réservations et placement",
-          "Module 2 — Service à table et prise de commande",
-          "Module 3 — Gestion des réclamations et de la caisse"
+          "Module 1 — Accueil, réservations, placement des clients et présentation de la carte",
+          "Module 2 — Service à table, techniques de débarrassage et règles de présentation",
+          "Module 3 — Prise de commande, transmission en cuisine et gestion du timing de service",
+          "Module 4 — Gestion des réclamations, du paiement et de la caisse",
+          "Module 5 — Relation client, langage du luxe et posture professionnelle"
         ]
       },
       {
         id: 'maitre-hotel',
         title: 'Maître d\'hôtel',
-        shortDesc: 'Superviseur de l\'accueil et du service en salle.',
-        longDesc: 'Accueillez la clientèle VIP, coordonnez le service des tables et veillez à l\'excellence de chaque détail pendant le service.',
+        shortDesc: 'Superviseur de l\'accueil et du service en salle, garant de l\'expérience client.',
+        longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
         image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 4 — Organisation et supervision du service en salle",
-          "Module 5 — Relation client et gestion des réclamations",
-          "Module 6 — Management de l'équipe et contrôle qualité"
+          "Module 1 — Organisation et supervision du service en salle : briefings, plannings et coordination",
+          "Module 2 — Relation client VIP, accueil personnalisé et gestion des attentes",
+          "Module 3 — Gestion des réclamations, conflits et situations exceptionnelles",
+          "Module 4 — Management de l'équipe de salle, motivation et évaluation",
+          "Module 5 — Contrôle qualité, standards de présentation et rentabilité du service"
         ]
       },
       {
         id: 'commis-cuisine',
         title: 'Commis de cuisine',
-        shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires.',
-        longDesc: 'Apprenez les bases fondamentales de la haute gastronomie. Vous assisterez les chefs de partie et préparerez les ingrédients avec précision.',
+        shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
+        longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
         image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 7 — Hygiène, HACCP et sécurité au poste",
-          "Module 8 — Mise en place et assistance au chef de partie"
+          "Module 1 — Hygiène alimentaire, HACCP et sécurité au poste de travail",
+          "Module 2 — Techniques de découpe, préparation et conservation des produits frais",
+          "Module 3 — Mise en place, organisation du poste et assistance au chef de partie",
+          "Module 4 — Cuissons de base, sauces fondamentales et dressage d'assiette",
+          "Module 5 — Gestion du temps, communication en brigade et respect des standards de qualité"
         ]
       }
     ]
@@ -125,44 +138,50 @@ const FORMATIONS = [
     id: 'reception',
     title: 'Pôle Réception / Réservation',
     icon: <Building2 className="w-8 h-8" />,
-    description: 'L\'art de l\'accueil, la conciergerie et la gestion des séjours.',
-    longDescription: 'De la réception chaleureuse à la gestion des requêtes VIP, devenez le visage de l\'établissement et assurez une expérience client fluide.',
+    description: 'Devenez l\'ambassadeur de l\'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d\'exception.',
+    longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la gestion des requêtes VIP, en passant par la réservation multicanal, la conciergerie, la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
     roles: [
       {
         id: 'receptionniste',
         title: 'Réceptionniste et Agent d\'accueil',
-        shortDesc: 'Le premier et le dernier sourire de l\'hôtel.',
-        longDesc: 'Maîtrisez les logiciels hôteliers, l\'accueil des clients internationaux, la gestion des réservations et la facturation.',
+        shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
+        longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Accueil, check-in/check-out et planning des chambres",
-          "Module 2 — Gestion des réservations et des canaux de distribution",
-          "Module 3 — Supervision de l'équipe et situations délicates"
+          "Module 1 — Accueil, check-in/check-out et gestion du planning des chambres",
+          "Module 2 — Maîtrise des logiciels hôteliers (PMS), distribution et gestion des réservations",
+          "Module 3 — Facturation, encaissement, devises et gestion des litiges",
+          "Module 4 — Communication internationale, accueil multiculturel et langage hôtelier",
+          "Module 5 — Supervision de l'équipe, situations délicates et coordination inter-services"
         ]
       },
       {
         id: 'audit-nuit',
         title: 'Audit de Nuit',
-        shortDesc: 'Clôture comptable et sécurité nocturne de l\'établissement.',
-        longDesc: 'Gérez la clôture journalière des comptes, assurez la sécurité des clients pendant la nuit et traitez les demandes nocturnes.',
+        shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
+        longDesc: 'L\'agent d\'audit de nuit assure la clôture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 4 — Clôture journalière et contrôle des transactions",
-          "Module 5 — Sécurité, veille et gestion des situations d'urgence de nuit",
-          "Module 6 — Rapports de nuit et transmission à l'équipe du matin"
+          "Module 1 — Clôture journalière, contrôle des transactions et rapports de nuit",
+          "Module 2 — Sécurité nocturne, veille, rondes et gestion des accès",
+          "Module 3 — Gestion des situations d'urgence, accidents et incidents nocturnes",
+          "Module 4 — Relation client nocturne, demandes tardives et réclamations",
+          "Module 5 — Transmission à l'équipe du matin et conformité administrative"
         ]
       },
       {
         id: 'concierge',
         title: 'Concierge et Responsable Client',
-        shortDesc: 'Le créateur d\'expériences sur-mesure pour les clients.',
-        longDesc: 'Répondez aux demandes les plus exigeantes (réservations, excursions, services exclusifs) avec un sens inné du service.',
+        shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
+        longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
         image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 7 — Service de conciergerie et recommandations",
-          "Module 8 — Gestion des bagages et services voiturier/transport",
-          "Module 9 — Expérience client globale et demandes spéciales"
+          "Module 1 — Service de conciergerie, recommandations personnalisées et réservations exclusives",
+          "Module 2 — Gestion des bagages, voiturier, transports et navettes",
+          "Module 3 — Expérience client globale, demandes spéciales et clientèle VIP",
+          "Module 4 — Connaissance de la destination, partenariats locaux et réseau de prestige",
+          "Module 5 — Communication, discrétion, gestion du stress et résolution de problèmes"
         ]
       }
     ]
@@ -171,34 +190,37 @@ const FORMATIONS = [
     id: 'langues',
     title: 'Pôle Langues & Communication',
     icon: <Globe2 className="w-8 h-8" />,
-    description: 'Maîtrisez l\'anglais hôtelier indispensable à l\'international.',
-    longDescription: 'Dans l\'hôtellerie de luxe et les standards internationaux, l\'anglais est la clé absolue. Ce pôle propose des programmes sur mesure pour tous les niveaux.',
+    description: 'Maîtrisez l\'anglais hôtelier et professionnel indispensable pour évoluer dans l\'hôtellerie internationale et la restauration de luxe.',
+    longDescription: 'Dans l\'hôtellerie de luxe et les standards internationaux, l\'anglais est la clé absolue de la carrière. Ce pôle propose des programmes sur mesure pour tous les niveaux, du renforcement des bases à la spécialisation dans le vocabulaire du tourisme, de l\'hospitalité, de la restauration et de la gestion hôtelière. Nos cours combinent grammaire, conversation, simulations professionnelles et préparation aux certifications reconnues pour vous donner confiance et fluidité face à une clientèle internationale.',
     image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
     roles: [
       {
         id: 'anglais-tourisme-hotellerie',
         title: 'Anglais Professionnel du Tourisme et de l\'Hôtellerie',
-        shortDesc: 'Programme intensif complet : des bases à la spécialisation hôtelière.',
-        longDesc: 'Idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée. Le parcours est divisé en 3 modules progressifs, allant de l\'acquisition des bases à la consolidation, jusqu\'à la spécialisation absolue dans le vocabulaire du tourisme et de l\'hospitalité.',
+        shortDesc: 'Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.',
+        longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois modules progressifs : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
         image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
           {
             name: "Module prérequis 1 — Bases de la langue anglaise",
             duration: "50 h",
             days: "7 jours",
-            organization: "6 jours × 7 h + 1 jour × 4 h"
+            organization: "6 jours × 7 h + 1 jour × 4 h",
+            content: "Grammaire fondamentale, vocabulaire courant, présentations, expressions de base et compréhension orale initiale."
           },
           {
             name: "Module prérequis 2 — Consolidation avant la spécialisation touristique",
             duration: "50 h",
             days: "7 jours",
-            organization: "6 jours × 7 h + 1 jour × 4 h"
+            organization: "6 jours × 7 h + 1 jour × 4 h",
+            content: "Communication professionnelle, conversations téléphoniques, rédaction de courriels et prise de parole en public."
           },
           {
             name: "Module de formation Niveau 3 — ANGLAIS DU TOURISME ET DE L'HÔTELLERIE",
             duration: "40 h",
             days: "6 jours",
-            organization: "4 jours × 6 h + 2 jours × 8 h"
+            organization: "4 jours × 6 h + 2 jours × 8 h",
+            content: "Vocabulaire spécialisé réception, restauration, hébergement et conciergerie ; simulations clients et préparation aux situations réelles."
           }
         ]
       }
