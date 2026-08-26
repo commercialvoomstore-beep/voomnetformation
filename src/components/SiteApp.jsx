@@ -81,7 +81,7 @@ const FORMATIONS = [
     icon: <ChefHat className="w-8 h-8" />,
     description: 'Maîtrisez l\'art culinaire et l\'excellence du service en salle.',
     longDescription: 'Ce pôle regroupe les métiers de la cuisine et de la salle. De la création culinaire au service d\'exception, préparez-vous aux exigences des plus grands établissements.',
-    image: 'https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg',
+    image: 'https://fr.wfp.org/sites/default/files/styles/max_width_600/public/images/news/WF11009093%2020240324_FRA_Paris_Chef-Abegan_WFP_Evelyn-Fey.jpg?itok=61x5UbH4',
     roles: [
       {
         id: 'serveur-hotesse',
@@ -214,7 +214,7 @@ const HeroSlider = ({ setCurrentPage }) => {
       title2: "de l'hospitalité",
       title3: "et de la restauration",
       subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
-      image: "https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg"
+      image: "https://fr.wfp.org/sites/default/files/styles/max_width_600/public/images/news/WF11009093%2020240324_FRA_Paris_Chef-Abegan_WFP_Evelyn-Fey.jpg?itok=61x5UbH4"
     },
     {
       title1: "Apprendre en classe,",
@@ -463,7 +463,7 @@ const Home = ({ setCurrentPage }) => (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg" 
+                src="https://fr.wfp.org/sites/default/files/styles/max_width_600/public/images/news/WF11009093%2020240324_FRA_Paris_Chef-Abegan_WFP_Evelyn-Fey.jpg?itok=61x5UbH4" 
                 alt="Gastronomie et Cuisine" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
