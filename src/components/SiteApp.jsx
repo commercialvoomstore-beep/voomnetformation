@@ -1,5 +1,5 @@
 import standardsMondiauxAsset from "@/assets/standards-mondiaux.png.asset.json";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   ChevronRight, 
   Menu, 
@@ -1175,9 +1175,12 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const renderPage = () => {
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    
+  }, [currentPage]);
+
+  const renderPage = () => {
+
     if (currentPage.startsWith('pole-')) {
       const poleId = currentPage.replace('pole-', '');
       const poleData = FORMATIONS.find(p => p.id === poleId);
