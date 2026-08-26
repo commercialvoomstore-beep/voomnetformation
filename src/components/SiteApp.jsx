@@ -1,3 +1,4 @@
+import standardsMondiauxAsset from "@/assets/standards-mondiaux.jpg.asset.json";
 import React, { useState } from 'react';
 import { 
   ChevronRight, 
@@ -548,7 +549,7 @@ const Home = ({ setCurrentPage }) => (
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg" 
+                src={standardsMondiauxAsset.url} 
                 alt="Chef en action et standards internationaux" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
