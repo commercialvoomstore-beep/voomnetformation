@@ -1,4 +1,4 @@
-import standardsMondiauxAsset from "@/assets/standards-mondiaux.jpg.asset.json";
+import standardsMondiauxAsset from "@/assets/standards-mondiaux.png.asset.json";
 import React, { useState } from 'react';
 import { 
   ChevronRight, 
