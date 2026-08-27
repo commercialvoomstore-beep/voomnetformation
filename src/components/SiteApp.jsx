@@ -1,4 +1,5 @@
-import standardsMondiauxAsset from "@/assets/standards-mondiaux.png.asset.json";
+import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
+import logoVoomnet from "@/assets/logo-voomnet.png";
 import React, { useEffect, useState } from 'react';
 import { 
   ChevronRight, 
@@ -320,7 +321,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           <div className="flex items-center cursor-pointer" onClick={() => setCurrentPage('home')}>
             <div className="flex-shrink-0 flex items-center bg-white p-1 rounded-xl">
               <img 
-                src="https://lh3.googleusercontent.com/TREDi3TKWMk5HFkDMZ2UObQoNVaixSCxRbhgLdijMvMEUXmEwgPeG0knFkAH3DBbErhieNNTHwdMoeDZ=w1904" 
+                src={logoVoomnet} 
                 alt="Logo VOOMNET Formation" 
                 className="h-10 md:h-14 w-auto object-contain"
               />
@@ -571,7 +572,7 @@ const Home = ({ setCurrentPage }) => (
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src={standardsMondiauxAsset.url} 
+                src={standardsMondiauxImg} 
                 alt="Chef en action et standards internationaux" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1137,7 +1138,7 @@ const Footer = () => (
         <div>
           <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
             <img 
-              src="https://lh3.googleusercontent.com/TREDi3TKWMk5HFkDMZ2UObQoNVaixSCxRbhgLdijMvMEUXmEwgPeG0knFkAH3DBbErhieNNTHwdMoeDZ=w1904" 
+              src={logoVoomnet} 
               alt="Logo VOOMNET Formation" 
               className="h-10 w-auto object-contain"
             />
