@@ -1156,12 +1156,20 @@ const Contact = () => {
                   </div>
                 </section>
 
+                {feedback && (
+                  <div className={`p-4 rounded-xl text-sm font-semibold ${feedback.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                    {feedback.text}
+                  </div>
+                )}
+
                 <button 
                   type="submit" 
-                  className="w-full bg-[#7C3AED] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6b21a8] transition-all uppercase tracking-wider shadow-xl"
+                  disabled={submitting}
+                  className="w-full bg-[#7C3AED] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6b21a8] transition-all uppercase tracking-wider shadow-xl disabled:opacity-60"
                 >
-                  Soumettre ma candidature
+                  {submitting ? 'Envoi en cours...' : 'Soumettre ma candidature'}
                 </button>
+
               </form>
             </div>
           </div>
