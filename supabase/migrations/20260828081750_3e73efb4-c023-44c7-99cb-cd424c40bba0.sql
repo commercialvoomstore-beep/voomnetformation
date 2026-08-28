@@ -1,0 +1,1 @@
+DELETE FROM public.candidatures WHERE email = 't@t.ci' AND nom = 'Test';

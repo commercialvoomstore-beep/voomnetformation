@@ -1,6 +1,8 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import React, { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+
 import { 
   ChevronRight, 
   Menu, 
@@ -977,10 +979,48 @@ const About = () => (
 );
 
 const Contact = () => {
-  const handleSubmit = (e) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Votre formulaire d'inscription a été soumis avec succès. Notre équipe vous contactera rapidement.");
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const get = (k) => String(fd.get(k) ?? '').trim();
+
+    const payload = {
+      nom: get('nom').slice(0, 100),
+      prenoms: get('prenoms').slice(0, 150),
+      date_naissance: get('date_naissance') || null,
+      lieu_naissance: get('lieu_naissance').slice(0, 120) || null,
+      nationalite: get('nationalite').slice(0, 80) || null,
+      sexe: get('sexe') || null,
+      adresse: get('adresse').slice(0, 200) || null,
+      ville: get('ville').slice(0, 100) || null,
+      email: get('email').slice(0, 255),
+      telephone: get('telephone').slice(0, 30),
+      telephone_secondaire: get('telephone_secondaire').slice(0, 30) || null,
+      specialisation: get('specialisation'),
+    };
+
+    if (!payload.nom || !payload.prenoms || !payload.email || !payload.telephone || !payload.specialisation) {
+      setFeedback({ type: 'error', text: 'Merci de remplir tous les champs obligatoires.' });
+      return;
+    }
+
+    setSubmitting(true);
+    setFeedback(null);
+    const { error } = await supabase.from('candidatures').insert(payload);
+    setSubmitting(false);
+
+    if (error) {
+      setFeedback({ type: 'error', text: "L'envoi a échoué. Merci de réessayer ou de nous contacter par WhatsApp." });
+      return;
+    }
+    form.reset();
+    setFeedback({ type: 'success', text: 'Votre candidature a bien été enregistrée. Notre équipe vous contactera rapidement.' });
   };
+
 
   return (
     <div className="animate-fade-in bg-slate-50 pb-20">
@@ -1048,23 +1088,23 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Nom de famille</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nom" />
+                      <input type="text" name="nom" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nom" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Prénom(s)</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Prénoms" />
+                      <input type="text" name="prenoms" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Prénoms" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Date de naissance</label>
-                      <input type="date" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" />
+                      <input type="date" name="date_naissance" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Lieu de naissance</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Lieu" />
+                      <input type="text" name="lieu_naissance" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Lieu" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Nationalité</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nationalité" />
+                      <input type="text" name="nationalite" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nationalité" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Sexe</label>
@@ -1082,23 +1122,23 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="sm:col-span-2">
                       <label className="block text-sm font-bold text-gray-700 mb-2">Adresse résidentielle</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Adresse" />
+                      <input type="text" name="adresse" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Adresse" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Ville / Commune</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Ville" />
+                      <input type="text" name="ville" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Ville" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Adresse e-mail</label>
-                      <input type="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Email" />
+                      <input type="email" name="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Email" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone principal</label>
-                      <input type="tel" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
+                      <input type="tel" name="telephone" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone secondaire</label>
-                      <input type="tel" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
+                      <input type="tel" name="telephone_secondaire" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
                     </div>
                   </div>
                 </section>
@@ -1116,12 +1156,20 @@ const Contact = () => {
                   </div>
                 </section>
 
+                {feedback && (
+                  <div className={`p-4 rounded-xl text-sm font-semibold ${feedback.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                    {feedback.text}
+                  </div>
+                )}
+
                 <button 
                   type="submit" 
-                  className="w-full bg-[#7C3AED] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6b21a8] transition-all uppercase tracking-wider shadow-xl"
+                  disabled={submitting}
+                  className="w-full bg-[#7C3AED] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#6b21a8] transition-all uppercase tracking-wider shadow-xl disabled:opacity-60"
                 >
-                  Soumettre ma candidature
+                  {submitting ? 'Envoi en cours...' : 'Soumettre ma candidature'}
                 </button>
+
               </form>
             </div>
           </div>
