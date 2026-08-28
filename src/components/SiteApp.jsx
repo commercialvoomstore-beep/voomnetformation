@@ -977,10 +977,48 @@ const About = () => (
 );
 
 const Contact = () => {
-  const handleSubmit = (e) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Votre formulaire d'inscription a été soumis avec succès. Notre équipe vous contactera rapidement.");
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const get = (k) => String(fd.get(k) ?? '').trim();
+
+    const payload = {
+      nom: get('nom').slice(0, 100),
+      prenoms: get('prenoms').slice(0, 150),
+      date_naissance: get('date_naissance') || null,
+      lieu_naissance: get('lieu_naissance').slice(0, 120) || null,
+      nationalite: get('nationalite').slice(0, 80) || null,
+      sexe: get('sexe') || null,
+      adresse: get('adresse').slice(0, 200) || null,
+      ville: get('ville').slice(0, 100) || null,
+      email: get('email').slice(0, 255),
+      telephone: get('telephone').slice(0, 30),
+      telephone_secondaire: get('telephone_secondaire').slice(0, 30) || null,
+      specialisation: get('specialisation'),
+    };
+
+    if (!payload.nom || !payload.prenoms || !payload.email || !payload.telephone || !payload.specialisation) {
+      setFeedback({ type: 'error', text: 'Merci de remplir tous les champs obligatoires.' });
+      return;
+    }
+
+    setSubmitting(true);
+    setFeedback(null);
+    const { error } = await supabase.from('candidatures').insert(payload);
+    setSubmitting(false);
+
+    if (error) {
+      setFeedback({ type: 'error', text: "L'envoi a échoué. Merci de réessayer ou de nous contacter par WhatsApp." });
+      return;
+    }
+    form.reset();
+    setFeedback({ type: 'success', text: 'Votre candidature a bien été enregistrée. Notre équipe vous contactera rapidement.' });
   };
+
 
   return (
     <div className="animate-fade-in bg-slate-50 pb-20">
