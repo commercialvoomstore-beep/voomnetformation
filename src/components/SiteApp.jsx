@@ -1086,23 +1086,23 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Nom de famille</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nom" />
+                      <input type="text" name="nom" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nom" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Prénom(s)</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Prénoms" />
+                      <input type="text" name="prenoms" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Prénoms" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Date de naissance</label>
-                      <input type="date" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" />
+                      <input type="date" name="date_naissance" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Lieu de naissance</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Lieu" />
+                      <input type="text" name="lieu_naissance" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Lieu" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Nationalité</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nationalité" />
+                      <input type="text" name="nationalite" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nationalité" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Sexe</label>
@@ -1120,23 +1120,23 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="sm:col-span-2">
                       <label className="block text-sm font-bold text-gray-700 mb-2">Adresse résidentielle</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Adresse" />
+                      <input type="text" name="adresse" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Adresse" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Ville / Commune</label>
-                      <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Ville" />
+                      <input type="text" name="ville" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Ville" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Adresse e-mail</label>
-                      <input type="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Email" />
+                      <input type="email" name="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Email" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone principal</label>
-                      <input type="tel" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
+                      <input type="tel" name="telephone" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone secondaire</label>
-                      <input type="tel" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
+                      <input type="tel" name="telephone_secondaire" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
                     </div>
                   </div>
                 </section>
