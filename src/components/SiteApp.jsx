@@ -1,6 +1,8 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import React, { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+
 import { 
   ChevronRight, 
   Menu, 
