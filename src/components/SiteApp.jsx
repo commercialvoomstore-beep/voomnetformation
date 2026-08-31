@@ -1041,6 +1041,7 @@ const Contact = () => {
       email: get('email').slice(0, 255),
       telephone: get('telephone').slice(0, 30),
       telephone_secondaire: get('telephone_secondaire').slice(0, 30) || null,
+      niveau_etude: get('niveau_etude').slice(0, 100) || null,
       specialisation: get('specialisation'),
     };
 
@@ -1184,9 +1185,33 @@ const Contact = () => {
                   </div>
                 </section>
 
-                {/* 3. Choix de la Spécialisation */}
+                {/* 3. Niveau d'études */}
                 <section>
-                  <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">3. Choix de la Spécialisation</h3>
+                  <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">3. Niveau d'études</h3>
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="sm:col-span-2">
+                      <label className="block text-sm font-bold text-gray-700 mb-2">Dernier niveau d'études atteint</label>
+                      <select name="niveau_etude" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
+                        <option value="" disabled>Sélectionnez votre niveau</option>
+                        <option value="Aucun / Non scolarisé">Aucun / Non scolarisé</option>
+                        <option value="Primaire">Primaire</option>
+                        <option value="Collège (BEPC)">Collège (BEPC)</option>
+                        <option value="Lycée (Seconde / Première)">Lycée (Seconde / Première)</option>
+                        <option value="Baccalauréat">Baccalauréat</option>
+                        <option value="BTS / DUT (Bac+2)">BTS / DUT (Bac+2)</option>
+                        <option value="Licence (Bac+3)">Licence (Bac+3)</option>
+                        <option value="Master (Bac+5)">Master (Bac+5)</option>
+                        <option value="Doctorat">Doctorat</option>
+                        <option value="Formation professionnelle / CAP">Formation professionnelle / CAP</option>
+                        <option value="Autre">Autre</option>
+                      </select>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 4. Choix de la Spécialisation */}
+                <section>
+                  <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
                     {FORMATIONS.map((pole) => (
                       <label key={pole.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
