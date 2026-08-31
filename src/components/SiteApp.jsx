@@ -142,11 +142,9 @@ const FORMATIONS = [
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Accueil, check-in/check-out et gestion du planning des chambres",
-          "Module 2 — Maîtrise des logiciels hôteliers (PMS), distribution et gestion des réservations",
-          "Module 3 — Facturation, encaissement, devises et gestion des litiges",
-          "Module 4 — Communication internationale, accueil multiculturel et langage hôtelier",
-          "Module 5 — Supervision de l'équipe, situations délicates et coordination inter-services"
+          "Module 1 — Accueil, check-in/check-out et planning des chambres",
+          "Module 2 — Gestion des réservations et des canaux de distribution",
+          "Module 3 — Supervision de l'équipe et situations délicates"
         ]
       },
       {
@@ -156,11 +154,9 @@ const FORMATIONS = [
         longDesc: 'L\'agent d\'audit de nuit assure la clôture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Clôture journalière, contrôle des transactions et rapports de nuit",
-          "Module 2 — Sécurité nocturne, veille, rondes et gestion des accès",
-          "Module 3 — Gestion des situations d'urgence, accidents et incidents nocturnes",
-          "Module 4 — Relation client nocturne, demandes tardives et réclamations",
-          "Module 5 — Transmission à l'équipe du matin et conformité administrative"
+          "Module 1 — Clôture journalière et contrôle des transactions",
+          "Module 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
+          "Module 3 — Rapports de nuit et transmission à l'équipe du matin"
         ]
       },
       {
@@ -170,11 +166,9 @@ const FORMATIONS = [
         longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
         image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Service de conciergerie, recommandations personnalisées et réservations exclusives",
-          "Module 2 — Gestion des bagages, voiturier, transports et navettes",
-          "Module 3 — Expérience client globale, demandes spéciales et clientèle VIP",
-          "Module 4 — Connaissance de la destination, partenariats locaux et réseau de prestige",
-          "Module 5 — Communication, discrétion, gestion du stress et résolution de problèmes"
+          "Module 1 — Service de conciergerie et recommandations",
+          "Module 2 — Gestion des bagages et services voiturier/transport",
+          "Module 3 — Expérience client globale et demandes spéciales"
         ]
       }
     ]
