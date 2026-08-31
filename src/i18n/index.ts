@@ -50,6 +50,12 @@ const COUNTRY_LANG: Record<string, LangCode> = {
   // Arabic
   SA: "ar", AE: "ar", QA: "ar", KW: "ar", BH: "ar", OM: "ar", EG: "ar", JO: "ar",
   LB: "ar", IQ: "ar", SY: "ar", YE: "ar", LY: "ar", SD: "ar", PS: "ar",
+  // Chinese
+  CN: "zh", TW: "zh", HK: "zh", MO: "zh", SG: "zh",
+  // Hindi / Bengali / Urdu
+  IN: "hi", BD: "bn", PK: "ur",
+  // Russian
+  RU: "ru", BY: "ru", KZ: "ru", KG: "ru", TJ: "ru", UZ: "ru", AM: "ru", AZ: "ru", MD: "ru",
 };
 
 export function langFromCountry(country?: string | null): LangCode {
