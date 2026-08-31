@@ -1198,11 +1198,30 @@ const Contact = () => {
   );
 };
 
+const COUNTRIES = [
+  { name: "Côte d'Ivoire", flag: "🇨🇮", code: "CI" },
+  { name: "Bénin", flag: "🇧🇯", code: "BJ" },
+  { name: "Burkina Faso", flag: "🇧🇫", code: "BF" },
+  { name: "Cap-Vert", flag: "🇨🇻", code: "CV" },
+  { name: "Gambie", flag: "🇬🇲", code: "GM" },
+  { name: "Ghana", flag: "🇬🇭", code: "GH" },
+  { name: "Guinée", flag: "🇬🇳", code: "GN" },
+  { name: "Guinée-Bissau", flag: "🇬🇼", code: "GW" },
+  { name: "Liberia", flag: "🇱🇷", code: "LR" },
+  { name: "Mali", flag: "🇲🇱", code: "ML" },
+  { name: "Mauritanie", flag: "🇲🇷", code: "MR" },
+  { name: "Niger", flag: "🇳🇪", code: "NE" },
+  { name: "Nigeria", flag: "🇳🇬", code: "NG" },
+  { name: "Sénégal", flag: "🇸🇳", code: "SN" },
+  { name: "Sierra Leone", flag: "🇸🇱", code: "SL" },
+  { name: "Togo", flag: "🇹🇬", code: "TG" },
+];
+
 const Footer = () => (
   <footer className="bg-[#021d42] text-gray-400 py-16 border-t-4 border-[#7C3AED]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-12">
-        <div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="lg:col-span-1">
           <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
             <img 
               src={logoVoomnet} 
@@ -1231,7 +1250,37 @@ const Footer = () => (
           <p className="text-sm text-gray-400 mb-2">Cocody Angré, Abidjan, Côte d'Ivoire</p>
           <p className="text-sm text-gray-400 font-bold">+225 05 01 69 02 02</p>
         </div>
+        <div>
+          <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Admissions ouvertes</h4>
+          <p className="text-sm text-gray-400 leading-relaxed">
+            Candidatures ouvertes dans toute l'Afrique de l'Ouest et au-delà. Rejoignez l'excellence hôtelière internationale dès aujourd'hui.
+          </p>
+        </div>
       </div>
+
+      <div className="mt-12 pt-10 border-t border-slate-800">
+        <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>
+          Pays desservis
+        </h4>
+        <div className="flex flex-wrap gap-3">
+          {COUNTRIES.map((country) => (
+            <span
+              key={country.code}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800/60 border border-slate-700/60 text-sm text-gray-300 hover:bg-slate-700/80 hover:text-white hover:border-[#7C3AED]/50 transition-colors"
+              title={country.name}
+            >
+              <span className="text-base leading-none" aria-hidden="true" data-no-translate>
+                {country.flag}
+              </span>
+              <span>{country.name}</span>
+            </span>
+          ))}
+        </div>
+        <p className="mt-5 text-xs text-gray-500">
+          Notre site est accessible et référencé pour les moteurs de recherche de chacun de ces pays afin de faciliter votre inscription.
+        </p>
+      </div>
+
       <div className="mt-16 pt-8 border-t border-slate-800 text-center text-sm text-gray-500">
         &copy; {new Date().getFullYear()} VOOMNET FORMATION. Tous droits réservés.
       </div>
