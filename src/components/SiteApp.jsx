@@ -2,6 +2,7 @@ import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 
 import { 
   ChevronRight, 
@@ -395,6 +396,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             </button>
             
             <div className="flex items-center h-full ml-2 lg:ml-4 gap-3 lg:gap-6">
+              <LanguageSwitcher />
               <a href="tel:+2250501690202" className="hidden lg:flex items-center text-[#032b5f] hover:text-[#7C3AED] transition-colors font-bold whitespace-nowrap">
                 <Phone className="w-5 h-5 mr-1.5 text-[#7C3AED]" />
                 <span className="text-sm">+225 05 01 69 02 02</span>
@@ -408,7 +410,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             </div>
           </div>
 
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <LanguageSwitcher />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-[#032b5f] hover:text-[#7C3AED] p-2 rounded-xl"
@@ -1221,6 +1224,16 @@ const Footer = () => (
 );
 
 export default function App() {
+  return (
+    <LanguageProvider>
+      <Translated>
+        <SiteContent />
+      </Translated>
+    </LanguageProvider>
+  );
+}
+
+function SiteContent() {
   const [currentPage, setCurrentPage] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 

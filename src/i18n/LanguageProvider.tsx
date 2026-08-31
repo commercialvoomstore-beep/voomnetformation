@@ -1,0 +1,224 @@
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  DICTIONARIES,
+  LANGUAGES,
+  STORAGE_KEY,
+  langFromBrowser,
+  langFromCountry,
+  type LangCode,
+} from "./index";
+import { detectCountry } from "./geo.functions";
+
+type Ctx = {
+  lang: LangCode;
+  setLang: (l: LangCode) => void;
+  t: (s: string) => string;
+  dir: "ltr" | "rtl";
+};
+
+const LanguageContext = createContext<Ctx>({
+  lang: "fr",
+  setLang: () => {},
+  t: (s) => s,
+  dir: "ltr",
+});
+
+export const useLanguage = () => useContext(LanguageContext);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<LangCode>("fr");
+
+  useEffect(() => {
+    let cancelled = false;
+    const stored = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
+    if (stored && LANGUAGES.some((l) => l.code === stored)) {
+      setLangState(stored as LangCode);
+      return;
+    }
+    (async () => {
+      let next: LangCode | null = null;
+      try {
+        const res = await detectCountry();
+        if (res?.country) next = langFromCountry(res.country);
+      } catch {
+        /* ignore */
+      }
+      if (!next) next = langFromBrowser();
+      if (!cancelled && next) setLangState(next);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const setLang = (l: LangCode) => {
+    setLangState(l);
+    try {
+      localStorage.setItem(STORAGE_KEY, l);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const dir = LANGUAGES.find((l) => l.code === lang)?.dir ?? "ltr";
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+  }, [lang, dir]);
+
+  const t = useMemo(() => {
+    if (lang === "fr") return (s: string) => s;
+    const dict = DICTIONARIES[lang as Exclude<LangCode, "fr">] ?? {};
+    return (s: string) => {
+      const key = s.trim();
+      if (!key) return s;
+      const hit = dict[key];
+      if (!hit) return s;
+      // preserve surrounding whitespace
+      const [, pre = "", , post = ""] = s.match(/^(\s*)([\s\S]*?)(\s*)$/) ?? [];
+      return pre + hit + post;
+    };
+  }, [lang]);
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, t, dir }}>{children}</LanguageContext.Provider>
+  );
+}
+
+const ATTRS = ["placeholder", "title", "alt", "aria-label"];
+
+/**
+ * Translates the rendered DOM inside its wrapper, including text produced by
+ * deeply nested components. Originals are memorised so switching back works.
+ */
+export function Translated({ children }: { children: ReactNode }) {
+  const { t, lang } = useLanguage();
+  const ref = React.useRef<HTMLDivElement | null>(null);
+  const textStore = React.useRef(new WeakMap<Text, string>());
+  const attrStore = React.useRef(new WeakMap<Element, Record<string, string>>());
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+
+    const originalText = textStore.current;
+    const originalAttr = attrStore.current;
+
+    const applyText = (node: Text) => {
+      const original = originalText.get(node) ?? node.nodeValue ?? "";
+      if (!originalText.has(node)) originalText.set(node, original);
+      const next = lang === "fr" ? original : t(original);
+      if (node.nodeValue !== next) node.nodeValue = next;
+    };
+
+    const applyAttrs = (el: Element) => {
+      let store = originalAttr.get(el);
+      if (!store) {
+        store = {};
+        for (const a of ATTRS) {
+          const v = el.getAttribute(a);
+          if (v) store[a] = v;
+        }
+        originalAttr.set(el, store);
+      }
+      for (const [a, original] of Object.entries(store)) {
+        const next = lang === "fr" ? original : t(original);
+        if (el.getAttribute(a) !== next) el.setAttribute(a, next);
+      }
+    };
+
+    const walk = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        applyText(node as Text);
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const el = node as Element;
+      if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      applyAttrs(el);
+      el.childNodes.forEach(walk);
+    };
+
+    walk(root);
+
+    const observer = new MutationObserver((records) => {
+      observer.disconnect();
+      for (const r of records) {
+        if (r.type === "characterData" && r.target.nodeType === Node.TEXT_NODE) {
+          originalText.delete(r.target as Text);
+          applyText(r.target as Text);
+        }
+        r.addedNodes.forEach(walk);
+      }
+      observer.observe(root, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ATTRS,
+      });
+    });
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTRS,
+    });
+
+    return () => observer.disconnect();
+  }, [lang, t]);
+
+  return <div ref={ref}>{children}</div>;
+}
+
+export function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0]!;
+
+  return (
+    <div className={`relative ${className}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
+      >
+        <span>{current.flag}</span>
+        <span className="hidden sm:inline">{current.label}</span>
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50">
+            {LANGUAGES.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                onClick={() => {
+                  setLang(l.code);
+                  setOpen(false);
+                }}
+                className={`w-full text-left px-4 py-2 text-sm flex items-center gap-3 hover:bg-slate-50 ${
+                  l.code === lang ? "text-[#7C3AED] font-bold" : "text-gray-700"
+                }`}
+              >
+                <span>{l.flag}</span>
+                {l.label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
