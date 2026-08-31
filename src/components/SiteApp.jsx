@@ -323,11 +323,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center uppercase text-[13px] tracking-[0.12em] font-semibold transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[3px] after:rounded-full after:bg-[#7C3AED] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center uppercase text-[12px] tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
-        ? 'text-[#7C3AED] after:scale-x-100'
-        : 'text-[#032b5f] hover:text-[#7C3AED] after:scale-x-0 hover:after:scale-x-100'
+        ? 'text-[#032b5f] after:scale-x-100'
+        : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
     }`;
+
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
