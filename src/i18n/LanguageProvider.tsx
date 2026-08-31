@@ -160,10 +160,10 @@ export function Translated({ children }: { children: ReactNode }) {
         applyText(node as Text);
         return;
       }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      const el = node as Element;
-      if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
-      applyAttrs(el);
+       if (node.nodeType !== Node.ELEMENT_NODE) return;
+       const el = node as Element;
+       if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.hasAttribute("data-no-translate")) return;
+       applyAttrs(el);
       el.childNodes.forEach(walk);
     };
 
@@ -220,13 +220,14 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0]!;
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} data-no-translate>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
+        aria-label={`Langue : ${current.code.toUpperCase()} ${current.label}`}
       >
-        <span>{current.flag}</span>
+        <span aria-hidden="true">{current.flag}</span>
         <span className="uppercase">{current.code}</span>
         <span className="hidden sm:inline">{current.label}</span>
       </button>
