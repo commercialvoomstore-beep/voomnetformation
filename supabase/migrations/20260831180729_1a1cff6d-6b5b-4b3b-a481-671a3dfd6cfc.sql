@@ -1,0 +1,1 @@
+ALTER TABLE public.candidatures ADD COLUMN IF NOT EXISTS niveau_etude text;

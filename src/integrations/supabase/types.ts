@@ -23,6 +23,7 @@ export type Database = {
           id: string
           lieu_naissance: string | null
           nationalite: string | null
+          niveau_etude: string | null
           nom: string
           prenoms: string
           sexe: string | null
@@ -40,6 +41,7 @@ export type Database = {
           id?: string
           lieu_naissance?: string | null
           nationalite?: string | null
+          niveau_etude?: string | null
           nom: string
           prenoms: string
           sexe?: string | null
@@ -57,6 +59,7 @@ export type Database = {
           id?: string
           lieu_naissance?: string | null
           nationalite?: string | null
+          niveau_etude?: string | null
           nom?: string
           prenoms?: string
           sexe?: string | null
