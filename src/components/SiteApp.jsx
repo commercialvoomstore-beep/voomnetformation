@@ -1259,6 +1259,9 @@ const Footer = () => (
       </div>
 
       <div className="mt-12 pt-10 border-t border-slate-800">
+        <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>
+          Pays desservis
+        </h4>
         <div className="flex flex-wrap gap-3">
           {COUNTRIES.map((country) => (
             <span
