@@ -339,6 +339,7 @@ function AdminDashboard() {
                 ["Date de naissance", selected.date_naissance],
                 ["Lieu de naissance", selected.lieu_naissance],
                 ["Nationalité", selected.nationalite],
+                ["Niveau d'études", selected.niveau_etude],
                 ["Sexe", selected.sexe === "M" ? "Masculin" : selected.sexe === "F" ? "Féminin" : null],
                 ["Adresse", selected.adresse],
                 ["Ville", selected.ville],
