@@ -1041,6 +1041,7 @@ const Contact = () => {
       email: get('email').slice(0, 255),
       telephone: get('telephone').slice(0, 30),
       telephone_secondaire: get('telephone_secondaire').slice(0, 30) || null,
+      niveau_etude: get('niveau_etude').slice(0, 100) || null,
       specialisation: get('specialisation'),
     };
 
