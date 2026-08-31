@@ -227,6 +227,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
       >
         <span>{current.flag}</span>
+        <span className="uppercase">{current.code}</span>
         <span className="hidden sm:inline">{current.label}</span>
       </button>
       {open && (
@@ -246,7 +247,8 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
                 }`}
               >
                 <span>{l.flag}</span>
-                {l.label}
+                <span className="uppercase">{l.code}</span>
+                <span>{l.label}</span>
               </button>
             ))}
           </div>
