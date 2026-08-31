@@ -264,7 +264,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
           }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#032b5f] via-[#032b5f]/85 to-[#032b5f]/40 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#02203f] via-[#032b5f]/88 to-[#032b5f]/35 z-10"></div>
           <div 
             className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
             style={{ 
@@ -277,35 +277,43 @@ const HeroSlider = ({ setCurrentPage }) => {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
         <div className="max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6" style={{ fontFamily: "'Butler', serif" }}>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="h-px w-12 bg-[#C9A44C]"></span>
+            <span className="text-[#C9A44C] text-[11px] uppercase tracking-[0.42em] font-medium">
+              Institut d'Excellence — Hôtellerie &amp; Restauration
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8">
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
-            <span className="block text-amber-400">
+            <span className="block italic text-[#C9A44C]">
               {slides[currentSlide].title3}
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-white/80 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6">
             {slides[currentSlide].subtitle}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
             <button 
               onClick={() => setCurrentPage('contact')}
-              className="bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-all flex items-center justify-center uppercase text-sm tracking-wider shadow-xl transform hover:-translate-y-1 duration-300"
+              className="bg-[#C9A44C] text-[#032b5f] px-10 py-5 font-semibold hover:bg-[#dbb85f] transition-all flex items-center justify-center uppercase text-[11px] tracking-[0.22em] shadow-xl"
             >
               Je candidate maintenant
-              <ChevronRight className="ml-2 w-5 h-5" />
+              <ChevronRight className="ml-2 w-4 h-4" />
             </button>
             <button 
               onClick={() => setCurrentPage('formations')}
-              className="border-2 border-white/40 bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#032b5f] transition-all uppercase text-sm tracking-wider text-center shadow-lg"
+              className="border border-white/40 text-white px-10 py-5 font-semibold hover:bg-white hover:text-[#032b5f] transition-all uppercase text-[11px] tracking-[0.22em] text-center backdrop-blur-sm"
             >
               Explorer nos formations
             </button>
           </div>
         </div>
       </div>
+
     </div>
   );
 };
@@ -315,36 +323,37 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center uppercase text-[13px] tracking-[0.12em] font-semibold transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[3px] after:rounded-full after:bg-[#7C3AED] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center uppercase text-[12px] tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
-        ? 'text-[#7C3AED] after:scale-x-100'
-        : 'text-[#032b5f] hover:text-[#7C3AED] after:scale-x-0 hover:after:scale-x-100'
+        ? 'text-[#032b5f] after:scale-x-100'
+        : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
     }`;
+
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Bandeau supérieur */}
-      <div className="hidden md:block bg-[#032b5f] text-white/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-9 text-[12px] tracking-wide">
-            <div className="flex items-center gap-6">
-              <span className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#c4a3ff]" />
-                +225 05 01 69 02 02
-              </span>
-              <span className="hidden lg:flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#c4a3ff]" />
-                contact@voomnetformation.ci
-              </span>
-            </div>
-            <span className="hidden lg:inline uppercase tracking-[0.2em] text-white/70">
-              Institut d'Excellence — Hôtellerie &amp; Restauration
-            </span>
-          </div>
-        </div>
-      </div>
+       <div className="hidden md:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="flex items-center justify-between h-9 text-[11px] tracking-[0.1em]">
+             <div className="flex items-center gap-6">
+               <span className="flex items-center gap-2">
+                 <Phone className="w-3.5 h-3.5 text-[#C9A44C]" />
+                 +225 05 01 69 02 02
+               </span>
+               <span className="hidden lg:flex items-center gap-2">
+                 <Mail className="w-3.5 h-3.5 text-[#C9A44C]" />
+                 contact@voomnetformation.ci
+               </span>
+             </div>
+             <span className="hidden lg:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
+               Institut d'Excellence — Hôtellerie &amp; Restauration
+             </span>
+           </div>
+         </div>
+       </div>
 
-      <div className="bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
+       <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-[72px] md:h-[84px]">
             <div className="flex items-center cursor-pointer mr-6 md:mr-12" onClick={() => setCurrentPage('home')}>
@@ -354,15 +363,15 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   alt="Logo VOOMNET Formation"
                   className="h-10 md:h-12 w-auto object-contain"
                 />
-                <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-gray-200 text-base md:text-xl font-black uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Butler', serif" }}>
-                  <span className="flex items-center">
-                    <span className="text-[#032b5f]">Voomnet</span>
-                    <span className="text-[#7C3AED] ml-1.5">Formation</span>
-                  </span>
-                  <span className="hidden md:block mt-1 text-[9px] font-semibold tracking-[0.28em] text-gray-400 uppercase" style={{ fontFamily: 'inherit' }}>
-                    Hôtellerie &amp; Restauration
-                  </span>
-                </span>
+                 <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-[#C9A44C]/60 text-base md:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                   <span className="flex items-center">
+                     <span className="text-[#032b5f]">Voomnet</span>
+                     <span className="text-[#C9A44C] ml-1.5">Formation</span>
+                   </span>
+                   <span className="hidden md:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
+                     Hôtellerie &amp; Restauration
+                   </span>
+                 </span>
               </div>
             </div>
 
@@ -426,15 +435,15 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-              <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-gray-200">
-                <LanguageSwitcher />
-                <button
-                  onClick={() => setCurrentPage('contact')}
-                  className="bg-[#7C3AED] text-white px-5 lg:px-7 py-2.5 rounded-full font-bold hover:bg-[#6b21a8] hover:shadow-[0_8px_20px_rgba(124,58,237,0.35)] hover:-translate-y-0.5 transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.14em] shadow-md whitespace-nowrap"
-                >
-                  S'inscrire
-                </button>
-              </div>
+               <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-[#032b5f]/10">
+                 <LanguageSwitcher />
+                 <button
+                   onClick={() => setCurrentPage('contact')}
+                   className="bg-[#032b5f] text-white px-5 lg:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.16em] whitespace-nowrap"
+                 >
+                   S'inscrire
+                 </button>
+               </div>
             </div>
 
             <div className="md:hidden flex items-center gap-2">
@@ -513,7 +522,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Immersion & Savoir-faire</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>L'excellence en images</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
 
         <div className="space-y-20">
@@ -645,19 +654,19 @@ const Home = ({ setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">5</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">5</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Pôles d'expertise</div>
           </div>
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">2</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">2</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Certifications internationales</div>
           </div>
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">50+</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">50+</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Hôtels Partenaires</div>
           </div>
           <div className="p-4">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">6</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">6</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Mois de stage garantis</div>
           </div>
         </div>
@@ -670,7 +679,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 5 pôles d'excellence</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -707,7 +716,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Témoignages</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Ce que disent nos diplômés</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -730,7 +739,7 @@ const Home = ({ setCurrentPage }) => (
           ].map((item, idx) => (
             <div key={idx} className="bg-slate-50 p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
               <div>
-                <div className="flex text-amber-400 mb-4">
+                <div className="flex text-[#C9A44C] mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 fill-current" />
                   ))}
@@ -753,7 +762,7 @@ const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Nos Pôles de Formation</h1>
-      <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
         Choisissez votre voie parmi nos 5 pôles spécialisés pour bâtir une carrière d'exception.
       </p>
@@ -795,7 +804,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
-          className="inline-flex items-center text-white hover:text-amber-400 transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
+          className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
@@ -845,13 +854,13 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
           onClick={() => setCurrentPage(`pole-${pole.id}`)}
-          className="inline-flex items-center text-white hover:text-amber-400 transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
+          className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour au {pole.title}
         </button>
         
         <div className="max-w-2xl">
-          <span className="bg-amber-400 text-slate-900 font-bold px-3 py-1 rounded-md text-xs uppercase tracking-widest mb-4 inline-block">
+          <span className="bg-[#C9A44C] text-slate-900 font-bold px-3 py-1 rounded-md text-xs uppercase tracking-widest mb-4 inline-block">
             Formation Professionnelle
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-6 leading-tight" style={{ fontFamily: "'Butler', serif" }}>{metier.title}</h1>
@@ -894,7 +903,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                     ) : (
                       <li key={i} className="bg-white p-5 rounded-xl shadow-sm border border-violet-100 flex flex-col">
                         <div className="font-bold text-[#032b5f] mb-3 text-base md:text-lg flex items-start">
-                          <ChevronRight className="w-5 h-5 text-amber-500 mr-2 shrink-0 mt-0.5" />
+                          <ChevronRight className="w-5 h-5 text-[#B08D2F] mr-2 shrink-0 mt-0.5" />
                           {mod.name}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 md:ml-7">
@@ -921,7 +930,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
           <section className="bg-[#032b5f] text-white p-8 md:p-10 rounded-2xl shadow-xl relative overflow-hidden">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
-              <Award className="w-7 h-7 text-amber-400 mr-3" />
+              <Award className="w-7 h-7 text-[#C9A44C] mr-3" />
               Les avantages de cette formation
             </h2>
             <ul className="space-y-4">
@@ -932,7 +941,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 "Accompagnement personnalisé pour l'insertion professionnelle"
               ].map((avantage, idx) => (
                 <li key={idx} className="flex items-start">
-                  <CheckCircle2 className="w-6 h-6 text-amber-400 mr-3 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-[#C9A44C] mr-3 flex-shrink-0 mt-0.5" />
                   <span className="text-gray-100 text-lg">{avantage}</span>
                 </li>
               ))}
@@ -981,7 +990,7 @@ const About = () => (
   <div className="animate-fade-in bg-white pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET</h1>
-      <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
         L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe.
       </p>
@@ -1058,7 +1067,7 @@ const Contact = () => {
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
-        <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto">
           FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION
         </p>
@@ -1097,14 +1106,14 @@ const Contact = () => {
             
             <div className="bg-[#032b5f] p-8 rounded-2xl shadow-xl text-white">
               <h3 className="text-xl font-extrabold mb-4 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
-                <Award className="w-6 h-6 text-amber-400 mr-3" />
+                <Award className="w-6 h-6 text-[#C9A44C] mr-3" />
                 Pièces à Joindre au Dossier
               </h3>
               <ul className="space-y-3 text-sm text-gray-200">
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 2 photos d'identité récentes</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 copie de la pièce d'identité</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 copie du dernier diplôme</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 extrait de naissance original</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 2 photos d'identité récentes</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie de la pièce d'identité</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie du dernier diplôme</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 extrait de naissance original</li>
               </ul>
             </div>
           </div>
@@ -1358,13 +1367,16 @@ function SiteContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans selection:bg-[#7C3AED] selection:text-white flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#FBFAF7] font-sans selection:bg-[#C9A44C] selection:text-[#032b5f] flex flex-col overflow-x-hidden">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
+        body, .font-sans { font-family: 'Jost', system-ui, sans-serif; }
         .font-serif, h1, h2, h3, h4 {
-          font-family: 'Playfair Display', serif !important;
+          font-family: 'Cormorant Garamond', 'Playfair Display', serif !important;
+          letter-spacing: -0.01em;
         }
+        h1 { font-weight: 600 !important; }
       `}</style>
+
 
       <Navigation 
         currentPage={currentPage} 
