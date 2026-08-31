@@ -115,7 +115,9 @@ export function Translated({ children }: { children: ReactNode }) {
   const { t, lang } = useLanguage();
   const ref = React.useRef<HTMLDivElement | null>(null);
   const textStore = React.useRef(new WeakMap<Text, string>());
+  const writtenText = React.useRef(new WeakMap<Text, string>());
   const attrStore = React.useRef(new WeakMap<Element, Record<string, string>>());
+  const writtenAttr = React.useRef(new WeakMap<Element, Record<string, string>>());
 
   useEffect(() => {
     const root = ref.current;
@@ -123,12 +125,15 @@ export function Translated({ children }: { children: ReactNode }) {
 
     const originalText = textStore.current;
     const originalAttr = attrStore.current;
+    const ourText = writtenText.current;
+    const ourAttr = writtenAttr.current;
 
     const applyText = (node: Text) => {
       const original = originalText.get(node) ?? node.nodeValue ?? "";
       if (!originalText.has(node)) originalText.set(node, original);
       const next = lang === "fr" ? original : t(original);
       if (node.nodeValue !== next) node.nodeValue = next;
+      ourText.set(node, next);
     };
 
     const applyAttrs = (el: Element) => {
@@ -141,10 +146,13 @@ export function Translated({ children }: { children: ReactNode }) {
         }
         originalAttr.set(el, store);
       }
+      const written = ourAttr.get(el) ?? {};
       for (const [a, original] of Object.entries(store)) {
         const next = lang === "fr" ? original : t(original);
         if (el.getAttribute(a) !== next) el.setAttribute(a, next);
+        written[a] = next;
       }
+      ourAttr.set(el, written);
     };
 
     const walk = (node: Node) => {
