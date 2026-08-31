@@ -160,10 +160,10 @@ export function Translated({ children }: { children: ReactNode }) {
         applyText(node as Text);
         return;
       }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      const el = node as Element;
-      if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
-      applyAttrs(el);
+       if (node.nodeType !== Node.ELEMENT_NODE) return;
+       const el = node as Element;
+       if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.hasAttribute("data-no-translate")) return;
+       applyAttrs(el);
       el.childNodes.forEach(walk);
     };
 
