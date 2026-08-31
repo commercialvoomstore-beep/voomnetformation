@@ -280,7 +280,7 @@ const HeroSlider = ({ setCurrentPage }) => {
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6" style={{ fontFamily: "'Butler', serif" }}>
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
-            <span className="block text-amber-400">
+            <span className="block text-[#C9A44C]">
               {slides[currentSlide].title3}
             </span>
           </h1>
@@ -513,7 +513,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Immersion & Savoir-faire</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>L'excellence en images</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
 
         <div className="space-y-20">
@@ -645,19 +645,19 @@ const Home = ({ setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">5</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">5</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Pôles d'expertise</div>
           </div>
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">2</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">2</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Certifications internationales</div>
           </div>
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">50+</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">50+</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Hôtels Partenaires</div>
           </div>
           <div className="p-4">
-            <div className="text-4xl md:text-6xl font-black text-amber-400 mb-2">6</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">6</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Mois de stage garantis</div>
           </div>
         </div>
@@ -670,7 +670,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 5 pôles d'excellence</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -707,7 +707,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Témoignages</span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Ce que disent nos diplômés</h2>
-          <div className="w-24 h-1.5 bg-amber-400 mx-auto rounded-full"></div>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -730,7 +730,7 @@ const Home = ({ setCurrentPage }) => (
           ].map((item, idx) => (
             <div key={idx} className="bg-slate-50 p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
               <div>
-                <div className="flex text-amber-400 mb-4">
+                <div className="flex text-[#C9A44C] mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 fill-current" />
                   ))}
@@ -753,7 +753,7 @@ const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Nos Pôles de Formation</h1>
-      <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
         Choisissez votre voie parmi nos 5 pôles spécialisés pour bâtir une carrière d'exception.
       </p>
@@ -795,7 +795,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
-          className="inline-flex items-center text-white hover:text-amber-400 transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
+          className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
@@ -845,13 +845,13 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
           onClick={() => setCurrentPage(`pole-${pole.id}`)}
-          className="inline-flex items-center text-white hover:text-amber-400 transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
+          className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour au {pole.title}
         </button>
         
         <div className="max-w-2xl">
-          <span className="bg-amber-400 text-slate-900 font-bold px-3 py-1 rounded-md text-xs uppercase tracking-widest mb-4 inline-block">
+          <span className="bg-[#C9A44C] text-slate-900 font-bold px-3 py-1 rounded-md text-xs uppercase tracking-widest mb-4 inline-block">
             Formation Professionnelle
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-6 leading-tight" style={{ fontFamily: "'Butler', serif" }}>{metier.title}</h1>
@@ -894,7 +894,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                     ) : (
                       <li key={i} className="bg-white p-5 rounded-xl shadow-sm border border-violet-100 flex flex-col">
                         <div className="font-bold text-[#032b5f] mb-3 text-base md:text-lg flex items-start">
-                          <ChevronRight className="w-5 h-5 text-amber-500 mr-2 shrink-0 mt-0.5" />
+                          <ChevronRight className="w-5 h-5 text-[#B08D2F] mr-2 shrink-0 mt-0.5" />
                           {mod.name}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 md:ml-7">
@@ -921,7 +921,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
           <section className="bg-[#032b5f] text-white p-8 md:p-10 rounded-2xl shadow-xl relative overflow-hidden">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
-              <Award className="w-7 h-7 text-amber-400 mr-3" />
+              <Award className="w-7 h-7 text-[#C9A44C] mr-3" />
               Les avantages de cette formation
             </h2>
             <ul className="space-y-4">
@@ -932,7 +932,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 "Accompagnement personnalisé pour l'insertion professionnelle"
               ].map((avantage, idx) => (
                 <li key={idx} className="flex items-start">
-                  <CheckCircle2 className="w-6 h-6 text-amber-400 mr-3 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-[#C9A44C] mr-3 flex-shrink-0 mt-0.5" />
                   <span className="text-gray-100 text-lg">{avantage}</span>
                 </li>
               ))}
@@ -981,7 +981,7 @@ const About = () => (
   <div className="animate-fade-in bg-white pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET</h1>
-      <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
         L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe.
       </p>
@@ -1058,7 +1058,7 @@ const Contact = () => {
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
-        <div className="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full"></div>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto">
           FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION
         </p>
@@ -1097,14 +1097,14 @@ const Contact = () => {
             
             <div className="bg-[#032b5f] p-8 rounded-2xl shadow-xl text-white">
               <h3 className="text-xl font-extrabold mb-4 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
-                <Award className="w-6 h-6 text-amber-400 mr-3" />
+                <Award className="w-6 h-6 text-[#C9A44C] mr-3" />
                 Pièces à Joindre au Dossier
               </h3>
               <ul className="space-y-3 text-sm text-gray-200">
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 2 photos d'identité récentes</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 copie de la pièce d'identité</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 copie du dernier diplôme</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 mr-2 shrink-0" /> 1 extrait de naissance original</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 2 photos d'identité récentes</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie de la pièce d'identité</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie du dernier diplôme</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 extrait de naissance original</li>
               </ul>
             </div>
           </div>
