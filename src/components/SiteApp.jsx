@@ -50,11 +50,9 @@ const FORMATIONS = [
         longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
         image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Organisation et supervision du service d'étage : plannings, répartition des tâches et leadership d'équipe",
-          "Module 2 — Contrôle qualité et inspection des chambres et suites selon les standards 5 étoiles",
-          "Module 3 — Gestion des stocks, du linge, des produits d'entretien et des équipements",
-          "Module 4 — Protocoles d'hygiène, de sécurité et de confidentialité client",
-          "Module 5 — Relation avec la réception, la maintenance et les autres départements"
+          "Module 1 — Organisation et supervision du service d'étage",
+          "Module 2 — Contrôle qualité et inspection",
+          "Module 3 — Gestion des stocks, du linge et des produits"
         ]
       },
       {
@@ -64,11 +62,9 @@ const FORMATIONS = [
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
         image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Techniques de nettoyage et de remise en état des chambres, suites et salles de bain",
-          "Module 2 — Normes d'hygiène, sécurité, HACCP et gestion des déchets",
-          "Module 3 — Mise en place du lit, linge, amenities et présentation finale selon les standards luxe",
-          "Module 4 — Organisation du travail quotidien, gestion du temps et relation client discrète",
-          "Module 5 — Prévention des accidents, signalement des dysfonctionnements et respect de la confidentialité"
+          "Module 1 — Techniques de nettoyage et remise en état",
+          "Module 2 — Normes d'hygiène, sécurité et protocoles",
+          "Module 3 — Organisation du travail quotidien et relation client"
         ]
       },
       {
@@ -78,11 +74,9 @@ const FORMATIONS = [
         longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
         image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Entretien des parties communes, halls, couloirs, ascenseurs et circulations",
-          "Module 2 — Hygiène sanitaire, désinfection et gestion des déchets hospitaliers et hôteliers",
-          "Module 3 — Utilisation et entretien des équipements de nettoyage professionnels",
-          "Module 4 — Sécurité, prévention des risques et maintenance de premier niveau",
-          "Module 5 — Gestion des produits chimiques, EPI et respect des normes environnementales"
+          "Module 1 — Entretien des parties communes et circulation",
+          "Module 2 — Hygiène sanitaire et gestion des déchets",
+          "Module 3 — Sécurité, maintenance de premier niveau"
         ]
       }
     ]
