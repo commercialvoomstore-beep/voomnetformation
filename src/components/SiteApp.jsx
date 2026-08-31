@@ -321,7 +321,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
     <nav className="bg-white fixed top-0 left-0 w-full z-50 shadow-lg border-b border-gray-100 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 md:h-24">
-          <div className="flex items-center cursor-pointer" onClick={() => setCurrentPage('home')}>
+          <div className="flex items-center cursor-pointer mr-4 md:mr-8" onClick={() => setCurrentPage('home')}>
             <div className="flex-shrink-0 flex items-center bg-white p-1 rounded-xl">
               <img 
                 src={logoVoomnet} 
