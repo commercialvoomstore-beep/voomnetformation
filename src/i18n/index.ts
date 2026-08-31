@@ -2,8 +2,13 @@ import en from "./en.json";
 import es from "./es.json";
 import pt from "./pt.json";
 import ar from "./ar.json";
+import zh from "./zh.json";
+import hi from "./hi.json";
+import bn from "./bn.json";
+import ru from "./ru.json";
+import ur from "./ur.json";
 
-export type LangCode = "fr" | "en" | "es" | "pt" | "ar";
+export type LangCode = "fr" | "en" | "es" | "pt" | "ar" | "zh" | "hi" | "bn" | "ru" | "ur";
 
 export const LANGUAGES: { code: LangCode; label: string; flag: string; dir: "ltr" | "rtl" }[] = [
   { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" },
@@ -11,6 +16,11 @@ export const LANGUAGES: { code: LangCode; label: string; flag: string; dir: "ltr
   { code: "es", label: "Español", flag: "🇪🇸", dir: "ltr" },
   { code: "pt", label: "Português", flag: "🇵🇹", dir: "ltr" },
   { code: "ar", label: "العربية", flag: "🇸🇦", dir: "rtl" },
+  { code: "zh", label: "中文", flag: "🇨🇳", dir: "ltr" },
+  { code: "hi", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
+  { code: "bn", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
+  { code: "ru", label: "Русский", flag: "🇷🇺", dir: "ltr" },
+  { code: "ur", label: "اردو", flag: "🇵🇰", dir: "rtl" },
 ];
 
 export const DICTIONARIES: Record<Exclude<LangCode, "fr">, Record<string, string>> = {
@@ -18,6 +28,11 @@ export const DICTIONARIES: Record<Exclude<LangCode, "fr">, Record<string, string
   es: es as Record<string, string>,
   pt: pt as Record<string, string>,
   ar: ar as Record<string, string>,
+  zh: zh as Record<string, string>,
+  hi: hi as Record<string, string>,
+  bn: bn as Record<string, string>,
+  ru: ru as Record<string, string>,
+  ur: ur as Record<string, string>,
 };
 
 /** ISO country code -> preferred site language. */
