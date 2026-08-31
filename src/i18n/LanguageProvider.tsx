@@ -220,7 +220,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0]!;
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} data-no-translate>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
