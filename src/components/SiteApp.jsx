@@ -124,6 +124,19 @@ const FORMATIONS = [
           "Module 2 — Mise en place et assistance au chef de partie",
           "Module 3 — Nettoyage, rangement et gestion des stocks"
         ]
+      },
+      {
+        id: 'bar-mixology',
+        title: 'Bar / Mixology',
+        shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
+        longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
+        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        modules: [
+          "Module 1 — Service et présentation des mets et boissons au bar",
+          "Module 2 — Service à table des mets et boissons",
+          "Module 3 — Service responsable des boissons alcoolisées",
+          "Modules 4 — L'Art de la Mixologie et du Service des Cocktails"
+        ]
       }
     ]
   },
