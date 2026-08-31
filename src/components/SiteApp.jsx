@@ -24,7 +24,8 @@ import {
   ChevronDown,
   Star,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Mail
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -1323,7 +1324,7 @@ function SiteContent() {
         setIsMenuOpen={setIsMenuOpen}
       />
       
-      <main className="flex-grow pt-20 md:pt-24">
+      <main className="flex-grow pt-[72px] md:pt-[120px]">
         {renderPage()}
       </main>
       
