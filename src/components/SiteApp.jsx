@@ -333,27 +333,27 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Bandeau supérieur */}
-      <div className="hidden md:block bg-[#032b5f] text-white/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-9 text-[12px] tracking-wide">
-            <div className="flex items-center gap-6">
-              <span className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#c4a3ff]" />
-                +225 05 01 69 02 02
-              </span>
-              <span className="hidden lg:flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#c4a3ff]" />
-                contact@voomnetformation.ci
-              </span>
-            </div>
-            <span className="hidden lg:inline uppercase tracking-[0.2em] text-white/70">
-              Institut d'Excellence — Hôtellerie &amp; Restauration
-            </span>
-          </div>
-        </div>
-      </div>
+       <div className="hidden md:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="flex items-center justify-between h-9 text-[11px] tracking-[0.1em]">
+             <div className="flex items-center gap-6">
+               <span className="flex items-center gap-2">
+                 <Phone className="w-3.5 h-3.5 text-[#C9A44C]" />
+                 +225 05 01 69 02 02
+               </span>
+               <span className="hidden lg:flex items-center gap-2">
+                 <Mail className="w-3.5 h-3.5 text-[#C9A44C]" />
+                 contact@voomnetformation.ci
+               </span>
+             </div>
+             <span className="hidden lg:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
+               Institut d'Excellence — Hôtellerie &amp; Restauration
+             </span>
+           </div>
+         </div>
+       </div>
 
-      <div className="bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
+       <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-[72px] md:h-[84px]">
             <div className="flex items-center cursor-pointer mr-6 md:mr-12" onClick={() => setCurrentPage('home')}>
