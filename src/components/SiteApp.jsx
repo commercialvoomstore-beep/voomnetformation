@@ -1358,13 +1358,16 @@ function SiteContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans selection:bg-[#7C3AED] selection:text-white flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#FBFAF7] font-sans selection:bg-[#C9A44C] selection:text-[#032b5f] flex flex-col overflow-x-hidden">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
+        body, .font-sans { font-family: 'Jost', system-ui, sans-serif; }
         .font-serif, h1, h2, h3, h4 {
-          font-family: 'Playfair Display', serif !important;
+          font-family: 'Cormorant Garamond', 'Playfair Display', serif !important;
+          letter-spacing: -0.01em;
         }
+        h1 { font-weight: 600 !important; }
       `}</style>
+
 
       <Navigation 
         currentPage={currentPage} 
