@@ -96,11 +96,9 @@ const FORMATIONS = [
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Accueil, réservations, placement des clients et présentation de la carte",
-          "Module 2 — Service à table, techniques de débarrassage et règles de présentation",
-          "Module 3 — Prise de commande, transmission en cuisine et gestion du timing de service",
-          "Module 4 — Gestion des réclamations, du paiement et de la caisse",
-          "Module 5 — Relation client, langage du luxe et posture professionnelle"
+          "Module 1 — Accueil, réservations et placement",
+          "Module 2 — Service à table et prise de commande",
+          "Module 3 — Gestion des réclamations et de la caisse"
         ]
       },
       {
