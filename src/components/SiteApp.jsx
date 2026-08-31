@@ -203,7 +203,7 @@ const FORMATIONS = [
             content: "Communication professionnelle, conversations téléphoniques, rédaction de courriels et prise de parole en public."
           },
           {
-            name: "Module de formation Niveau 3 — ANGLAIS DU TOURISME ET DE L'HÔTELLERIE",
+            name: "Module de formation Niveau 3 — ANGLAIS du touriste et de l'hôtellerie / professionnel",
             duration: "40 h",
             days: "6 jours",
             organization: "4 jours × 6 h + 2 jours × 8 h",
