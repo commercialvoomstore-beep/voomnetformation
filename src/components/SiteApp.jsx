@@ -120,11 +120,9 @@ const FORMATIONS = [
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
         image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Hygiène alimentaire, HACCP et sécurité au poste de travail",
-          "Module 2 — Techniques de découpe, préparation et conservation des produits frais",
-          "Module 3 — Mise en place, organisation du poste et assistance au chef de partie",
-          "Module 4 — Cuissons de base, sauces fondamentales et dressage d'assiette",
-          "Module 5 — Gestion du temps, communication en brigade et respect des standards de qualité"
+          "Module 1 — Hygiène, HACCP et sécurité au poste",
+          "Module 2 — Mise en place et assistance au chef de partie",
+          "Module 3 — Nettoyage, rangement et gestion des stocks"
         ]
       }
     ]
