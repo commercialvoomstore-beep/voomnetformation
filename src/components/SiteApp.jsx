@@ -24,7 +24,8 @@ import {
   ChevronDown,
   Star,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Mail
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -317,111 +318,144 @@ const HeroSlider = ({ setCurrentPage }) => {
 const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) => {
   const [showDropdown, setShowDropdown] = useState(false);
 
+  const navLinkClass = (active) =>
+
+    `relative h-full flex items-center uppercase text-[13px] tracking-[0.12em] font-semibold transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[3px] after:rounded-full after:bg-[#7C3AED] after:origin-left after:transition-transform after:duration-300 ${
+      active
+        ? 'text-[#7C3AED] after:scale-x-100'
+        : 'text-[#032b5f] hover:text-[#7C3AED] after:scale-x-0 hover:after:scale-x-100'
+    }`;
+
   return (
-    <nav className="bg-white fixed top-0 left-0 w-full z-50 shadow-lg border-b border-gray-100 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 md:h-24">
-          <div className="flex items-center cursor-pointer mr-4 md:mr-8" onClick={() => setCurrentPage('home')}>
-            <div className="flex-shrink-0 flex items-center bg-white p-1 rounded-xl">
-              <img 
-                src={logoVoomnet} 
-                alt="Logo VOOMNET Formation" 
-                className="h-10 md:h-14 w-auto object-contain"
-              />
-              <span className="ml-2 md:ml-3 text-base md:text-xl font-black uppercase tracking-tight flex items-center" style={{ fontFamily: "'Butler', serif" }}>
-                <span className="text-[#032b5f]">Voomnet</span>
-                <span className="text-[#7C3AED] ml-1.5">Formation</span>
+    <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+      {/* Bandeau supérieur */}
+      <div className="hidden md:block bg-[#032b5f] text-white/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-9 text-[12px] tracking-wide">
+            <div className="flex items-center gap-6">
+              <span className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#c4a3ff]" />
+                +225 05 01 69 02 02
+              </span>
+              <span className="hidden lg:flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#c4a3ff]" />
+                contact@voomnetformation.com
               </span>
             </div>
-          </div>
-          
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8 h-full">
-            <button
-              onClick={() => setCurrentPage('home')}
-              className={`${currentPage === 'home' ? 'text-[#7C3AED] font-bold border-b-2 border-[#7C3AED]' : 'text-[#032b5f] hover:text-[#7C3AED]'} transition-colors uppercase text-sm tracking-wider h-full flex items-center font-semibold`}
-            >
-              Accueil
-            </button>
-            
-            <div 
-              className="relative h-full flex items-center"
-              onMouseEnter={() => setShowDropdown(true)}
-              onMouseLeave={() => setShowDropdown(false)}
-            >
-              <button
-                onClick={() => setCurrentPage('formations')}
-                className={`${currentPage === 'formations' || currentPage.startsWith('pole-') ? 'text-[#7C3AED] font-bold border-b-2 border-[#7C3AED]' : 'text-[#032b5f] hover:text-[#7C3AED]'} transition-colors uppercase text-sm tracking-wider flex items-center h-full font-semibold`}
-              >
-                Nos Formations
-                <ChevronDown className="w-4 h-4 ml-1" />
-              </button>
-              
-              {showDropdown && (
-                <div className="absolute top-[100%] left-0 w-72 bg-white shadow-2xl rounded-b-2xl overflow-hidden border-t-2 border-[#7C3AED] z-50">
-                  <div className="py-2">
-                    <button 
-                      onClick={() => { setCurrentPage('formations'); setShowDropdown(false); }}
-                      className="w-full text-left px-5 py-3 text-xs font-bold text-[#032b5f] hover:bg-slate-50 border-b border-gray-100 uppercase tracking-wider flex items-center justify-between"
-                    >
-                      Tous les Pôles <ChevronRight className="w-4 h-4 text-[#7C3AED]" />
-                    </button>
-                    {FORMATIONS.map(pole => (
-                      <button
-                        key={pole.id}
-                        onClick={() => { setCurrentPage(`pole-${pole.id}`); setShowDropdown(false); }}
-                        className="w-full text-left px-5 py-3 text-sm text-gray-700 hover:text-[#7C3AED] hover:bg-violet-50 transition-colors flex items-center font-medium group"
-                      >
-                        <span className="w-6 h-6 mr-3 flex items-center justify-center text-[#032b5f] group-hover:text-[#7C3AED]">
-                          {pole.icon}
-                        </span>
-                        {pole.title}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setCurrentPage('about')}
-              className={`${currentPage === 'about' ? 'text-[#7C3AED] font-bold border-b-2 border-[#7C3AED]' : 'text-[#032b5f] hover:text-[#7C3AED]'} transition-colors uppercase text-sm tracking-wider h-full flex items-center font-semibold`}
-            >
-              À Propos
-            </button>
-            <button
-              onClick={() => setCurrentPage('contact')}
-              className={`${currentPage === 'contact' ? 'text-[#7C3AED] font-bold border-b-2 border-[#7C3AED]' : 'text-[#032b5f] hover:text-[#7C3AED]'} transition-colors uppercase text-sm tracking-wider h-full flex items-center font-semibold`}
-            >
-              Contact
-            </button>
-            
-            <div className="flex items-center h-full ml-2 lg:ml-4 gap-3 lg:gap-6">
-              <LanguageSwitcher />
-              <a href="tel:+2250501690202" className="hidden lg:flex items-center text-[#032b5f] hover:text-[#7C3AED] transition-colors font-bold whitespace-nowrap">
-                <Phone className="w-5 h-5 mr-1.5 text-[#7C3AED]" />
-                <span className="text-sm">+225 05 01 69 02 02</span>
-              </a>
-              <button 
-                onClick={() => setCurrentPage('contact')}
-                className="bg-[#7C3AED] text-white px-5 lg:px-6 py-2.5 rounded-xl font-bold hover:bg-[#6b21a8] transition-all uppercase text-xs lg:text-sm shadow-md whitespace-nowrap"
-              >
-                S'inscrire
-              </button>
-            </div>
-          </div>
-
-          <div className="md:hidden flex items-center gap-2">
-            <LanguageSwitcher />
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-[#032b5f] hover:text-[#7C3AED] p-2 rounded-xl"
-              aria-label="Menu"
-            >
-              {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
-            </button>
+            <span className="hidden lg:inline uppercase tracking-[0.2em] text-white/70">
+              Institut d'Excellence — Hôtellerie &amp; Restauration
+            </span>
           </div>
         </div>
       </div>
+
+      <div className="bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-[72px] md:h-[84px]">
+            <div className="flex items-center cursor-pointer mr-6 md:mr-12" onClick={() => setCurrentPage('home')}>
+              <div className="flex-shrink-0 flex items-center">
+                <img
+                  src={logoVoomnet}
+                  alt="Logo VOOMNET Formation"
+                  className="h-10 md:h-12 w-auto object-contain"
+                />
+                <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-gray-200 text-base md:text-xl font-black uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Butler', serif" }}>
+                  <span className="flex items-center">
+                    <span className="text-[#032b5f]">Voomnet</span>
+                    <span className="text-[#7C3AED] ml-1.5">Formation</span>
+                  </span>
+                  <span className="hidden md:block mt-1 text-[9px] font-semibold tracking-[0.28em] text-gray-400 uppercase" style={{ fontFamily: 'inherit' }}>
+                    Hôtellerie &amp; Restauration
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div className="hidden md:flex items-center space-x-7 lg:space-x-9 h-full">
+              <button
+                onClick={() => setCurrentPage('home')}
+                className={navLinkClass(currentPage === 'home')}
+              >
+                Accueil
+              </button>
+
+              <div
+                className="relative h-full flex items-center"
+                onMouseEnter={() => setShowDropdown(true)}
+                onMouseLeave={() => setShowDropdown(false)}
+              >
+                <button
+                  onClick={() => setCurrentPage('formations')}
+                  className={navLinkClass(currentPage === 'formations' || currentPage.startsWith('pole-'))}
+                >
+                  Nos Formations
+                  <ChevronDown className={`w-4 h-4 ml-1.5 transition-transform duration-300 ${showDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showDropdown && (
+                  <div className="absolute top-[100%] left-0 w-80 bg-white shadow-2xl rounded-b-2xl overflow-hidden border-t-2 border-[#7C3AED] z-50">
+                    <div className="py-2">
+                      <button
+                        onClick={() => { setCurrentPage('formations'); setShowDropdown(false); }}
+                        className="w-full text-left px-5 py-3 text-xs font-bold text-[#032b5f] hover:bg-slate-50 border-b border-gray-100 uppercase tracking-[0.14em] flex items-center justify-between"
+                      >
+                        Tous les Pôles <ChevronRight className="w-4 h-4 text-[#7C3AED]" />
+                      </button>
+                      {FORMATIONS.map(pole => (
+                        <button
+                          key={pole.id}
+                          onClick={() => { setCurrentPage(`pole-${pole.id}`); setShowDropdown(false); }}
+                          className="w-full text-left px-5 py-3 text-sm text-gray-700 hover:text-[#7C3AED] hover:bg-violet-50 transition-colors flex items-center font-medium group"
+                        >
+                          <span className="w-6 h-6 mr-3 flex items-center justify-center text-[#032b5f] group-hover:text-[#7C3AED]">
+                            {pole.icon}
+                          </span>
+                          {pole.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => setCurrentPage('about')}
+                className={navLinkClass(currentPage === 'about')}
+              >
+                À Propos
+              </button>
+              <button
+                onClick={() => setCurrentPage('contact')}
+                className={navLinkClass(currentPage === 'contact')}
+              >
+                Contact
+              </button>
+
+              <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-gray-200">
+                <LanguageSwitcher />
+                <button
+                  onClick={() => setCurrentPage('contact')}
+                  className="bg-[#7C3AED] text-white px-5 lg:px-7 py-2.5 rounded-full font-bold hover:bg-[#6b21a8] hover:shadow-[0_8px_20px_rgba(124,58,237,0.35)] hover:-translate-y-0.5 transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.14em] shadow-md whitespace-nowrap"
+                >
+                  S'inscrire
+                </button>
+              </div>
+            </div>
+
+            <div className="md:hidden flex items-center gap-2">
+              <LanguageSwitcher />
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-[#032b5f] hover:text-[#7C3AED] p-2 rounded-xl"
+                aria-label="Menu"
+              >
+                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
 
       <div className={`md:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
         <div className="px-4 space-y-2">
@@ -1290,7 +1324,7 @@ function SiteContent() {
         setIsMenuOpen={setIsMenuOpen}
       />
       
-      <main className="flex-grow pt-20 md:pt-24">
+      <main className="flex-grow pt-[72px] md:pt-[120px]">
         {renderPage()}
       </main>
       
