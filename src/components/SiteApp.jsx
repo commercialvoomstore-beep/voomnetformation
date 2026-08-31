@@ -96,11 +96,9 @@ const FORMATIONS = [
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Accueil, réservations, placement des clients et présentation de la carte",
-          "Module 2 — Service à table, techniques de débarrassage et règles de présentation",
-          "Module 3 — Prise de commande, transmission en cuisine et gestion du timing de service",
-          "Module 4 — Gestion des réclamations, du paiement et de la caisse",
-          "Module 5 — Relation client, langage du luxe et posture professionnelle"
+          "Module 1 — Accueil, réservations et placement",
+          "Module 2 — Service à table et prise de commande",
+          "Module 3 — Gestion des réclamations et de la caisse"
         ]
       },
       {
@@ -110,11 +108,9 @@ const FORMATIONS = [
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
         image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Organisation et supervision du service en salle : briefings, plannings et coordination",
-          "Module 2 — Relation client VIP, accueil personnalisé et gestion des attentes",
-          "Module 3 — Gestion des réclamations, conflits et situations exceptionnelles",
-          "Module 4 — Management de l'équipe de salle, motivation et évaluation",
-          "Module 5 — Contrôle qualité, standards de présentation et rentabilité du service"
+          "Module 1 — Organisation et supervision du service en salle",
+          "Module 2 — Relation client et gestion des réclamations",
+          "Module 3 — Management de l'équipe et contrôle qualité"
         ]
       },
       {
@@ -124,11 +120,9 @@ const FORMATIONS = [
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
         image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Hygiène alimentaire, HACCP et sécurité au poste de travail",
-          "Module 2 — Techniques de découpe, préparation et conservation des produits frais",
-          "Module 3 — Mise en place, organisation du poste et assistance au chef de partie",
-          "Module 4 — Cuissons de base, sauces fondamentales et dressage d'assiette",
-          "Module 5 — Gestion du temps, communication en brigade et respect des standards de qualité"
+          "Module 1 — Hygiène, HACCP et sécurité au poste",
+          "Module 2 — Mise en place et assistance au chef de partie",
+          "Module 3 — Nettoyage, rangement et gestion des stocks"
         ]
       }
     ]
