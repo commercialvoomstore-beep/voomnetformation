@@ -62,11 +62,9 @@ const FORMATIONS = [
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
         image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Techniques de nettoyage et de remise en état des chambres, suites et salles de bain",
-          "Module 2 — Normes d'hygiène, sécurité, HACCP et gestion des déchets",
-          "Module 3 — Mise en place du lit, linge, amenities et présentation finale selon les standards luxe",
-          "Module 4 — Organisation du travail quotidien, gestion du temps et relation client discrète",
-          "Module 5 — Prévention des accidents, signalement des dysfonctionnements et respect de la confidentialité"
+          "Module 1 — Techniques de nettoyage et remise en état",
+          "Module 2 — Normes d'hygiène, sécurité et protocoles",
+          "Module 3 — Organisation du travail quotidien et relation client"
         ]
       },
       {
