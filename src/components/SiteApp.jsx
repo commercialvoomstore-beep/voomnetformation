@@ -1194,18 +1194,15 @@ const Contact = () => {
                       <select name="niveau_etude" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
                         <option value="" disabled>Sélectionnez votre niveau</option>
                         <option value="Aucun / Non scolarisé">Aucun / Non scolarisé</option>
-                        <option value="CEPE">CEPE (Certificat d'Études Primaires Élémentaires)</option>
+                        <option value="CEPE">CEPE — Certificat d'Études Primaires Élémentaires</option>
                         <option value="Primaire">Primaire</option>
-                        <option value="BEPC">BEPC (Brevet d'Études du Premier Cycle)</option>
-                        <option value="Collège (BEPC)">Collège (BEPC)</option>
-                        <option value="Lycée (Seconde / Première)">Lycée (Seconde / Première)</option>
-                        <option value="BAC">BAC (Baccalauréat)</option>
-                        <option value="Baccalauréat">Baccalauréat</option>
-                        <option value="BT">BT (Brevet de Technicien)</option>
-                        <option value="BTS">BTS (Brevet de Technicien Supérieur)</option>
-                        <option value="BTS / DUT (Bac+2)">BTS / DUT (Bac+2)</option>
-                        <option value="Licence (Bac+3)">Licence (Bac+3)</option>
-                        <option value="Master (Bac+5)">Master (Bac+5)</option>
+                        <option value="BEPC">BEPC — Brevet d'Études du Premier Cycle</option>
+                        <option value="Lycée (Seconde / Première)">Lycée — Seconde / Première</option>
+                        <option value="BAC">BAC — Baccalauréat</option>
+                        <option value="BT">BT — Brevet de Technicien</option>
+                        <option value="BTS">BTS — Brevet de Technicien Supérieur</option>
+                        <option value="Licence (Bac+3)">Licence — Bac+3</option>
+                        <option value="Master (Bac+5)">Master — Bac+5</option>
                         <option value="Doctorat">Doctorat</option>
                         <option value="Formation professionnelle / CAP">Formation professionnelle / CAP</option>
                         <option value="Autre">Autre</option>
