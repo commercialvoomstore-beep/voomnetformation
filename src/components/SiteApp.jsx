@@ -317,8 +317,8 @@ const HeroSlider = ({ setCurrentPage }) => {
 const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) => {
   const [showDropdown, setShowDropdown] = useState(false);
 
-  return (
   const navLinkClass = (active) =>
+
     `relative h-full flex items-center uppercase text-[13px] tracking-[0.12em] font-semibold transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[3px] after:rounded-full after:bg-[#7C3AED] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#7C3AED] after:scale-x-100'
