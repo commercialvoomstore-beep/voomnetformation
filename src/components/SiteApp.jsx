@@ -86,7 +86,7 @@ const FORMATIONS = [
     title: 'Pôle Restauration',
     icon: <ChefHat className="w-8 h-8" />,
     description: 'Maîtrisez l\'art culinaire, le service en salle, l\'accueil client et l\'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.',
-    longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.'
+    longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.',
     image: 'https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg',
     roles: [
       {
