@@ -32,14 +32,25 @@ const LanguageContext = createContext<Ctx>({
 
 export const useLanguage = () => useContext(LanguageContext);
 
+function readStoredLang(): LangCode | null {
+  try {
+    const stored = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
+    if (stored && LANGUAGES.some((l) => l.code === stored)) return stored as LangCode;
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<LangCode>("fr");
+  // Initialise synchronously from the saved choice to avoid a flash of French.
+  const [lang, setLangState] = useState<LangCode>(() => readStoredLang() ?? "fr");
 
   useEffect(() => {
     let cancelled = false;
-    const stored = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
-    if (stored && LANGUAGES.some((l) => l.code === stored)) {
-      setLangState(stored as LangCode);
+    const stored = readStoredLang();
+    if (stored) {
+      setLangState(stored);
       return;
     }
     (async () => {
