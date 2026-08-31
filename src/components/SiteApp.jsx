@@ -334,7 +334,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </span>
               <span className="hidden lg:flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#c4a3ff]" />
-                contact@voomnetformation.com
+                contact@voomnetformation.ci
               </span>
             </div>
             <span className="hidden lg:inline uppercase tracking-[0.2em] text-white/70">
