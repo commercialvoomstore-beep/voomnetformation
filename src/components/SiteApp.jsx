@@ -74,11 +74,9 @@ const FORMATIONS = [
         longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
         image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Entretien des parties communes, halls, couloirs, ascenseurs et circulations",
-          "Module 2 — Hygiène sanitaire, désinfection et gestion des déchets hospitaliers et hôteliers",
-          "Module 3 — Utilisation et entretien des équipements de nettoyage professionnels",
-          "Module 4 — Sécurité, prévention des risques et maintenance de premier niveau",
-          "Module 5 — Gestion des produits chimiques, EPI et respect des normes environnementales"
+          "Module 1 — Entretien des parties communes et circulation",
+          "Module 2 — Hygiène sanitaire et gestion des déchets",
+          "Module 3 — Sécurité, maintenance de premier niveau"
         ]
       }
     ]
