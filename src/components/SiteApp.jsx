@@ -1279,9 +1279,17 @@ const Footer = () => (
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800/60 border border-slate-700/60 text-sm text-gray-300 hover:bg-slate-700/80 hover:text-white hover:border-[#7C3AED]/50 transition-colors"
               title={country.name}
             >
-              <span className="text-base leading-none" aria-hidden="true" data-no-translate>
-                {country.flag}
-              </span>
+              <img
+                src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
+                srcSet={`https://flagcdn.com/w80/${country.code.toLowerCase()}.png 2x`}
+                alt={`Drapeau ${country.name}`}
+                loading="lazy"
+                width={24}
+                height={16}
+                className="h-4 w-6 rounded-[2px] object-cover ring-1 ring-white/20"
+                data-no-translate
+              />
+
               <span>{country.name}</span>
             </span>
           ))}
