@@ -264,7 +264,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
           }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#032b5f] via-[#032b5f]/85 to-[#032b5f]/40 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#02203f] via-[#032b5f]/88 to-[#032b5f]/35 z-10"></div>
           <div 
             className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
             style={{ 
@@ -277,35 +277,43 @@ const HeroSlider = ({ setCurrentPage }) => {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
         <div className="max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6" style={{ fontFamily: "'Butler', serif" }}>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="h-px w-12 bg-[#C9A44C]"></span>
+            <span className="text-[#C9A44C] text-[11px] uppercase tracking-[0.42em] font-medium">
+              Institut d'Excellence — Hôtellerie &amp; Restauration
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8">
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
-            <span className="block text-[#C9A44C]">
+            <span className="block italic text-[#C9A44C]">
               {slides[currentSlide].title3}
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-white/80 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6">
             {slides[currentSlide].subtitle}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
             <button 
               onClick={() => setCurrentPage('contact')}
-              className="bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-all flex items-center justify-center uppercase text-sm tracking-wider shadow-xl transform hover:-translate-y-1 duration-300"
+              className="bg-[#C9A44C] text-[#032b5f] px-10 py-5 font-semibold hover:bg-[#dbb85f] transition-all flex items-center justify-center uppercase text-[11px] tracking-[0.22em] shadow-xl"
             >
               Je candidate maintenant
-              <ChevronRight className="ml-2 w-5 h-5" />
+              <ChevronRight className="ml-2 w-4 h-4" />
             </button>
             <button 
               onClick={() => setCurrentPage('formations')}
-              className="border-2 border-white/40 bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#032b5f] transition-all uppercase text-sm tracking-wider text-center shadow-lg"
+              className="border border-white/40 text-white px-10 py-5 font-semibold hover:bg-white hover:text-[#032b5f] transition-all uppercase text-[11px] tracking-[0.22em] text-center backdrop-blur-sm"
             >
               Explorer nos formations
             </button>
           </div>
         </div>
       </div>
+
     </div>
   );
 };
