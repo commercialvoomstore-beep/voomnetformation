@@ -108,11 +108,9 @@ const FORMATIONS = [
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
         image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Organisation et supervision du service en salle : briefings, plannings et coordination",
-          "Module 2 — Relation client VIP, accueil personnalisé et gestion des attentes",
-          "Module 3 — Gestion des réclamations, conflits et situations exceptionnelles",
-          "Module 4 — Management de l'équipe de salle, motivation et évaluation",
-          "Module 5 — Contrôle qualité, standards de présentation et rentabilité du service"
+          "Module 1 — Organisation et supervision du service en salle",
+          "Module 2 — Relation client et gestion des réclamations",
+          "Module 3 — Management de l'équipe et contrôle qualité"
         ]
       },
       {
