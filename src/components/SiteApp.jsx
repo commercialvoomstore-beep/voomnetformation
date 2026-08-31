@@ -189,14 +189,14 @@ const FORMATIONS = [
         image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
           {
-            name: "Module prérequis 1 — Bases de la langue anglaise",
+            name: "Module prérequis 1 — Bases de la langue anglaise/débutant",
             duration: "50 h",
             days: "7 jours",
             organization: "6 jours × 7 h + 1 jour × 4 h",
             content: "Grammaire fondamentale, vocabulaire courant, présentations, expressions de base et compréhension orale initiale."
           },
           {
-            name: "Module prérequis 2 — Consolidation avant la spécialisation touristique",
+            name: "Module prérequis 2 — Consolidation avant la spécialisation touristique/intermédiaire",
             duration: "50 h",
             days: "7 jours",
             organization: "6 jours × 7 h + 1 jour × 4 h",
