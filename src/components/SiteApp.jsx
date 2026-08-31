@@ -50,11 +50,9 @@ const FORMATIONS = [
         longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
         image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         modules: [
-          "Module 1 — Organisation et supervision du service d'étage : plannings, répartition des tâches et leadership d'équipe",
-          "Module 2 — Contrôle qualité et inspection des chambres et suites selon les standards 5 étoiles",
-          "Module 3 — Gestion des stocks, du linge, des produits d'entretien et des équipements",
-          "Module 4 — Protocoles d'hygiène, de sécurité et de confidentialité client",
-          "Module 5 — Relation avec la réception, la maintenance et les autres départements"
+          "Module 1 — Organisation et supervision du service d'étage",
+          "Module 2 — Contrôle qualité et inspection",
+          "Module 3 — Gestion des stocks, du linge et des produits"
         ]
       },
       {
