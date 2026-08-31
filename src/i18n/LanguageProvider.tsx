@@ -173,8 +173,22 @@ export function Translated({ children }: { children: ReactNode }) {
       observer.disconnect();
       for (const r of records) {
         if (r.type === "characterData" && r.target.nodeType === Node.TEXT_NODE) {
-          originalText.delete(r.target as Text);
-          applyText(r.target as Text);
+          const node = r.target as Text;
+          // Ignore the mutations we caused ourselves, otherwise the source text
+          // would be lost and later language switches would do nothing.
+          if (ourText.get(node) !== node.nodeValue) originalText.delete(node);
+          applyText(node);
+        } else if (r.type === "attributes" && r.attributeName) {
+          const el = r.target as Element;
+          const attr = r.attributeName;
+          const value = el.getAttribute(attr);
+          if ((ourAttr.get(el) ?? {})[attr] !== value) {
+            const store = originalAttr.get(el) ?? {};
+            if (value) store[attr] = value;
+            else delete store[attr];
+            originalAttr.set(el, store);
+          }
+          applyAttrs(el);
         }
         r.addedNodes.forEach(walk);
       }
