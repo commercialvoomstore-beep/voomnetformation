@@ -363,15 +363,15 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   alt="Logo VOOMNET Formation"
                   className="h-10 md:h-12 w-auto object-contain"
                 />
-                <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-gray-200 text-base md:text-xl font-black uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Butler', serif" }}>
-                  <span className="flex items-center">
-                    <span className="text-[#032b5f]">Voomnet</span>
-                    <span className="text-[#7C3AED] ml-1.5">Formation</span>
-                  </span>
-                  <span className="hidden md:block mt-1 text-[9px] font-semibold tracking-[0.28em] text-gray-400 uppercase" style={{ fontFamily: 'inherit' }}>
-                    Hôtellerie &amp; Restauration
-                  </span>
-                </span>
+                 <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-[#C9A44C]/60 text-base md:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                   <span className="flex items-center">
+                     <span className="text-[#032b5f]">Voomnet</span>
+                     <span className="text-[#C9A44C] ml-1.5">Formation</span>
+                   </span>
+                   <span className="hidden md:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
+                     Hôtellerie &amp; Restauration
+                   </span>
+                 </span>
               </div>
             </div>
 
