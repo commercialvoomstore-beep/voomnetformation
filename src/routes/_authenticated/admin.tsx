@@ -10,6 +10,7 @@ type Candidature = {
   date_naissance: string | null;
   lieu_naissance: string | null;
   nationalite: string | null;
+  niveau_etude: string | null;
   sexe: string | null;
   adresse: string | null;
   ville: string | null;
