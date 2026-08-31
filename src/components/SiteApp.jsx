@@ -435,15 +435,15 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-              <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-gray-200">
-                <LanguageSwitcher />
-                <button
-                  onClick={() => setCurrentPage('contact')}
-                  className="bg-[#7C3AED] text-white px-5 lg:px-7 py-2.5 rounded-full font-bold hover:bg-[#6b21a8] hover:shadow-[0_8px_20px_rgba(124,58,237,0.35)] hover:-translate-y-0.5 transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.14em] shadow-md whitespace-nowrap"
-                >
-                  S'inscrire
-                </button>
-              </div>
+               <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-[#032b5f]/10">
+                 <LanguageSwitcher />
+                 <button
+                   onClick={() => setCurrentPage('contact')}
+                   className="bg-[#032b5f] text-white px-5 lg:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.16em] whitespace-nowrap"
+                 >
+                   S'inscrire
+                 </button>
+               </div>
             </div>
 
             <div className="md:hidden flex items-center gap-2">
