@@ -32,14 +32,25 @@ const LanguageContext = createContext<Ctx>({
 
 export const useLanguage = () => useContext(LanguageContext);
 
+function readStoredLang(): LangCode | null {
+  try {
+    const stored = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
+    if (stored && LANGUAGES.some((l) => l.code === stored)) return stored as LangCode;
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<LangCode>("fr");
+  // Initialise synchronously from the saved choice to avoid a flash of French.
+  const [lang, setLangState] = useState<LangCode>(() => readStoredLang() ?? "fr");
 
   useEffect(() => {
     let cancelled = false;
-    const stored = typeof localStorage !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
-    if (stored && LANGUAGES.some((l) => l.code === stored)) {
-      setLangState(stored as LangCode);
+    const stored = readStoredLang();
+    if (stored) {
+      setLangState(stored);
       return;
     }
     (async () => {
@@ -104,7 +115,9 @@ export function Translated({ children }: { children: ReactNode }) {
   const { t, lang } = useLanguage();
   const ref = React.useRef<HTMLDivElement | null>(null);
   const textStore = React.useRef(new WeakMap<Text, string>());
+  const writtenText = React.useRef(new WeakMap<Text, string>());
   const attrStore = React.useRef(new WeakMap<Element, Record<string, string>>());
+  const writtenAttr = React.useRef(new WeakMap<Element, Record<string, string>>());
 
   useEffect(() => {
     const root = ref.current;
@@ -112,12 +125,15 @@ export function Translated({ children }: { children: ReactNode }) {
 
     const originalText = textStore.current;
     const originalAttr = attrStore.current;
+    const ourText = writtenText.current;
+    const ourAttr = writtenAttr.current;
 
     const applyText = (node: Text) => {
       const original = originalText.get(node) ?? node.nodeValue ?? "";
       if (!originalText.has(node)) originalText.set(node, original);
       const next = lang === "fr" ? original : t(original);
       if (node.nodeValue !== next) node.nodeValue = next;
+      ourText.set(node, next);
     };
 
     const applyAttrs = (el: Element) => {
@@ -130,10 +146,13 @@ export function Translated({ children }: { children: ReactNode }) {
         }
         originalAttr.set(el, store);
       }
+      const written = ourAttr.get(el) ?? {};
       for (const [a, original] of Object.entries(store)) {
         const next = lang === "fr" ? original : t(original);
         if (el.getAttribute(a) !== next) el.setAttribute(a, next);
+        written[a] = next;
       }
+      ourAttr.set(el, written);
     };
 
     const walk = (node: Node) => {
@@ -154,8 +173,22 @@ export function Translated({ children }: { children: ReactNode }) {
       observer.disconnect();
       for (const r of records) {
         if (r.type === "characterData" && r.target.nodeType === Node.TEXT_NODE) {
-          originalText.delete(r.target as Text);
-          applyText(r.target as Text);
+          const node = r.target as Text;
+          // Ignore the mutations we caused ourselves, otherwise the source text
+          // would be lost and later language switches would do nothing.
+          if (ourText.get(node) !== node.nodeValue) originalText.delete(node);
+          applyText(node);
+        } else if (r.type === "attributes" && r.attributeName) {
+          const el = r.target as Element;
+          const attr = r.attributeName;
+          const value = el.getAttribute(attr);
+          if ((ourAttr.get(el) ?? {})[attr] !== value) {
+            const store = originalAttr.get(el) ?? {};
+            if (value) store[attr] = value;
+            else delete store[attr];
+            originalAttr.set(el, store);
+          }
+          applyAttrs(el);
         }
         r.addedNodes.forEach(walk);
       }
