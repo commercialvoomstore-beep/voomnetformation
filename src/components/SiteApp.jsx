@@ -1146,7 +1146,25 @@ const Contact = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Nationalité</label>
-                      <input type="text" name="nationalite" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Nationalité" />
+                      <select name="nationalite" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
+                        <option value="" disabled>Sélectionnez votre nationalité</option>
+                        <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+                        <option value="Bénin">Bénin</option>
+                        <option value="Togo">Togo</option>
+                        <option value="Sierra Leone">Sierra Leone</option>
+                        <option value="Sénégal">Sénégal</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Niger">Niger</option>
+                        <option value="Mauritanie">Mauritanie</option>
+                        <option value="Mali">Mali</option>
+                        <option value="Liberia">Liberia</option>
+                        <option value="Guinée-Bissau">Guinée-Bissau</option>
+                        <option value="Guinée">Guinée</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="Gambie">Gambie</option>
+                        <option value="Cap-Vert">Cap-Vert</option>
+                        <option value="Burkina Faso">Burkina Faso</option>
+                      </select>
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Sexe</label>
@@ -1193,19 +1211,23 @@ const Contact = () => {
                       <label className="block text-sm font-bold text-gray-700 mb-2">Dernier niveau d'études atteint</label>
                       <select name="niveau_etude" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
                         <option value="" disabled>Sélectionnez votre niveau</option>
-                        <option value="Aucun / Non scolarisé">Aucun / Non scolarisé</option>
-                        <option value="CEPE">CEPE — Certificat d'Études Primaires Élémentaires</option>
+                        <option value="Non scolarisé">Non scolarisé</option>
                         <option value="Primaire">Primaire</option>
-                        <option value="BEPC">BEPC — Brevet d'Études du Premier Cycle</option>
-                        <option value="Lycée (Seconde / Première)">Lycée — Seconde / Première</option>
-                        <option value="BAC">BAC — Baccalauréat</option>
-                        <option value="BT">BT — Brevet de Technicien</option>
-                        <option value="BTS">BTS — Brevet de Technicien Supérieur</option>
-                        <option value="Licence (Bac+3)">Licence — Bac+3</option>
-                        <option value="Master (Bac+5)">Master — Bac+5</option>
+                        <option value="CEPE">CEPE</option>
+                        <option value="6ème">6ème</option>
+                        <option value="5ème">5ème</option>
+                        <option value="4ème">4ème</option>
+                        <option value="BEPC">BEPC</option>
+                        <option value="Seconde">Seconde</option>
+                        <option value="1ère">1ère</option>
+                        <option value="Baccalauréat">Baccalauréat</option>
+                        <option value="BAC+1">BAC+1</option>
+                        <option value="BTS / BAC+2">BTS / BAC+2</option>
+                        <option value="Licence / BAC+3">Licence / BAC+3</option>
+                        <option value="BAC+4">BAC+4</option>
+                        <option value="Master / BAC+5">Master / BAC+5</option>
                         <option value="Doctorat">Doctorat</option>
-                        <option value="Formation professionnelle / CAP">Formation professionnelle / CAP</option>
-                        <option value="Autre">Autre</option>
+                        <option value="Formation Professionnelle">Formation Professionnelle</option>
                       </select>
                     </div>
                   </div>
