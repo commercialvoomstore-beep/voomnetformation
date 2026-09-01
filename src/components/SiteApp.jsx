@@ -611,7 +611,7 @@ const Home = ({ setCurrentPage }) => (
               <span className="bg-violet-100 text-[#7C3AED] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Management & Stratégie</span>
               <h3 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-4" style={{ fontFamily: "'Butler', serif" }}>Former les futurs gestionnaires d'établissements</h3>
               <p className="text-gray-600 leading-relaxed text-base md:text-lg mb-6">
-                Au-delà de la technique pure, VOOMNET forme les managers de demain capables de piloter la rentabilité, d'optimiser les plannings, d'assurer le management d'équipes et de garantir la performance globale d'un hôtel ou d'un restaurant haut de gamme.
+                Au-delà de la technique pure, VOOMNET FORMATION forme les managers de demain capables de piloter la rentabilité, d'optimiser les plannings, d'assurer le management d'équipes et de garantir la performance globale d'un hôtel ou d'un restaurant haut de gamme.
               </p>
               <button 
                 onClick={() => setCurrentPage('pole-administratif')}
@@ -678,14 +678,14 @@ const Home = ({ setCurrentPage }) => (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Questions fréquentes</span>
-          <h2 id="faq-accueil-title" className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Tout savoir avant de rejoindre VOOMNET</h2>
+          <h2 id="faq-accueil-title" className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Tout savoir avant de rejoindre VOOMNET FORMATION</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         <div className="space-y-3">
           {[
             {
               question: "Quelles sont les formations proposées ?",
-              answer: "VOOMNET propose des parcours certifiants en Hébergement, Restauration et Bar / Mixology, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
+              answer: "VOOMNET FORMATION propose des parcours certifiants en Hébergement, Restauration et Bar / Mixology, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
             },
             {
               question: "Quels sont les prérequis pour s'inscrire ?",
@@ -790,7 +790,7 @@ const Home = ({ setCurrentPage }) => (
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
-              quote: "VOOMNET m'a donné bien plus qu'un diplôme. J'ai acquis des compétences concrètes et une vraie confiance en moi. Aujourd'hui, je suis en poste dans un hôtel 5 étoiles.",
+              quote: "VOOMNET FORMATION m'a donné bien plus qu'un diplôme. J'ai acquis des compétences concrètes et une vraie confiance en moi. Aujourd'hui, je suis en poste dans un hôtel 5 étoiles.",
               name: "Mariam Diallo",
               role: "Chef de Partie"
             },
@@ -907,7 +907,7 @@ const otherPolesLinks = (currentPoleId) =>
 const CORE_LINKS = [
   { page: 'formations', label: 'Toutes nos formations', desc: 'Nos pôles d\'excellence et leurs métiers.' },
   { page: 'tarifs', label: 'Nos tarifs', desc: 'Le coût de chaque formation, métier par métier.' },
-  { page: 'about', label: 'À propos de VOOMNET', desc: 'Notre vision, notre mission et nos valeurs.' },
+  { page: 'about', label: 'À propos de VOOMNET FORMATION', desc: 'Notre vision, notre mission et nos valeurs.' },
   { page: 'faq', label: 'Questions fréquentes', desc: 'Admissions, durée, certification et insertion.' },
   { page: 'contact', label: 'Contact & Inscription', desc: 'Déposez votre dossier de candidature en ligne.' },
 ];
@@ -1130,7 +1130,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               </div>
             )}
             <p className="text-gray-700 text-lg leading-relaxed">
-              En intégrant cette formation spécialisée chez VOOMNET, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe pour être immédiatement opérationnel(le).
+              En intégrant cette formation spécialisée chez VOOMNET FORMATION, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe pour être immédiatement opérationnel(le).
             </p>
           </section>
 
@@ -1205,7 +1205,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 const About = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-white pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET</h1>
+      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET FORMATION</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
         L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe.
@@ -1233,7 +1233,7 @@ const About = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'faq', 'contact'].includes(l.page))} />
+    <RelatedLinks title="Découvrir VOOMNET FORMATION" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'faq', 'contact'].includes(l.page))} />
   </div>
 );
 
