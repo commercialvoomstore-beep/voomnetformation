@@ -1022,6 +1022,28 @@ const About = () => (
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [pays, setPays] = useState('');
+  const [sexe, setSexe] = useState('');
+  const [nationalite, setNationalite] = useState('');
+
+  const updateNationalite = (country, sex) => {
+    const entry = NATIONALITY_MAP[country];
+    if (!entry) return;
+    setNationalite(sex === 'F' ? entry.female : entry.male);
+  };
+
+  const handlePaysChange = (e) => {
+    const country = e.target.value;
+    setPays(country);
+    updateNationalite(country, sexe);
+  };
+
+  const handleSexeChange = (e) => {
+    const sex = e.target.value;
+    setSexe(sex);
+    updateNationalite(pays, sex);
+  };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
