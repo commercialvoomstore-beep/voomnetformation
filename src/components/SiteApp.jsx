@@ -1193,11 +1193,16 @@ const Contact = () => {
                       <label className="block text-sm font-bold text-gray-700 mb-2">Dernier niveau d'études atteint</label>
                       <select name="niveau_etude" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
                         <option value="" disabled>Sélectionnez votre niveau</option>
-                        <option value="Aucun / Non scolarisé">Aucun / Non scolarisé</option>
-                        <option value="CEPE">CEPE — Certificat d'Études Primaires Élémentaires</option>
+                        <option value="Non scolarisé">Non scolarisé</option>
                         <option value="Primaire">Primaire</option>
+                        <option value="CEPE">CEPE — Certificat d'Études Primaires Élémentaires</option>
+                        <option value="6ème">6ème</option>
+                        <option value="5ème">5ème</option>
+                        <option value="4ème">4ème</option>
+                        <option value="3ème">3ème</option>
                         <option value="BEPC">BEPC — Brevet d'Études du Premier Cycle</option>
-                        <option value="Lycée (Seconde / Première)">Lycée — Seconde / Première</option>
+                        <option value="Seconde">Seconde</option>
+                        <option value="Première">Première</option>
                         <option value="BAC">BAC — Baccalauréat</option>
                         <option value="BT">BT — Brevet de Technicien</option>
                         <option value="BTS">BTS — Brevet de Technicien Supérieur</option>
