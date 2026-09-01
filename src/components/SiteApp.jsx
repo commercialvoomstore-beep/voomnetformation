@@ -1463,13 +1463,6 @@ const Footer = ({ setCurrentPage }) => {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CalendarDays className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
-                <div>
-                  <p className="text-sm font-semibold text-white">Samedi</p>
-                  <p className="text-sm text-gray-400">09h00 — 13h00</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
                 <FileText className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-white">Dossier de candidature</p>
