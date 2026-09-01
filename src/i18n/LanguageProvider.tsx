@@ -224,19 +224,24 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
+        className="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
         aria-label={`Langue : ${current.code.toUpperCase()} ${current.label}`}
       >
-        <span aria-hidden="true">{current.flag}</span>
-        <span className="mx-1" aria-hidden="true">&nbsp;</span>
+        <img
+          src={`https://flagcdn.com/w40/${current.cc}.png`}
+          srcSet={`https://flagcdn.com/w80/${current.cc}.png 2x`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
+        />
         <span className="uppercase">{current.code}</span>
-        <span className="mx-1" aria-hidden="true">&nbsp;</span>
-        <span className="hidden sm:inline">{current.label}</span>
+        <span className="hidden lg:inline">{current.label}</span>
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50">
+          <div className="absolute right-0 mt-2 w-48 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50">
             {LANGUAGES.map((l) => (
               <button
                 key={l.code}
@@ -245,14 +250,19 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
                   setLang(l.code);
                   setOpen(false);
                 }}
-                className={`w-full text-left px-4 py-2 text-sm flex items-center gap-1 hover:bg-slate-50 ${
+                className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 hover:bg-slate-50 ${
                   l.code === lang ? "text-[#7C3AED] font-bold" : "text-gray-700"
                 }`}
               >
-                <span>{l.flag}</span>
-                <span className="mx-1" aria-hidden="true">&nbsp;</span>
+                <img
+                  src={`https://flagcdn.com/w40/${l.cc}.png`}
+                  srcSet={`https://flagcdn.com/w80/${l.cc}.png 2x`}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
+                />
                 <span className="uppercase">{l.code}</span>
-                <span className="mx-1" aria-hidden="true">&nbsp;</span>
                 <span>{l.label}</span>
               </button>
             ))}

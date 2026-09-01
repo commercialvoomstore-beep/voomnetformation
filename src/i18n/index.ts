@@ -10,17 +10,17 @@ import ur from "./ur.json";
 
 export type LangCode = "fr" | "en" | "es" | "pt" | "ar" | "zh" | "hi" | "bn" | "ru" | "ur";
 
-export const LANGUAGES: { code: LangCode; label: string; flag: string; dir: "ltr" | "rtl" }[] = [
-  { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" },
-  { code: "en", label: "English", flag: "🇬🇧", dir: "ltr" },
-  { code: "es", label: "Español", flag: "🇪🇸", dir: "ltr" },
-  { code: "pt", label: "Português", flag: "🇵🇹", dir: "ltr" },
-  { code: "ar", label: "العربية", flag: "🇸🇦", dir: "rtl" },
-  { code: "zh", label: "中文", flag: "🇨🇳", dir: "ltr" },
-  { code: "hi", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
-  { code: "bn", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
-  { code: "ru", label: "Русский", flag: "🇷🇺", dir: "ltr" },
-  { code: "ur", label: "اردو", flag: "🇵🇰", dir: "rtl" },
+export const LANGUAGES: { code: LangCode; label: string; flag: string; cc: string; dir: "ltr" | "rtl" }[] = [
+  { code: "fr", label: "Français", flag: "🇫🇷", cc: "fr", dir: "ltr" },
+  { code: "en", label: "English", flag: "🇬🇧", cc: "gb", dir: "ltr" },
+  { code: "es", label: "Español", flag: "🇪🇸", cc: "es", dir: "ltr" },
+  { code: "pt", label: "Português", flag: "🇵🇹", cc: "pt", dir: "ltr" },
+  { code: "ar", label: "العربية", flag: "🇸🇦", cc: "sa", dir: "rtl" },
+  { code: "zh", label: "中文", flag: "🇨🇳", cc: "cn", dir: "ltr" },
+  { code: "hi", label: "हिन्दी", flag: "🇮🇳", cc: "in", dir: "ltr" },
+  { code: "bn", label: "বাংলা", flag: "🇧🇩", cc: "bd", dir: "ltr" },
+  { code: "ru", label: "Русский", flag: "🇷🇺", cc: "ru", dir: "ltr" },
+  { code: "ur", label: "اردو", flag: "🇵🇰", cc: "pk", dir: "rtl" },
 ];
 
 export const DICTIONARIES: Record<Exclude<LangCode, "fr">, Record<string, string>> = {
