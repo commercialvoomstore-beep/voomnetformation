@@ -1432,7 +1432,7 @@ const Footer = ({ setCurrentPage }) => {
           </div>
 
           {/* Colonne 2 : Formations */}
-          <div className="lg:col-span-2">
+          <div className="md:col-span-1 lg:col-span-2">
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Formations</h4>
             <ul className="space-y-3">
               {FORMATIONS.map(formationLink)}
