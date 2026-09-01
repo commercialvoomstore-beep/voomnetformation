@@ -1039,6 +1039,112 @@ const About = () => (
   </div>
 );
 
+const FAQ = () => {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  const faqs = [
+    {
+      question: "Quelles sont les formations proposées par VOOMNET FORMATION ?",
+      answer: "Nous proposons des programmes certifiants dans quatre pôles : Hébergement (gouvernante, valet/femme de chambre, équipier d'étage), Restauration (serveur/hôtesse, maître d'hôtel, commis de cuisine, bar/mixology), Réception & Réservation (réceptionniste, audit de nuit, concierge) ainsi que Langues & Communication (anglais professionnel du tourisme et de l'hôtellerie)."
+    },
+    {
+      question: "Quels sont les prérequis pour s'inscrire ?",
+      answer: "Nos formations s'adressent à toute personne majeure ou mineure accompagnée, passionnée par l'hôtellerie et la restauration. Le dossier de candidature comprend une pièce d'identité, le dernier diplôme obtenu, une photo d'identité et un CV. Certains parcours peuvent recommander un niveau scolaire minimum précisé dans la fiche formation."
+    },
+    {
+      question: "Les formations sont-elles reconnues internationalement ?",
+      answer: "Oui, VOOMNET FORMATION délivre une double certification internationale reconnue dans le secteur de l'hôtellerie et de la restauration, garantissant la valeur de vos compétences auprès des employeurs en Afrique de l'Ouest et à l'international."
+    },
+    {
+      question: "Quelle est la durée d'une formation ?",
+      answer: "La durée varie selon le métier visé. La plupart des modules professionnels sont concentrés sur plusieurs semaines avec un rythme intensif alliant théorie, ateliers pratiques et immersion en entreprise. Les détails exacts sont indiqués sur chaque fiche de formation."
+    },
+    {
+      question: "Proposez-vous un accompagnement à l'insertion professionnelle ?",
+      answer: "Absolument. L'accompagnement insertion professionnelle est au cœur de notre pédagogie. Nous vous aidons à construire votre CV, à préparer vos entretiens et à vous mettre en relation avec notre réseau d'établissements partenaires en Côte d'Ivoire et dans la sous-région ouest-africaine."
+    },
+    {
+      question: "Puis-je suivre une formation si je ne réside pas en Côte d'Ivoire ?",
+      answer: "Oui, VOOMNET FORMATION accueille des candidats de l'ensemble des pays d'Afrique de l'Ouest : Bénin, Burkina Faso, Cap-Vert, Gambie, Ghana, Guinée, Guinée-Bissau, Liberia, Mali, Mauritanie, Niger, Nigeria, Sénégal, Sierra Leone et Togo. Notre équipe vous accompagne dans les démarches administratives."
+    },
+    {
+      question: "Comment s'inscrire ?",
+      answer: "Rendez-vous sur la page Contact & Inscription, remplissez le formulaire en ligne avec vos informations personnelles, votre niveau d'études, votre pays et la formation souhaitée. Notre équipe pédagogique vous recontactera dans les plus brefs délais pour finaliser votre inscription."
+    },
+    {
+      question: "Les cours sont-ils pratiques ou uniquement théoriques ?",
+      answer: "Notre méthode repose sur une pédagogie active : 70 % de pratique en conditions réelles et 30 % de théorie. Les apprenants évoluent dans des ateliers équipés et bénéficient de mises en situation professionnelles pour être immédiatement opérationnels."
+    }
+  ];
+
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Questions fréquentes</h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          Tout ce que vous devez savoir sur nos formations, nos admissions et votre avenir professionnel.
+        </p>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <div
+              key={index}
+              className={`rounded-2xl border transition-all duration-300 ${openIndex === index ? 'bg-white border-[#7C3AED]/30 shadow-lg' : 'bg-white/70 border-slate-200 hover:border-[#7C3AED]/30'}`}
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+                className="w-full flex items-center justify-between p-6 text-left"
+              >
+                <span className="flex items-center gap-4 font-bold text-[#032b5f] text-lg pr-4">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center text-sm">
+                    {index + 1}
+                  </span>
+                  {faq.question}
+                </span>
+                <ChevronDown className={`w-5 h-5 text-[#7C3AED] flex-shrink-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`} />
+              </button>
+              <div
+                className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+              >
+                <div className="px-6 pb-6 pt-0 text-gray-600 leading-relaxed text-base md:text-lg border-t border-slate-100">
+                  <p className="pt-4 pl-12">{faq.answer}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 p-8 rounded-2xl bg-[#032b5f] text-white text-center">
+          <HelpCircle className="w-10 h-10 text-[#C9A44C] mx-auto mb-4" />
+          <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: "'Butler', serif" }}>Vous ne trouvez pas votre réponse ?</h3>
+          <p className="text-gray-300 mb-6 max-w-xl mx-auto">
+            Notre équipe est à votre disposition pour répondre à toutes vos questions. Contactez-nous par téléphone, WhatsApp ou email.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="tel:+2250501690202"
+              className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-6 py-3 rounded-xl font-bold hover:bg-white transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              +225 05 01 69 02 02
+            </a>
+            <a
+              href="mailto:contact@voomnetformation.ci"
+              className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              contact@voomnetformation.ci
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
