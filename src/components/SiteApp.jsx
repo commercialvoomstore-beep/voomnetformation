@@ -442,6 +442,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 Contact
               </button>
+              <button
+                onClick={() => setCurrentPage('faq')}
+                className={navLinkClass(currentPage === 'faq')}
+              >
+                FAQ
+              </button>
 
                <div className="flex items-center h-full ml-3 xl:ml-5 gap-3 xl:gap-4 pl-4 xl:pl-6 border-l border-[#032b5f]/10">
                  <LanguageSwitcher />
