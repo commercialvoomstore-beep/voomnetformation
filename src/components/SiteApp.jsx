@@ -1447,25 +1447,7 @@ const Footer = ({ setCurrentPage }) => {
               {quickLink('Accueil', 'home')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
-              {quickLink('Espace Administrateur', 'admin')}
-              <li>
-                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  <span>Conditions générales</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  <span>Politique de confidentialité</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  <span>FAQ</span>
-                </a>
-              </li>
+              {quickLink('FAQ', 'faq')}
             </ul>
           </div>
 
