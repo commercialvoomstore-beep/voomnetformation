@@ -707,7 +707,7 @@ const Home = ({ setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="p-4 border-r border-white/10 last:border-0">
-            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">5</div>
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">4</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Pôles d'expertise</div>
           </div>
           <div className="p-4 border-r border-white/10 last:border-0">
@@ -726,12 +726,12 @@ const Home = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    {/* Aperçu des 5 Pôles */}
+    {/* Aperçu des 4 Pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 5 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
@@ -814,10 +814,10 @@ const Home = ({ setCurrentPage }) => (
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Nos Pôles de Formation</h1>
+      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 5 pôles spécialisés pour bâtir une carrière d'exception.
+        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
       </p>
     </div>
 
