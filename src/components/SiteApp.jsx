@@ -515,12 +515,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           >
             Contact &amp; Inscription
           </button>
-          <button
-            onClick={() => { setCurrentPage('faq'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'faq' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-          >
-            FAQ
-          </button>
         </div>
       </div>
     </nav>
