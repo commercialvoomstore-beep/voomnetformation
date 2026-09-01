@@ -434,6 +434,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
 
               <button
+                onClick={() => setCurrentPage('tarifs')}
+                className={navLinkClass(currentPage === 'tarifs')}
+              >
+                Tarifs
+              </button>
+
+              <button
                 onClick={() => setCurrentPage('about')}
                 className={navLinkClass(currentPage === 'about')}
               >
@@ -504,6 +511,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               ))}
             </div>
           </div>
+          <button
+            onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Tarifs
+          </button>
+
           <button
             onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
@@ -892,10 +906,96 @@ const otherPolesLinks = (currentPoleId) =>
 
 const CORE_LINKS = [
   { page: 'formations', label: 'Toutes nos formations', desc: 'Nos pôles d\'excellence et leurs métiers.' },
+  { page: 'tarifs', label: 'Nos tarifs', desc: 'Le coût de chaque formation, métier par métier.' },
   { page: 'about', label: 'À propos de VOOMNET', desc: 'Notre vision, notre mission et nos valeurs.' },
   { page: 'faq', label: 'Questions fréquentes', desc: 'Admissions, durée, certification et insertion.' },
   { page: 'contact', label: 'Contact & Inscription', desc: 'Déposez votre dossier de candidature en ligne.' },
 ];
+
+/* Tarifs par métier (FCFA) */
+const TARIFS = {
+  'serveur-hotesse': 299000,
+  'maitre-hotel': 499000,
+  'commis-cuisine': 399000,
+  'bar-mixology': 399000,
+  'gouvernante': 499000,
+  'valet-femme-chambre': 299000,
+  'equipier-etage': 299000,
+  'concierge': 299000,
+  'audit-nuit': 299000,
+  'receptionniste': 299000,
+};
+
+const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
+
+const Tarifs = ({ setCurrentPage }) => {
+  const items = FORMATIONS.flatMap((pole) =>
+    pole.roles
+      .filter((role) => TARIFS[role.id])
+      .map((role) => ({ pole, role, price: TARIFS[role.id] }))
+  );
+
+  return (
+    <div className="bg-[#FBFAF7]">
+      <div className="bg-[#032b5f] py-20 px-4 text-center">
+        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Investir dans votre avenir</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Butler', serif" }}>Nos Tarifs</h1>
+        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+          Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature.
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {items.map(({ pole, role, price }) => (
+            <button
+              key={role.id}
+              onClick={() => setCurrentPage(`metier-${role.id}`)}
+              className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
+            >
+              <div className="h-48 overflow-hidden relative">
+                <img src={role.image} alt={role.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+                  {pole.title}
+                </span>
+              </div>
+              <div className="p-6 flex flex-col flex-grow">
+                <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
+                <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">{role.shortDesc || role.description}</p>
+                <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+                  <span className="text-2xl font-black text-[#7C3AED]">{formatFcfa(price)}</span>
+                  <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
+                    Voir la page <ChevronRight className="w-4 h-4 ml-1" />
+                  </span>
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#032b5f] mb-3" style={{ fontFamily: "'Butler', serif" }}>Facilités de paiement</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto mb-6">
+            Un paiement échelonné est possible pour chaque formation. Contactez notre service admissions pour construire votre plan de financement.
+          </p>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-colors uppercase text-sm tracking-wider shadow-lg"
+          >
+            <Send className="w-4 h-4" /> Demander un devis
+          </button>
+        </div>
+      </div>
+
+      <RelatedLinks
+        title="Poursuivre votre visite"
+        setCurrentPage={setCurrentPage}
+        links={CORE_LINKS.filter((l) => l.page !== 'tarifs')}
+      />
+    </div>
+  );
+};
+
 
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
@@ -1133,7 +1233,7 @@ const About = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[2], CORE_LINKS[3]]} />
+    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'faq', 'contact'].includes(l.page))} />
   </div>
 );
 
@@ -1240,7 +1340,7 @@ const FAQ = ({ setCurrentPage }) => {
         </div>
       </div>
 
-       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[3]]} />
+       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'about', 'contact'].includes(l.page))} />
     </div>
    );
 };
@@ -1510,7 +1610,7 @@ const Contact = ({ setCurrentPage }) => {
         </div>
       </div>
 
-     <RelatedLinks title="Avant de déposer votre dossier" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[2]]} />
+     <RelatedLinks title="Avant de déposer votre dossier" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'about', 'faq'].includes(l.page))} />
     </div>
   );
 };
@@ -1666,6 +1766,7 @@ const Footer = ({ setCurrentPage }) => {
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
+              {quickLink('Nos Tarifs', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
               {quickLink('FAQ', 'faq')}
@@ -1805,6 +1906,7 @@ function SiteContent() {
     switch (currentPage) {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
+      case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
