@@ -1082,11 +1082,15 @@ const Contact = () => {
       return;
     }
     form.reset();
+    setPays('');
+    setSexe('');
+    setNationalite('');
     setFeedback({ type: 'success', text: 'Votre candidature a bien été enregistrée. Notre équipe vous contactera rapidement.' });
   };
 
 
   return (
+
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
