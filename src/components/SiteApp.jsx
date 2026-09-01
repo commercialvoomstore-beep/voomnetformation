@@ -1470,7 +1470,7 @@ const Footer = ({ setCurrentPage }) => {
           </div>
 
           {/* Colonne 4 : Horaires & admissions */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-1 lg:col-span-3">
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Contact & Horaires</h4>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
