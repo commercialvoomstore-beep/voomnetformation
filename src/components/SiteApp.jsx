@@ -909,6 +909,79 @@ const CORE_LINKS = [
   { page: 'contact', label: 'Contact & Inscription', desc: 'Déposez votre dossier de candidature en ligne.' },
 ];
 
+const TARIFS = [
+  { metier: 'Serveur / Hôtesse d\'accueil', prix: 299000, icone: 'service' },
+  { metier: 'Maître d\'hôtel', prix: 499000, icone: 'maitre' },
+  { metier: 'Commis de cuisine', prix: 399000, icone: 'cuisine' },
+  { metier: 'Gouvernant / Gouvernante générale', prix: 499000, icone: 'gouvernante' },
+  { metier: 'Valet / Femme de chambre', prix: 299000, icone: 'valet' },
+  { metier: 'Équipier d\'étage / Agent sanitaire', prix: 299000, icone: 'equipier' },
+  { metier: 'Concierge / Responsable Client', prix: 299000, icone: 'concierge' },
+  { metier: 'Auditeur de nuit', prix: 299000, icone: 'nuit' },
+  { metier: 'Réceptionniste / Réservations', prix: 299000, icone: 'reception' },
+  { metier: 'Barman / Service des boissons', prix: 399000, icone: 'bar' },
+];
+
+const formatFCFA = (montant) =>
+  new Intl.NumberFormat('fr-FR').format(montant) + ' FCFA';
+
+const Tarifs = ({ setCurrentPage }) => (
+  <div className="animate-fade-in bg-slate-50 pb-20">
+    <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-20"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span className="inline-block text-[#C9A44C] text-[11px] uppercase tracking-[0.32em] font-medium mb-4">Investissement dans votre avenir</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-6" style={{ fontFamily: "'Butler', serif" }}>Nos tarifs de formation</h1>
+        <p className="text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+          Des programmes certifiants à des tarifs transparents. Choisissez votre métier et démarrez votre carrière dans l'hôtellerie et la restauration de luxe.
+        </p>
+      </div>
+    </div>
+
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {TARIFS.map((item, idx) => (
+          <div key={idx} className="bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden group flex flex-col">
+            <div className="h-2 bg-gradient-to-r from-[#032b5f] via-[#7C3AED] to-[#C9A44C]"></div>
+            <div className="p-8 flex-grow flex flex-col">
+              <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-[#7C3AED] mb-6 group-hover:bg-[#7C3AED] group-hover:text-white transition-colors">
+                <GraduationCap className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-[#032b5f] mb-4" style={{ fontFamily: "'Butler', serif" }}>{item.metier}</h3>
+              <div className="mt-auto pt-6 border-t border-slate-100">
+                <span className="block text-xs text-gray-500 uppercase tracking-wider mb-1">Investissement</span>
+                <span className="block text-3xl font-black text-[#032b5f]">{formatFCFA(item.prix)}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-16 bg-[#032b5f] rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+        <div className="relative z-10">
+          <h2 className="text-2xl md:text-4xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Prêt à investir dans votre avenir ?</h2>
+          <p className="text-gray-300 max-w-2xl mx-auto mb-8 text-lg">
+            Inscrivez-vous dès maintenant et rejoignez l'élite africaine de l'hospitalité. Notre équipe vous accompagne dans la constitution de votre dossier.
+          </p>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center bg-[#C9A44C] text-[#032b5f] px-10 py-5 font-semibold hover:bg-[#dbb85f] transition-all uppercase text-[11px] tracking-[0.22em] shadow-xl"
+          >
+            Je candidate maintenant
+            <ChevronRight className="ml-2 w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <RelatedLinks
+      title="Accédez directement à nos pages"
+      setCurrentPage={setCurrentPage}
+      links={CORE_LINKS.filter((l) => l.page !== 'tarifs')}
+    />
+  </div>
+);
+
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
