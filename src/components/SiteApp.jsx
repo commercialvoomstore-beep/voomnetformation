@@ -517,6 +517,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             À Propos
           </button>
           <button
+            onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Tarifs
+          </button>
+          <button
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
           >
