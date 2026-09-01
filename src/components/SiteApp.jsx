@@ -1441,7 +1441,7 @@ const Footer = ({ setCurrentPage }) => {
           </div>
 
           {/* Colonne 3 : Liens utiles */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-1 lg:col-span-3">
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
