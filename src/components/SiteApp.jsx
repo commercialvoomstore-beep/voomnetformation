@@ -342,18 +342,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Bandeau supérieur */}
-       <div className="hidden lg:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="flex items-center justify-between h-9 text-[11px] tracking-[0.1em]">
-             <div className="flex items-center gap-6">
-               <span className="flex items-center gap-2">
-                 <Phone className="w-3.5 h-3.5 text-[#C9A44C]" />
+       <div className="block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
+         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+           <div className="flex items-center justify-between h-8 lg:h-9 text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.1em]">
+             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+               <a href="tel:+2250501690202" className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap font-semibold hover:text-[#C9A44C] transition-colors">
+                 <Phone className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
                  +225 05 01 69 02 02
-               </span>
-               <span className="hidden xl:flex items-center gap-2">
-                 <Mail className="w-3.5 h-3.5 text-[#C9A44C]" />
-                 contact@voomnetformation.ci
-               </span>
+               </a>
+               <a href="mailto:contact@voomnetformation.ci" className="hidden sm:flex items-center gap-2 min-w-0 hover:text-[#C9A44C] transition-colors">
+                 <Mail className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
+                 <span className="truncate">contact@voomnetformation.ci</span>
+               </a>
              </div>
              <span className="hidden xl:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
                Institut d'Excellence — Hôtellerie &amp; Restauration
@@ -361,6 +361,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
            </div>
          </div>
        </div>
+
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
