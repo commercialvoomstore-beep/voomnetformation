@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   Sparkles,
   Mail,
+  HelpCircle,
   Facebook,
   Instagram,
   Linkedin,
