@@ -342,18 +342,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Bandeau supérieur */}
-       <div className="hidden lg:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="flex items-center justify-between h-9 text-[11px] tracking-[0.1em]">
-             <div className="flex items-center gap-6">
-               <span className="flex items-center gap-2">
-                 <Phone className="w-3.5 h-3.5 text-[#C9A44C]" />
+       <div className="block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
+         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+           <div className="flex items-center justify-between h-8 lg:h-9 text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.1em]">
+             <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+               <a href="tel:+2250501690202" className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap font-semibold hover:text-[#C9A44C] transition-colors">
+                 <Phone className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
                  +225 05 01 69 02 02
-               </span>
-               <span className="hidden xl:flex items-center gap-2">
-                 <Mail className="w-3.5 h-3.5 text-[#C9A44C]" />
-                 contact@voomnetformation.ci
-               </span>
+               </a>
+               <a href="mailto:contact@voomnetformation.ci" className="hidden sm:flex items-center gap-2 min-w-0 hover:text-[#C9A44C] transition-colors">
+                 <Mail className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
+                 <span className="truncate">contact@voomnetformation.ci</span>
+               </a>
              </div>
              <span className="hidden xl:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
                Institut d'Excellence — Hôtellerie &amp; Restauration
@@ -361,6 +361,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
            </div>
          </div>
        </div>
+
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -443,12 +444,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 Contact
               </button>
-              <button
-                onClick={() => setCurrentPage('faq')}
-                className={navLinkClass(currentPage === 'faq')}
-              >
-                FAQ
-              </button>
 
                <div className="flex items-center h-full ml-3 xl:ml-5 gap-3 xl:gap-4 pl-4 xl:pl-6 border-l border-[#032b5f]/10">
                  <LanguageSwitcher />
@@ -519,12 +514,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
           >
             Contact &amp; Inscription
-          </button>
-          <button
-            onClick={() => { setCurrentPage('faq'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'faq' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-          >
-            FAQ
           </button>
         </div>
       </div>
@@ -668,6 +657,50 @@ const Home = ({ setCurrentPage }) => (
         </div>
       </div>
     </div>
+
+    {/* FAQ sur la page d'accueil */}
+    <section className="bg-[#FBFAF7] py-20 sm:py-24" aria-labelledby="faq-accueil-title">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Questions fréquentes</span>
+          <h2 id="faq-accueil-title" className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Tout savoir avant de rejoindre VOOMNET</h2>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
+        </div>
+        <div className="space-y-3">
+          {[
+            {
+              question: "Quelles sont les formations proposées ?",
+              answer: "VOOMNET propose des parcours certifiants en Hébergement, Restauration et Bar / Mixology, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
+            },
+            {
+              question: "Quels sont les prérequis pour s'inscrire ?",
+              answer: "Les formations sont ouvertes aux personnes passionnées par l'hôtellerie et la restauration. Votre dossier comprend notamment une pièce d'identité, votre dernier niveau d'études, une photo et un CV."
+            },
+            {
+              question: "Les formations sont-elles pratiques ?",
+              answer: "Oui. Notre pédagogie associe ateliers pratiques, mises en situation professionnelles, apports théoriques et accompagnement personnalisé vers l'emploi."
+            },
+            {
+              question: "Comment déposer ma candidature ?",
+              answer: "Remplissez le formulaire de candidature en ligne avec votre pays, votre niveau d'études et la formation souhaitée. Notre équipe vous recontactera rapidement."
+            }
+          ].map((faq) => (
+            <details key={faq.question} className="group bg-white border border-slate-200 rounded-xl shadow-sm open:border-[#7C3AED]/30 open:shadow-md">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-bold text-[#032b5f] text-base sm:text-lg [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0">{faq.question}</span>
+                <ChevronDown className="w-5 h-5 shrink-0 text-[#7C3AED] transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="px-5 pb-5 sm:px-6 sm:pb-6 text-gray-600 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <button onClick={() => setCurrentPage('contact')} className="inline-flex items-center gap-2 text-[#7C3AED] font-bold uppercase tracking-wider text-sm hover:underline">
+            Besoin d'un accompagnement ? <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </section>
 
     {/* Chiffres Clés */}
     <div className="py-16 bg-[#032b5f] text-white">
@@ -1729,7 +1762,7 @@ function SiteContent() {
         setIsMenuOpen={setIsMenuOpen}
       />
       
-      <main className="flex-grow pt-[72px] md:pt-[120px]">
+      <main className="flex-grow pt-[104px] lg:pt-[120px]">
         {renderPage()}
       </main>
       
