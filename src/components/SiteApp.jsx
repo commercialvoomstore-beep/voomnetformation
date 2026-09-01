@@ -1640,7 +1640,7 @@ function SiteContent() {
         {renderPage()}
       </main>
       
-      <Footer />
+      <Footer setCurrentPage={setCurrentPage} />
       
       <a 
         href="https://wa.me/2250501690202" 
