@@ -1,0 +1,2 @@
+- [x] Corriger l'affichage et le maillage des pages du site.
+- [x] Améliorer la lisibilité de « Voomnet Formation » sur mobile.

@@ -59,10 +59,10 @@ const FORMATIONS = [
         shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
         longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
         image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Organisation et supervision du service d'étage",
-          "Module 2 — Contrôle qualité et inspection",
-          "Module 3 — Gestion des stocks, du linge et des produits"
+        sections: [
+          "Section 1 — Organisation et supervision du service d'étage",
+          "Section 2 — Contrôle qualité et inspection",
+          "Section 3 — Gestion des stocks, du linge et des produits"
         ]
       },
       {
@@ -71,10 +71,10 @@ const FORMATIONS = [
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
         image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Techniques de nettoyage et remise en état",
-          "Module 2 — Normes d'hygiène, sécurité et protocoles",
-          "Module 3 — Organisation du travail quotidien et relation client"
+        sections: [
+          "Section 1 — Techniques de nettoyage et remise en état",
+          "Section 2 — Normes d'hygiène, sécurité et protocoles",
+          "Section 3 — Organisation du travail quotidien et relation client"
         ]
       },
       {
@@ -83,10 +83,10 @@ const FORMATIONS = [
         shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
         longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
         image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Entretien des parties communes et circulation",
-          "Module 2 — Hygiène sanitaire et gestion des déchets",
-          "Module 3 — Sécurité, maintenance de premier niveau"
+        sections: [
+          "Section 1 — Entretien des parties communes et circulation",
+          "Section 2 — Hygiène sanitaire et gestion des déchets",
+          "Section 3 — Sécurité, maintenance de premier niveau"
         ]
       }
     ]
@@ -105,10 +105,10 @@ const FORMATIONS = [
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Accueil, réservations et placement",
-          "Module 2 — Service à table et prise de commande",
-          "Module 3 — Gestion des réclamations et de la caisse"
+        sections: [
+          "Section 1 — Accueil, réservations et placement",
+          "Section 2 — Service à table et prise de commande",
+          "Section 3 — Gestion des réclamations et de la caisse"
         ]
       },
       {
@@ -117,10 +117,10 @@ const FORMATIONS = [
         shortDesc: 'Superviseur de l\'accueil et du service en salle, garant de l\'expérience client.',
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
         image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Organisation et supervision du service en salle",
-          "Module 2 — Relation client et gestion des réclamations",
-          "Module 3 — Management de l'équipe et contrôle qualité"
+        sections: [
+          "Section 1 — Organisation et supervision du service en salle",
+          "Section 2 — Relation client et gestion des réclamations",
+          "Section 3 — Management de l'équipe et contrôle qualité"
         ]
       },
       {
@@ -129,10 +129,10 @@ const FORMATIONS = [
         shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
         image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Hygiène, HACCP et sécurité au poste",
-          "Module 2 — Mise en place et assistance au chef de partie",
-          "Module 3 — Nettoyage, rangement et gestion des stocks"
+        sections: [
+          "Section 1 — Hygiène, HACCP et sécurité au poste",
+          "Section 2 — Mise en place et assistance au chef de partie",
+          "Section 3 — Nettoyage, rangement et gestion des stocks"
         ]
       },
       {
@@ -141,11 +141,11 @@ const FORMATIONS = [
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
         image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Service et présentation des mets et boissons au bar",
-          "Module 2 — Service à table des mets et boissons",
-          "Module 3 — Service responsable des boissons alcoolisées",
-          "Modules 4 — L'Art de la Mixologie et du Service des Cocktails"
+        sections: [
+          "Section 1 — Service et présentation des mets et boissons au bar",
+          "Section 2 — Service à table des mets et boissons",
+          "Section 3 — Service responsable des boissons alcoolisées",
+          "Section 4 — L'Art de la Mixologie et du Service des Cocktails"
         ]
       }
     ]
@@ -164,10 +164,10 @@ const FORMATIONS = [
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Accueil, check-in/check-out et planning des chambres",
-          "Module 2 — Gestion des réservations et des canaux de distribution",
-          "Module 3 — Supervision de l'équipe et situations délicates"
+        sections: [
+          "Section 1 — Accueil, check-in/check-out et planning des chambres",
+          "Section 2 — Gestion des réservations et des canaux de distribution",
+          "Section 3 — Supervision de l'équipe et situations délicates"
         ]
       },
       {
@@ -176,10 +176,10 @@ const FORMATIONS = [
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
         longDesc: 'L\'agent d\'audit de nuit assure la clôture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Clôture journalière et contrôle des transactions",
-          "Module 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
-          "Module 3 — Rapports de nuit et transmission à l'équipe du matin"
+        sections: [
+          "Section 1 — Clôture journalière et contrôle des transactions",
+          "Section 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
+          "Section 3 — Rapports de nuit et transmission à l'équipe du matin"
         ]
       },
       {
@@ -188,10 +188,10 @@ const FORMATIONS = [
         shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
         longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
         image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
-          "Module 1 — Service de conciergerie et recommandations",
-          "Module 2 — Gestion des bagages et services voiturier/transport",
-          "Module 3 — Expérience client globale et demandes spéciales"
+        sections: [
+          "Section 1 — Service de conciergerie et recommandations",
+          "Section 2 — Gestion des bagages et services voiturier/transport",
+          "Section 3 — Expérience client globale et demandes spéciales"
         ]
       }
     ]
@@ -208,25 +208,25 @@ const FORMATIONS = [
         id: 'anglais-tourisme-hotellerie',
         title: 'Anglais Professionnel du Tourisme et de l\'Hôtellerie',
         shortDesc: 'Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.',
-        longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois modules progressifs : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
+        longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois sections progressives : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
         image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-        modules: [
+        sections: [
           {
-            name: "Module prérequis 1 — Bases de la langue anglaise/débutant",
+            name: "Section prérequis 1 — Bases de la langue anglaise/débutant",
             duration: "50 h",
             days: "7 jours",
             organization: "6 jours × 7 h + 1 jour × 4 h",
             content: "Grammaire fondamentale, vocabulaire courant, présentations, expressions de base et compréhension orale initiale."
           },
           {
-            name: "Module prérequis 2 — Consolidation avant la spécialisation touristique/intermédiaire",
+            name: "Section prérequis 2 — Consolidation avant la spécialisation touristique/intermédiaire",
             duration: "50 h",
             days: "7 jours",
             organization: "6 jours × 7 h + 1 jour × 4 h",
             content: "Communication professionnelle, conversations téléphoniques, rédaction de courriels et prise de parole en public."
           },
           {
-            name: "Module de formation Niveau 3 — ANGLAIS du touriste et de l'hôtellerie / professionnel",
+            name: "Section de formation Niveau 3 — ANGLAIS du touriste et de l'hôtellerie / professionnel",
             duration: "40 h",
             days: "6 jours",
             organization: "4 jours × 6 h + 2 jours × 8 h",
@@ -367,22 +367,22 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-4 sm:mr-6 lg:mr-12 min-w-0" onClick={() => setCurrentPage('home')}>
-              <div className="flex-shrink-0 flex items-center min-w-0">
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-12 min-w-0" onClick={() => setCurrentPage('home')}>
+              <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-10 lg:h-12 w-auto object-contain"
+                  className="h-9 sm:h-10 lg:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-3 lg:ml-4 pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-base lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none min-w-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    <span className="flex items-center whitespace-nowrap" data-no-translate>
-                      <span className="text-[#032b5f]">Voomnet</span>
-                      <span className="text-[#C9A44C] ml-1.5">Formation</span>
-                    </span>
-                   <span className="hidden lg:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
-                     Hôtellerie &amp; Restauration
+                 <span className="ml-2 sm:ml-3 lg:ml-4 pl-2 sm:pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                   <span className="flex flex-col sm:flex-row sm:items-center leading-tight" data-no-translate>
+                     <span className="text-[#032b5f]">Voomnet</span>
+                     <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
                    </span>
-                 </span>
+                  <span className="hidden lg:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
+                    Hôtellerie &amp; Restauration
+                  </span>
+                </span>
               </div>
             </div>
 
@@ -848,8 +848,54 @@ const Formations = ({ setCurrentPage }) => (
         ))}
       </div>
     </div>
+
+    <RelatedLinks
+      title="Accédez directement à nos pages"
+      setCurrentPage={setCurrentPage}
+      links={[...FORMATIONS.map((p) => ({ page: `pole-${p.id}`, label: p.title, desc: p.description })), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
+    />
   </div>
 );
+
+const RelatedLinks = ({ title = 'À découvrir également', links, setCurrentPage }) => (
+  <nav aria-label="Maillage interne" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+      <h2 className="text-xl md:text-2xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>
+        {title}
+      </h2>
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {links.map((link) => (
+          <li key={link.page + link.label}>
+            <button
+              onClick={() => setCurrentPage(link.page)}
+              className="w-full text-left flex items-start gap-3 rounded-xl border border-slate-200 px-4 py-3 hover:border-[#7C3AED] hover:bg-violet-50 transition-colors group"
+            >
+              <ChevronRight className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5 group-hover:translate-x-1 transition-transform" />
+              <span>
+                <span className="block font-bold text-[#032b5f] text-sm">{link.label}</span>
+                {link.desc && <span className="block text-xs text-gray-500 mt-1 leading-relaxed">{link.desc}</span>}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+);
+
+const otherPolesLinks = (currentPoleId) =>
+  FORMATIONS.filter((p) => p.id !== currentPoleId).map((p) => ({
+    page: `pole-${p.id}`,
+    label: p.title,
+    desc: p.description,
+  }));
+
+const CORE_LINKS = [
+  { page: 'formations', label: 'Toutes nos formations', desc: 'Nos pôles d\'excellence et leurs métiers.' },
+  { page: 'about', label: 'À propos de VOOMNET', desc: 'Notre vision, notre mission et nos valeurs.' },
+  { page: 'faq', label: 'Questions fréquentes', desc: 'Admissions, durée, certification et insertion.' },
+  { page: 'contact', label: 'Contact & Inscription', desc: 'Déposez votre dossier de candidature en ligne.' },
+];
 
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
@@ -893,6 +939,12 @@ const PolePage = ({ pole, setCurrentPage }) => (
         ))}
       </div>
     </div>
+
+    <RelatedLinks
+      title="Explorer les autres pôles et pages"
+      setCurrentPage={setCurrentPage}
+      links={[...otherPolesLinks(pole.id), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
+    />
   </div>
 );
 
@@ -944,31 +996,31 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
               {metier.longDesc}
             </p>
-            {metier.modules && (
+            {metier.sections && (
               <div className="mb-6 bg-violet-50 p-6 rounded-xl border border-violet-100">
                 <h4 className="font-bold text-[#032b5f] mb-4 text-lg font-serif">Programme de la formation :</h4>
                 <ul className="space-y-4">
-                  {metier.modules.map((mod, i) => (
-                    typeof mod === 'string' ? (
+                  {metier.sections.map((section, i) => (
+                    typeof section === 'string' ? (
                       <li key={i} className="flex items-start">
                         <ChevronRight className="w-5 h-5 text-[#7C3AED] mr-3 shrink-0 mt-0.5" />
-                        <span className="text-gray-700 font-medium">{mod}</span>
+                        <span className="text-gray-700 font-medium">{section}</span>
                       </li>
                     ) : (
                       <li key={i} className="bg-white p-5 rounded-xl shadow-sm border border-violet-100 flex flex-col">
                         <div className="font-bold text-[#032b5f] mb-3 text-base md:text-lg flex items-start">
                           <ChevronRight className="w-5 h-5 text-[#B08D2F] mr-2 shrink-0 mt-0.5" />
-                          {mod.name}
+                          {section.name}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 md:ml-7">
                           <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-md text-xs md:text-sm font-bold border border-amber-200">
-                            ⏳ Durée : {mod.duration}
+                            ⏳ Durée : {section.duration}
                           </span>
                           <span className="bg-violet-100 text-[#7C3AED] px-3 py-1 rounded-md text-xs md:text-sm font-bold border border-violet-200">
-                            📅 {mod.days}
+                            📅 {section.days}
                           </span>
                           <span className="text-gray-500 text-xs md:text-sm font-medium bg-gray-50 px-3 py-1 rounded-md border border-gray-200">
-                            ⚙️ Org. : {mod.organization}
+                            ⚙️ Org. : {section.organization}
                           </span>
                         </div>
                       </li>
@@ -1037,10 +1089,20 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
         </div>
       </div>
     </div>
+
+    <RelatedLinks
+      title="Poursuivre votre parcours"
+      setCurrentPage={setCurrentPage}
+      links={[
+        { page: `pole-${pole.id}`, label: `Tous les métiers du ${pole.title}`, desc: 'Retour à la présentation de ce pôle.' },
+        ...pole.roles.filter((role) => role.id !== metier.id).map((role) => ({ page: `metier-${role.id}`, label: role.title, desc: role.shortDesc })),
+        ...CORE_LINKS.filter((l) => l.page !== 'formations'),
+      ]}
+    />
   </div>
 );
 
-const About = () => (
+const About = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-white pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET</h1>
@@ -1070,10 +1132,12 @@ const About = () => (
         </div>
       </div>
     </div>
+
+    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[2], CORE_LINKS[3]]} />
   </div>
 );
 
-const FAQ = () => {
+const FAQ = ({ setCurrentPage }) => {
   const [openIndex, setOpenIndex] = useState(0);
 
   const faqs = [
@@ -1091,7 +1155,7 @@ const FAQ = () => {
     },
     {
       question: "Quelle est la durée d'une formation ?",
-      answer: "La durée varie selon le métier visé. La plupart des modules professionnels sont concentrés sur plusieurs semaines avec un rythme intensif alliant théorie, ateliers pratiques et immersion en entreprise. Les détails exacts sont indiqués sur chaque fiche de formation."
+      answer: "La durée varie selon le métier visé. La plupart des sections professionnelles sont concentrées sur plusieurs semaines avec un rythme intensif alliant théorie, ateliers pratiques et immersion en entreprise. Les détails exacts sont indiqués sur chaque fiche de formation."
     },
     {
       question: "Proposez-vous un accompagnement à l'insertion professionnelle ?",
@@ -1175,11 +1239,13 @@ const FAQ = () => {
           </div>
         </div>
       </div>
+
+       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[3]]} />
     </div>
-  );
+   );
 };
 
-const Contact = () => {
+const Contact = ({ setCurrentPage }) => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [pays, setPays] = useState('');
@@ -1443,6 +1509,8 @@ const Contact = () => {
           </div>
         </div>
       </div>
+
+     <RelatedLinks title="Avant de déposer votre dossier" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[2]]} />
     </div>
   );
 };
@@ -1737,9 +1805,9 @@ function SiteContent() {
     switch (currentPage) {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
-      case 'about': return <About />;
-      case 'faq': return <FAQ />;
-      case 'contact': return <Contact />;
+      case 'about': return <About setCurrentPage={setCurrentPage} />;
+      case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
+      case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
   };
