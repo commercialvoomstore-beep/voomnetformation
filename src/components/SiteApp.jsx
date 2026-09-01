@@ -1,5 +1,6 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
+import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
@@ -1065,7 +1066,7 @@ const About = () => (
           </div>
         </div>
         <div>
-          <img src="https://images.unsplash.com/photo-1578507005111-7eb92ba4694b?ixlib=rb-4.0.3" alt="École" className="rounded-2xl shadow-2xl w-full object-cover" />
+          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
         </div>
       </div>
     </div>
