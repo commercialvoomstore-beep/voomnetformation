@@ -1564,7 +1564,6 @@ const Footer = ({ setCurrentPage }) => {
     </footer>
   );
 };
-);
 
 export default function App() {
   return (
