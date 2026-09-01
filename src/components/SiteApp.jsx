@@ -1760,18 +1760,18 @@ const Footer = ({ setCurrentPage }) => {
   );
 };
 
-export default function App() {
+export default function App({ initialPage = 'home' }) {
   return (
     <LanguageProvider>
       <Translated>
-        <SiteContent />
+        <SiteContent initialPage={initialPage} />
       </Translated>
     </LanguageProvider>
   );
 }
 
-function SiteContent() {
-  const [currentPage, setCurrentPage] = useState('home');
+function SiteContent({ initialPage = 'home' }) {
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
