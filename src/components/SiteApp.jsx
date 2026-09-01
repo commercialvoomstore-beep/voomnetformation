@@ -505,59 +505,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           >
             Contact &amp; Inscription
           </button>
-        </div>
-      </div>
-        </div>
-      </div>
-
-
-      <div className={`md:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
-        <div className="px-4 space-y-2">
-          <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-violet-50 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-violet-100">
-            <Phone className="w-5 h-5 mr-2 text-[#7C3AED]" />
-            +225 05 01 69 02 02
-          </a>
-          <button
-            onClick={() => { setCurrentPage('home'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'home' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-          >
-            Accueil
-          </button>
-          
-          <div className="py-1">
-            <button
-              onClick={() => { setCurrentPage('formations'); setIsMenuOpen(false); }}
-              className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'formations' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-            >
-              Toutes les Formations
-            </button>
-            <div className="pl-4 space-y-1 mt-1 border-l-2 border-violet-100 ml-4">
-              {FORMATIONS.map(pole => (
-                <button
-                  key={pole.id}
-                  onClick={() => { setCurrentPage(`pole-${pole.id}`); setIsMenuOpen(false); }}
-                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${currentPage === `pole-${pole.id}` ? 'text-[#7C3AED] bg-violet-50' : 'text-gray-600'}`}
-                >
-                  {pole.title}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-          >
-            À Propos
-          </button>
-          <button
-            onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
-          >
-            Contact & Inscription
-          </button>
-        </div>
-      </div>
     </nav>
   );
 };
