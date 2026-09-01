@@ -333,7 +333,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
       {/* Bandeau supérieur */}
-       <div className="hidden md:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
+       <div className="hidden lg:block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
            <div className="flex items-center justify-between h-9 text-[11px] tracking-[0.1em]">
              <div className="flex items-center gap-6">
@@ -341,12 +341,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                  <Phone className="w-3.5 h-3.5 text-[#C9A44C]" />
                  +225 05 01 69 02 02
                </span>
-               <span className="hidden lg:flex items-center gap-2">
+               <span className="hidden xl:flex items-center gap-2">
                  <Mail className="w-3.5 h-3.5 text-[#C9A44C]" />
                  contact@voomnetformation.ci
                </span>
              </div>
-             <span className="hidden lg:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
+             <span className="hidden xl:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
                Institut d'Excellence — Hôtellerie &amp; Restauration
              </span>
            </div>
@@ -355,27 +355,27 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-[72px] md:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-6 md:mr-12" onClick={() => setCurrentPage('home')}>
-              <div className="flex-shrink-0 flex items-center">
+          <div className="flex justify-between h-[72px] lg:h-[84px]">
+            <div className="flex items-center cursor-pointer mr-4 sm:mr-6 lg:mr-12 min-w-0" onClick={() => setCurrentPage('home')}>
+              <div className="flex-shrink-0 flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-10 md:h-12 w-auto object-contain"
+                  className="h-10 lg:h-12 w-auto object-contain"
                 />
-                 <span className="ml-3 md:ml-4 pl-3 md:pl-4 border-l border-[#C9A44C]/60 text-base md:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                   <span className="flex items-center">
+                 <span className="ml-3 lg:ml-4 pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-base lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none min-w-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                   <span className="flex items-center whitespace-nowrap">
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] ml-1.5">Formation</span>
                    </span>
-                   <span className="hidden md:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
+                   <span className="hidden lg:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
                      Hôtellerie &amp; Restauration
                    </span>
                  </span>
               </div>
             </div>
 
-            <div className="hidden md:flex items-center space-x-7 lg:space-x-9 h-full">
+            <div className="hidden lg:flex items-center space-x-7 xl:space-x-9 h-full">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -435,18 +435,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-3 lg:ml-5 gap-3 lg:gap-4 pl-4 lg:pl-6 border-l border-[#032b5f]/10">
+               <div className="flex items-center h-full ml-3 xl:ml-5 gap-3 xl:gap-4 pl-4 xl:pl-6 border-l border-[#032b5f]/10">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-5 lg:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] lg:text-xs tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-5 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] xl:text-xs tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
                </div>
             </div>
 
-            <div className="md:hidden flex items-center gap-2">
+            <div className="lg:hidden flex items-center gap-2 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -457,6 +457,56 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+
+      <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+        <div className="px-4 space-y-2">
+          <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-violet-50 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-violet-100">
+            <Phone className="w-5 h-5 mr-2 text-[#7C3AED]" />
+            +225 05 01 69 02 02
+          </a>
+          <button
+            onClick={() => { setCurrentPage('home'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'home' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Accueil
+          </button>
+          
+          <div className="py-1">
+            <button
+              onClick={() => { setCurrentPage('formations'); setIsMenuOpen(false); }}
+              className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'formations' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            >
+              Toutes les Formations
+            </button>
+            <div className="pl-4 space-y-1 mt-1 border-l-2 border-violet-100 ml-4">
+              {FORMATIONS.map(pole => (
+                <button
+                  key={pole.id}
+                  onClick={() => { setCurrentPage(`pole-${pole.id}`); setIsMenuOpen(false); }}
+                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${currentPage === `pole-${pole.id}` ? 'text-[#7C3AED] bg-violet-50' : 'text-gray-600'}`}
+                >
+                  {pole.title}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button
+            onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            À Propos
+          </button>
+          <button
+            onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Contact &amp; Inscription
+          </button>
+        </div>
+      </div>
         </div>
       </div>
 
