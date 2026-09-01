@@ -1287,7 +1287,27 @@ const Contact = () => {
   );
 };
 
+const NATIONALITY_MAP = {
+  "Côte d'Ivoire": { male: "Ivoirien", female: "Ivoirienne" },
+  "Bénin": { male: "Béninois", female: "Béninoise" },
+  "Togo": { male: "Togolais", female: "Togolaise" },
+  "Sierra Leone": { male: "Sierra-Léonais", female: "Sierra-Léonaise" },
+  "Sénégal": { male: "Sénégalais", female: "Sénégalaise" },
+  "Nigeria": { male: "Nigérian", female: "Nigériane" },
+  "Niger": { male: "Nigérien", female: "Nigérienne" },
+  "Mauritanie": { male: "Mauritanien", female: "Mauritanienne" },
+  "Mali": { male: "Malien", female: "Malienne" },
+  "Liberia": { male: "Libérien", female: "Libérienne" },
+  "Guinée-Bissau": { male: "Bissau-Guinéen", female: "Bissau-Guinéenne" },
+  "Guinée": { male: "Guinéen", female: "Guinéenne" },
+  "Ghana": { male: "Ghanéen", female: "Ghanéenne" },
+  "Gambie": { male: "Gambien", female: "Gambienne" },
+  "Cap-Vert": { male: "Cap-Verdien", female: "Cap-Verdienne" },
+  "Burkina Faso": { male: "Burkinabè", female: "Burkinabè" },
+};
+
 const COUNTRIES = [
+
   { name: "Côte d'Ivoire", flag: "🇨🇮", code: "CI" },
   { name: "Bénin", flag: "🇧🇯", code: "BJ" },
   { name: "Burkina Faso", flag: "🇧🇫", code: "BF" },
