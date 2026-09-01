@@ -25,7 +25,15 @@ import {
   Star,
   ShieldCheck,
   Sparkles,
-  Mail
+  Mail,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+  GraduationCap,
+  FileText,
+  CalendarDays,
+  Send
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
