@@ -1333,80 +1333,237 @@ const COUNTRIES = [
   { name: "Togo", flag: "🇹🇬", code: "TG" },
 ];
 
-const Footer = () => (
-  <footer className="bg-[#021d42] text-gray-400 py-16 border-t-4 border-[#7C3AED]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
-        <div className="lg:col-span-1">
-          <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
-            <img 
-              src={logoVoomnet} 
-              alt="Logo VOOMNET Formation" 
-              className="h-10 w-auto object-contain"
-            />
-            <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>
-              Voomnet <span className="text-[#7C3AED]">Formation</span>
-            </span>
+const Footer = ({ setCurrentPage }) => {
+  const quickLink = (label, page) => (
+    <li>
+      <button
+        onClick={() => setCurrentPage(page)}
+        className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors text-left"
+      >
+        <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+        <span>{label}</span>
+      </button>
+    </li>
+  );
+
+  const formationLink = (pole) => (
+    <li key={pole.id}>
+      <button
+        onClick={() => setCurrentPage(`pole-${pole.id}`)}
+        className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors text-left w-full"
+      >
+        <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+        <span>{pole.title}</span>
+      </button>
+    </li>
+  );
+
+  return (
+    <footer className="bg-[#021d42] text-gray-400 border-t-4 border-[#7C3AED]">
+      {/* Barre d'accroche admissions */}
+      <div className="bg-[#7C3AED]/10 border-b border-[#7C3AED]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex items-start md:items-center gap-4">
+              <div className="p-3 rounded-xl bg-[#7C3AED]/20 text-[#7C3AED]">
+                <GraduationCap className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-white font-bold text-lg" style={{ fontFamily: "'Butler', serif" }}>Admissions ouvertes toute l'année</h3>
+                <p className="text-sm text-gray-400">Candidatures acceptées dans toute l'Afrique de l'Ouest et au-delà.</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#7C3AED] text-white font-semibold text-sm hover:bg-[#6d28d9] transition-colors shadow-lg shadow-[#7C3AED]/25"
+            >
+              <Send className="w-4 h-4" />
+              Postuler maintenant
+            </button>
           </div>
-          <p className="text-sm text-gray-400 leading-relaxed">
-            L'excellence de la formation en Hôtellerie et Restauration. Double diplomation internationale et insertion garantie.
-          </p>
-        </div>
-        <div>
-          <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Rapides</h4>
-          <ul className="space-y-2 text-sm">
-            <li><a href="#" className="hover:text-white transition-colors">Accueil</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">Formations</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">À Propos</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Contact</h4>
-          <p className="text-sm text-gray-400 mb-2">Cocody Angré, Abidjan, Côte d'Ivoire</p>
-          <p className="text-sm text-gray-400 font-bold">+225 05 01 69 02 02</p>
-        </div>
-        <div>
-          <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Admissions ouvertes</h4>
-          <p className="text-sm text-gray-400 leading-relaxed">
-            Candidatures ouvertes dans toute l'Afrique de l'Ouest et au-delà. Rejoignez l'excellence hôtelière internationale dès aujourd'hui.
-          </p>
         </div>
       </div>
 
-      <div className="mt-12 pt-10 border-t border-slate-800">
-        <div className="flex flex-wrap gap-3">
-          {COUNTRIES.map((country) => (
-            <span
-              key={country.code}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800/60 border border-slate-700/60 text-sm text-gray-300 hover:bg-slate-700/80 hover:text-white hover:border-[#7C3AED]/50 transition-colors"
-              title={country.name}
-            >
-              <img
-                src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
-                srcSet={`https://flagcdn.com/w80/${country.code.toLowerCase()}.png 2x`}
-                alt={`Drapeau ${country.name}`}
-                loading="lazy"
-                width={24}
-                height={16}
-                className="h-4 w-6 rounded-[2px] object-cover ring-1 ring-white/20"
-                data-no-translate
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Colonne 1 : Présentation */}
+          <div className="lg:col-span-4">
+            <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
+              <img 
+                src={logoVoomnet} 
+                alt="Logo VOOMNET Formation" 
+                className="h-10 w-auto object-contain"
               />
+              <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>
+                Voomnet <span className="text-[#7C3AED]">Formation</span>
+              </span>
+            </div>
+            <p className="text-sm text-gray-400 leading-relaxed mb-6">
+              Institut d'excellence dédié aux métiers de l'hôtellerie, de la restauration et du tourisme. Nous formons les professionnels de demain à travers une pédagogie exigeante, des certifications reconnues et un accompagnement vers l'emploi.
+            </p>
+            <div className="flex flex-wrap gap-3 mb-6">
+              <a href="https://facebook.com/voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="Facebook">
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a href="https://instagram.com/voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="Instagram">
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a href="https://linkedin.com/company/voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="LinkedIn">
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a href="https://youtube.com/@voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="YouTube">
+                <Youtube className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-sm text-gray-400">
+                <MapPin className="w-4 h-4 text-[#7C3AED] shrink-0" />
+                <span>Cocody Angré, Abidjan, Côte d'Ivoire</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-gray-400">
+                <Phone className="w-4 h-4 text-[#7C3AED] shrink-0" />
+                <span className="font-semibold text-white">+225 05 01 69 02 02</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-gray-400">
+                <Mail className="w-4 h-4 text-[#7C3AED] shrink-0" />
+                <a href="mailto:contact@voomnetformation.ci" className="hover:text-white transition-colors">contact@voomnetformation.ci</a>
+              </div>
+            </div>
+          </div>
 
-              <span>{country.name}</span>
-            </span>
+          {/* Colonne 2 : Formations */}
+          <div className="lg:col-span-2">
+            <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Formations</h4>
+            <ul className="space-y-3">
+              {FORMATIONS.map(formationLink)}
+              {quickLink('Toutes les formations', 'formations')}
+            </ul>
+          </div>
+
+          {/* Colonne 3 : Liens utiles */}
+          <div className="lg:col-span-3">
+            <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
+            <ul className="space-y-3">
+              {quickLink('Accueil', 'home')}
+              {quickLink('À Propos', 'about')}
+              {quickLink('Contact & Inscription', 'contact')}
+              {quickLink('Espace Administrateur', 'admin')}
+              <li>
+                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                  <span>Conditions générales</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                  <span>Politique de confidentialité</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                  <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                  <span>FAQ</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Colonne 4 : Horaires & admissions */}
+          <div className="lg:col-span-3">
+            <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Contact & Horaires</h4>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-white">Lundi — Vendredi</p>
+                  <p className="text-sm text-gray-400">08h00 — 17h00</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CalendarDays className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-white">Samedi</p>
+                  <p className="text-sm text-gray-400">09h00 — 13h00</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <FileText className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-white">Dossier de candidature</p>
+                  <p className="text-sm text-gray-400">Pièce d'identité, diplôme, photo d'identité et CV.</p>
+                </div>
+              </div>
+              <div className="mt-6 p-4 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Rejoignez l'excellence hôtelière internationale. Notre équipe vous accompagne de la candidature à votre première mission.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Zone certifications / avantages */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { icon: Award, label: 'Double certification internationale' },
+            { icon: ShieldCheck, label: 'Formations certifiantes reconnues' },
+            { icon: Users, label: 'Accompagnement insertion professionnelle' },
+            { icon: Globe2, label: 'Réseau ouest-africain et international' },
+          ].map((item, i) => (
+            <div key={i} className="flex items-center gap-3 p-4 rounded-xl bg-slate-800/40 border border-slate-700/40">
+              <item.icon className="w-5 h-5 text-[#7C3AED] shrink-0" />
+              <span className="text-sm text-gray-300 font-medium">{item.label}</span>
+            </div>
           ))}
         </div>
-        <p className="mt-5 text-xs text-gray-500">
-          Notre site est accessible et référencé pour les moteurs de recherche de chacun de ces pays afin de faciliter votre inscription.
-        </p>
+
+        {/* Pays desservis */}
+        <div className="mt-14 pt-10 border-t border-slate-800">
+          <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Zones de recrutement</h4>
+          <div className="flex flex-wrap gap-3">
+            {COUNTRIES.map((country) => (
+              <span
+                key={country.code}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800/60 border border-slate-700/60 text-sm text-gray-300 hover:bg-slate-700/80 hover:text-white hover:border-[#7C3AED]/50 transition-colors"
+                title={country.name}
+              >
+                <img
+                  src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
+                  srcSet={`https://flagcdn.com/w80/${country.code.toLowerCase()}.png 2x`}
+                  alt={`Drapeau ${country.name}`}
+                  loading="lazy"
+                  width={24}
+                  height={16}
+                  className="h-4 w-6 rounded-[2px] object-cover ring-1 ring-white/20"
+                  data-no-translate
+                />
+                <span>{country.name}</span>
+              </span>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-gray-500">
+            Notre site est accessible et référencé pour les moteurs de recherche de chacun de ces pays afin de faciliter votre inscription.
+          </p>
+        </div>
       </div>
 
-      <div className="mt-16 pt-8 border-t border-slate-800 text-center text-sm text-gray-500">
-        &copy; {new Date().getFullYear()} VOOMNET FORMATION. Tous droits réservés.
+      {/* Barre de copyright */}
+      <div className="border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-gray-500">
+            <p>&copy; {new Date().getFullYear()} VOOMNET FORMATION. Tous droits réservés.</p>
+            <div className="flex flex-wrap gap-6">
+              <a href="#" className="hover:text-white transition-colors">Mentions légales</a>
+              <a href="#" className="hover:text-white transition-colors">Politique de confidentialité</a>
+              <a href="#" className="hover:text-white transition-colors">Cookies</a>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  );
+};
 );
 
 export default function App() {
