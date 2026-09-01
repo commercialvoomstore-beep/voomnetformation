@@ -374,10 +374,10 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   className="h-10 lg:h-12 w-auto object-contain"
                 />
                  <span className="ml-3 lg:ml-4 pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-base lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-none min-w-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                   <span className="flex items-center whitespace-nowrap">
-                     <span className="text-[#032b5f]">Voomnet</span>
-                     <span className="text-[#C9A44C] ml-1.5">Formation</span>
-                   </span>
+                    <span className="flex items-center whitespace-nowrap" data-no-translate>
+                      <span className="text-[#032b5f]">Voomnet</span>
+                      <span className="text-[#C9A44C] ml-1.5">Formation</span>
+                    </span>
                    <span className="hidden lg:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
                      Hôtellerie &amp; Restauration
                    </span>
@@ -1546,7 +1546,7 @@ const Footer = ({ setCurrentPage }) => {
                 alt="Logo VOOMNET Formation" 
                 className="h-10 w-auto object-contain"
               />
-              <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>
+              <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }} data-no-translate>
                 Voomnet <span className="text-[#7C3AED]">Formation</span>
               </span>
             </div>
