@@ -1530,7 +1530,6 @@ const Footer = ({ setCurrentPage }) => {
             <p>&copy; {new Date().getFullYear()} VOOMNET FORMATION. Tous droits réservés.</p>
             <div className="flex flex-wrap gap-6">
               <a href="#" className="hover:text-white transition-colors">Mentions légales</a>
-              <a href="#" className="hover:text-white transition-colors">Politique de confidentialité</a>
               <a href="#" className="hover:text-white transition-colors">Cookies</a>
             </div>
           </div>
