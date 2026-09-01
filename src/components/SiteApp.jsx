@@ -1872,8 +1872,17 @@ export default function App() {
 }
 
 function SiteContent() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const currentPage = pathToPage(pathname);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const setCurrentPage = React.useCallback(
+    (page) => {
+      router.navigate({ to: pageToPath(page) });
+    },
+    [router],
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
