@@ -434,6 +434,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
 
               <button
+                onClick={() => setCurrentPage('tarifs')}
+                className={navLinkClass(currentPage === 'tarifs')}
+              >
+                Tarifs
+              </button>
+
+              <button
                 onClick={() => setCurrentPage('about')}
                 className={navLinkClass(currentPage === 'about')}
               >
@@ -504,6 +511,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               ))}
             </div>
           </div>
+          <button
+            onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Tarifs
+          </button>
+
           <button
             onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
@@ -1219,7 +1233,7 @@ const About = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[2], CORE_LINKS[3]]} />
+    <RelatedLinks title="Découvrir VOOMNET" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'faq', 'contact'].includes(l.page))} />
   </div>
 );
 
@@ -1326,7 +1340,7 @@ const FAQ = ({ setCurrentPage }) => {
         </div>
       </div>
 
-       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[3]]} />
+       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'about', 'contact'].includes(l.page))} />
     </div>
    );
 };
@@ -1596,7 +1610,7 @@ const Contact = ({ setCurrentPage }) => {
         </div>
       </div>
 
-     <RelatedLinks title="Avant de déposer votre dossier" setCurrentPage={setCurrentPage} links={[CORE_LINKS[0], CORE_LINKS[1], CORE_LINKS[2]]} />
+     <RelatedLinks title="Avant de déposer votre dossier" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'about', 'faq'].includes(l.page))} />
     </div>
   );
 };
@@ -1752,6 +1766,7 @@ const Footer = ({ setCurrentPage }) => {
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
+              {quickLink('Nos Tarifs', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
               {quickLink('FAQ', 'faq')}
@@ -1891,6 +1906,7 @@ function SiteContent() {
     switch (currentPage) {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
+      case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
