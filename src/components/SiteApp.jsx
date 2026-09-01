@@ -440,6 +440,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 À Propos
               </button>
               <button
+                onClick={() => setCurrentPage('tarifs')}
+                className={navLinkClass(currentPage === 'tarifs')}
+              >
+                Tarifs
+              </button>
+              <button
                 onClick={() => setCurrentPage('contact')}
                 className={navLinkClass(currentPage === 'contact')}
               >
