@@ -1022,6 +1022,28 @@ const About = () => (
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [pays, setPays] = useState('');
+  const [sexe, setSexe] = useState('');
+  const [nationalite, setNationalite] = useState('');
+
+  const updateNationalite = (country, sex) => {
+    const entry = NATIONALITY_MAP[country];
+    if (!entry) return;
+    setNationalite(sex === 'F' ? entry.female : entry.male);
+  };
+
+  const handlePaysChange = (e) => {
+    const country = e.target.value;
+    setPays(country);
+    updateNationalite(country, sexe);
+  };
+
+  const handleSexeChange = (e) => {
+    const sex = e.target.value;
+    setSexe(sex);
+    updateNationalite(pays, sex);
+  };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -1060,11 +1082,15 @@ const Contact = () => {
       return;
     }
     form.reset();
+    setPays('');
+    setSexe('');
+    setNationalite('');
     setFeedback({ type: 'success', text: 'Votre candidature a bien été enregistrée. Notre équipe vous contactera rapidement.' });
   };
 
 
   return (
+
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
@@ -1145,34 +1171,26 @@ const Contact = () => {
                       <input type="text" name="lieu_naissance" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Lieu" />
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-2">Nationalité</label>
-                      <select name="nationalite" required defaultValue="" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
-                        <option value="" disabled>Sélectionnez votre nationalité</option>
-                        <option value="Côte d'Ivoire">Côte d'Ivoire</option>
-                        <option value="Bénin">Bénin</option>
-                        <option value="Togo">Togo</option>
-                        <option value="Sierra Leone">Sierra Leone</option>
-                        <option value="Sénégal">Sénégal</option>
-                        <option value="Nigeria">Nigeria</option>
-                        <option value="Niger">Niger</option>
-                        <option value="Mauritanie">Mauritanie</option>
-                        <option value="Mali">Mali</option>
-                        <option value="Liberia">Liberia</option>
-                        <option value="Guinée-Bissau">Guinée-Bissau</option>
-                        <option value="Guinée">Guinée</option>
-                        <option value="Ghana">Ghana</option>
-                        <option value="Gambie">Gambie</option>
-                        <option value="Cap-Vert">Cap-Vert</option>
-                        <option value="Burkina Faso">Burkina Faso</option>
+                      <label className="block text-sm font-bold text-gray-700 mb-2">Pays</label>
+                      <select name="pays" value={pays} onChange={handlePaysChange} required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none">
+                        <option value="" disabled>Sélectionnez votre pays</option>
+                        {COUNTRIES.map((c) => (
+                          <option key={c.name} value={c.name}>{c.name}</option>
+                        ))}
                       </select>
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-gray-700 mb-2">Sexe</label>
                       <div className="flex gap-6 mt-3">
-                        <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="sexe" value="M" required className="text-[#7C3AED]" /> Masculin</label>
-                        <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="sexe" value="F" required className="text-[#7C3AED]" /> Féminin</label>
+                        <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="sexe" value="M" checked={sexe === 'M'} onChange={handleSexeChange} required className="text-[#7C3AED]" /> Masculin</label>
+                        <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="sexe" value="F" checked={sexe === 'F'} onChange={handleSexeChange} required className="text-[#7C3AED]" /> Féminin</label>
                       </div>
                     </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-sm font-bold text-gray-700 mb-2">Nationalité</label>
+                      <input type="text" name="nationalite" value={nationalite} onChange={(e) => setNationalite(e.target.value)} required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Sélectionnez votre pays et votre sexe pour remplir automatiquement" />
+                    </div>
+
                   </div>
                 </section>
 
@@ -1269,7 +1287,27 @@ const Contact = () => {
   );
 };
 
+const NATIONALITY_MAP = {
+  "Côte d'Ivoire": { male: "Ivoirien", female: "Ivoirienne" },
+  "Bénin": { male: "Béninois", female: "Béninoise" },
+  "Togo": { male: "Togolais", female: "Togolaise" },
+  "Sierra Leone": { male: "Sierra-Léonais", female: "Sierra-Léonaise" },
+  "Sénégal": { male: "Sénégalais", female: "Sénégalaise" },
+  "Nigeria": { male: "Nigérian", female: "Nigériane" },
+  "Niger": { male: "Nigérien", female: "Nigérienne" },
+  "Mauritanie": { male: "Mauritanien", female: "Mauritanienne" },
+  "Mali": { male: "Malien", female: "Malienne" },
+  "Liberia": { male: "Libérien", female: "Libérienne" },
+  "Guinée-Bissau": { male: "Bissau-Guinéen", female: "Bissau-Guinéenne" },
+  "Guinée": { male: "Guinéen", female: "Guinéenne" },
+  "Ghana": { male: "Ghanéen", female: "Ghanéenne" },
+  "Gambie": { male: "Gambien", female: "Gambienne" },
+  "Cap-Vert": { male: "Cap-Verdien", female: "Cap-Verdienne" },
+  "Burkina Faso": { male: "Burkinabè", female: "Burkinabè" },
+};
+
 const COUNTRIES = [
+
   { name: "Côte d'Ivoire", flag: "🇨🇮", code: "CI" },
   { name: "Bénin", flag: "🇧🇯", code: "BJ" },
   { name: "Burkina Faso", flag: "🇧🇫", code: "BF" },
