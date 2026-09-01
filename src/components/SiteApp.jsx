@@ -1385,7 +1385,7 @@ const Footer = ({ setCurrentPage }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Colonne 1 : Présentation */}
           <div className="lg:col-span-4">
             <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
