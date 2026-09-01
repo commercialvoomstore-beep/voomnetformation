@@ -1704,6 +1704,7 @@ function SiteContent() {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
       case 'about': return <About />;
+      case 'faq': return <FAQ />;
       case 'contact': return <Contact />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
