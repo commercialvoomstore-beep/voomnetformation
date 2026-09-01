@@ -2,8 +2,36 @@ import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
 import React, { useEffect, useState } from 'react';
+import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
+
+/** Correspondance page interne <-> URL publique partageable. */
+export const PAGE_PATHS = {
+  home: '/',
+  formations: '/formations',
+  tarifs: '/tarifs',
+  about: '/a-propos',
+  contact: '/contact',
+  faq: '/faq',
+};
+
+export function pageToPath(page) {
+  if (!page) return '/';
+  if (PAGE_PATHS[page]) return PAGE_PATHS[page];
+  if (page.startsWith('pole-')) return `/formations/${page.slice('pole-'.length)}`;
+  if (page.startsWith('metier-')) return `/metier/${page.slice('metier-'.length)}`;
+  return '/';
+}
+
+export function pathToPage(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  const found = Object.keys(PAGE_PATHS).find((key) => PAGE_PATHS[key] === clean);
+  if (found) return found;
+  if (clean.startsWith('/formations/')) return `pole-${clean.slice('/formations/'.length)}`;
+  if (clean.startsWith('/metier/')) return `metier-${clean.slice('/metier/'.length)}`;
+  return 'home';
+}
 
 import { 
   ChevronRight, 
