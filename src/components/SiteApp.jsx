@@ -505,6 +505,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           >
             Contact &amp; Inscription
           </button>
+        </div>
+      </div>
     </nav>
   );
 };
