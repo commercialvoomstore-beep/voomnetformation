@@ -10,7 +10,7 @@ export const MANAGER_METIERS = [
     category: 'manager',
     shortDesc: 'Le visionnaire stratégique qui pilote la performance globale d\'un établissement hôtelier.',
     longDesc: 'Le Directeur d\'Hôtel est le garant de la rentabilité, de l\'image de marque et de l\'expérience client. Cette formation de haut niveau prépare aux fonctions de direction générale : gestion financière, marketing hôtelier, ressources humaines, qualité de service, revenue management et leadership d\'équipes multidisciplinaires. Vous apprendrez à piloter un établissement dans sa globalité tout en respectant les standards internationaux du luxe.',
-    image: 'https://images.unsplash.com/photo-1566073771-1297e2f3b5b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Stratégie de gestion hôtelière et revenue management',
       'Section 2 — Leadership, management d\'équipes et développement des talents',
@@ -108,7 +108,7 @@ export const MANAGER_METIERS = [
     category: 'manager',
     shortDesc: 'Le spécialiste d\'un poste de cuisine qui encadre et forme son équipe.',
     longDesc: 'Le Chef de Partie est responsable d\'une section de la cuisine : entremets, viandes, poissons, garde-manger, pâtisserie, etc. Il organise son poste, encadre ses commis, participe à la création des recettes et assure la qualité des préparations. Cette formation vous donne les compétences techniques et managériales pour diriger un poste en brigade professionnelle.',
-    image: 'https://images.unsplash.com/photo-1598291286784-12f8b8a7a4a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Organisation et gestion d\'un poste de cuisine',
       'Section 2 — Techniques avancées et créativité culinaire',
@@ -267,7 +267,7 @@ export const AGENT_MAITRISE_METIERS = [
     category: 'agent-maitrise',
     shortDesc: 'Le professionnel du bar qui sert les boissons avec technique et convivialité.',
     longDesc: 'Le Barman et la Barmaid maîtrisent le service au comptoir, la préparation des boissons chaudes et froides, le service responsable de l\'alcool et l\'accueil de la clientèle. Cette formation allie techniques de service, connaissance des produits, hygiène et relation client dans un environnement de bar professionnel.',
-    image: 'https://images.unsplash.com/photo-1470337458703-acead2f6f37c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Techniques de service au bar et au comptoir',
       'Section 2 — Préparation des boissons et service responsable',
@@ -281,7 +281,7 @@ export const AGENT_MAITRISE_METIERS = [
     category: 'agent-maitrise',
     shortDesc: 'L\'artisan créatif des cocktails signatures et de l\'expérience bar.',
     longDesc: 'Le Mixologue crée des cocktails originaux, maîtrise les techniques de préparation et participe à l\'ambiance et au service du bar. Cette formation développe votre créativité, votre connaissance des spiritueux, des sirops et des techniques de mixologie moderne pour offrir une expérience client mémorable.',
-    image: 'https://images.unsplash.com/photo-1536935338788-843bb59837cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Bases de la mixologie et techniques de préparation',
       'Section 2 — Création de cocktails signatures et présentation',
@@ -352,7 +352,7 @@ export const AGENT_MAITRISE_METIERS = [
     category: 'agent-maitrise',
     shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
     longDesc: 'Le Concierge est l\'architecte de l\'expérience client. Il répond aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
-    image: 'https://images.unsplash.com/photo-1563911302283-d2bc129e7c1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Service de conciergerie et recommandations',
       'Section 2 — Gestion des bagages et services voiturier/transport',
