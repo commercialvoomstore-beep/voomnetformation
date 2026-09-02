@@ -19,25 +19,11 @@ export const MANAGER_METIERS = [
     price: 799000
   },
   {
-    id: 'chef-de-service',
-    title: 'Chef de Service',
+    id: 'maitre-dhotel-chef-service',
+    title: 'Maître d\'Hôtel / Chef de Service',
     category: 'manager',
-    shortDesc: 'Le manager opérationnel qui coordonne un service et assure la qualité du service client.',
-    longDesc: 'Le Chef de Service supervise le bon fonctionnement quotidien d\'un service hôtelier ou restaurant. Il encadre les équipes, optimise les plannings, veille aux standards qualité et participe à la satisfaction client. Cette formation développe vos compétences en management opérationnel, communication interne, résolution de conflits et amélioration continue des processus.',
-    image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Organisation et supervision du service',
-      'Section 2 — Management d\'équipe et animation des briefings',
-      'Section 3 — Qualité, satisfaction client et gestion des réclamations'
-    ],
-    price: 499000
-  },
-  {
-    id: 'maitre-dhotel-manager',
-    title: 'Maître d\'Hôtel',
-    category: 'manager',
-    shortDesc: 'L\'officier de salle qui orchestre le service et garantit l\'expérience client en restauration.',
-    longDesc: 'Le Maître d\'Hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle, supervise le placement, coordonne les équipes de salle et veille au respect des rituels du service haut de gamme. Cette formation prépare aux responsabilités de direction de salle avec un fort accent sur le relationnel, le management et l\'excellence opérationnelle.',
+    shortDesc: 'Le chef d\'orchestre du service qui encadre les équipes et garantit l\'excellence de l\'expérience client.',
+    longDesc: 'Le Maître d\'Hôtel et le Chef de Service dirigent le bon fonctionnement quotidien d\'un service en salle ou en restauration. Ils accueillent la clientèle, supervisent le placement, coordonnent les équipes, optimisent les plannings et veillent au respect des rituels du service haut de gamme. Cette formation prépare aux responsabilités de direction de salle avec un fort accent sur le management opérationnel, le relationnel, la résolution de conflits et l\'excellence opérationnelle.',
     image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Organisation et supervision du service',
@@ -45,20 +31,6 @@ export const MANAGER_METIERS = [
       'Section 3 — Qualité, satisfaction client et gestion des réclamations'
     ],
     price: 499000
-  },
-  {
-    id: 'chef-de-cuisine',
-    title: 'Chef de Cuisine',
-    category: 'manager',
-    shortDesc: 'Le leader de la brigade culinaire, maître des saveurs, des coûts et de la créativité.',
-    longDesc: 'Le Chef de Cuisine dirige toute l\'activité culinaire d\'un établissement. Il conçoit les menus, manage la brigade, contrôle les coûts, assure la qualité sanitaire et créative des plats. Cette formation vous donne les bases du management de cuisine, de la gestion des approvisionnements, du calcul des coûts et du pilotage d\'une équipe de cuisiniers.',
-    image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Gestion de brigade et organisation du poste',
-      'Section 2 — Création de menus, coûts et gestion des stocks',
-      'Section 3 — Hygiène, HACCP et standards de la haute gastronomie'
-    ],
-    price: 599000
   },
   {
     id: 'chef-detage',
@@ -103,20 +75,6 @@ export const MANAGER_METIERS = [
     price: 499000
   },
   {
-    id: 'chef-de-partie',
-    title: 'Chef de Partie',
-    category: 'manager',
-    shortDesc: 'Le spécialiste d\'un poste de cuisine qui encadre et forme son équipe.',
-    longDesc: 'Le Chef de Partie est responsable d\'une section de la cuisine : entremets, viandes, poissons, garde-manger, pâtisserie, etc. Il organise son poste, encadre ses commis, participe à la création des recettes et assure la qualité des préparations. Cette formation vous donne les compétences techniques et managériales pour diriger un poste en brigade professionnelle.',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Organisation et gestion d\'un poste de cuisine',
-      'Section 2 — Techniques avancées et créativité culinaire',
-      'Section 3 — Encadrement des commis et contrôle qualité'
-    ],
-    price: 499000
-  },
-  {
     id: 'responsable-bar-restaurant',
     title: 'Responsable Bar-Restaurant',
     category: 'manager',
@@ -148,16 +106,13 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 399000
   },
-,
-,
-,
   // Service en Salle
   {
-    id: 'serveur-serveuse',
-    title: 'Serveur / Serveuse',
+    id: 'serveur-hote-accueil',
+    title: 'Serveur / Hôtesse d\'Accueil',
     category: 'agent-maitrise',
-    shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
-    longDesc: 'Le Serveur et la Serveuse incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
+    shortDesc: 'Le visage souriant et efficace de l\'établissement, de l\'accueil au service à table.',
+    longDesc: 'Le Serveur et l\'Hôtesse d\'Accueil incarnent l\'image de l\'établissement dès l\'arrivée du client. Cette formation vous apprend à accueillir avec élégance, orienter et informer la clientèle, prendre et transmettre les commandes, servir à table selon les règles de l\'art et gérer la caisse. Vous maîtriserez les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
     image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Accueil, réservations et placement',
@@ -167,41 +122,11 @@ export const AGENT_MAITRISE_METIERS = [
     price: 299000
   },
   {
-    id: 'commis-de-service',
-    title: 'Commis de Service',
+    id: 'barman-mixologie',
+    title: 'Barman / Mixologie',
     category: 'agent-maitrise',
-    shortDesc: 'Le collaborateur polyvalent qui soutient le service en salle avec efficacité.',
-    longDesc: 'Le Commis de Service assiste les serveurs dans la mise en place, le débarrassage, le ravitaillement des stations et le service des plats. Cette formation développe votre rapidité, votre sens du service et votre connaissance des règles de présentation pour évoluer vers des postes de serveur ou de maître d\'hôtel.',
-    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Mise en place et organisation de la salle',
-      'Section 2 — Assistance au service et débarrassage',
-      'Section 3 — Communication avec la cuisine et l\'équipe de salle'
-    ],
-    price: 249000
-  },
-,
-,
-  {
-    id: 'hote-hotesse',
-    title: 'Hôte / Hôtesse',
-    category: 'agent-maitrise',
-    shortDesc: 'L\'ambassadeur de l\'accueil qui oriente et accompagne la clientèle avec élégance.',
-    longDesc: 'L\'Hôte et l\'Hôtesse d\'accueil sont les premiers visages de l\'établissement. Ils accueillent, informent, orientent les clients et contribuent à la qualité de l\'expérience dès l\'arrivée. Cette formation développe votre présentation, votre élocution, votre maîtrise des langues et votre sens du service personnalisé.',
-    image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Accueil, réservations et placement',
-      'Section 2 — Service à table et prise de commande',
-      'Section 3 — Gestion des réclamations et de la caisse'
-    ],
-    price: 299000
-  },
-  {
-    id: 'barman-barmaid',
-    title: 'Barman / Barmaid',
-    category: 'agent-maitrise',
-    shortDesc: 'Le professionnel du bar qui sert les boissons avec technique et convivialité.',
-    longDesc: 'Le Barman et la Barmaid maîtrisent le service au comptoir, la préparation des boissons chaudes et froides, le service responsable de l\'alcool et l\'accueil de la clientèle. Cette formation allie techniques de service, connaissance des produits, hygiène et relation client dans un environnement de bar professionnel.',
+    shortDesc: 'Le professionnel du bar qui allie technique de service et créativité des cocktails signatures.',
+    longDesc: 'Le Barman et le spécialiste en Mixologie maîtrisent le service au comptoir, la préparation des boissons chaudes et froides, la création de cocktails originaux et le service responsable de l\'alcool. Cette formation allie techniques de service, connaissance des produits et des spiritueux, créativité, hygiène et relation client dans un environnement de bar professionnel.',
     image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Techniques de service au bar et au comptoir',
@@ -210,21 +135,6 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 399000
   },
-  {
-    id: 'mixologue',
-    title: 'Mixologue',
-    category: 'agent-maitrise',
-    shortDesc: 'L\'artisan créatif des cocktails signatures et de l\'expérience bar.',
-    longDesc: 'Le Mixologue crée des cocktails originaux, maîtrise les techniques de préparation et participe à l\'ambiance et au service du bar. Cette formation développe votre créativité, votre connaissance des spiritueux, des sirops et des techniques de mixologie moderne pour offrir une expérience client mémorable.',
-    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Techniques de service au bar et au comptoir',
-      'Section 2 — Préparation des boissons et service responsable',
-      'Section 3 — Accueil client et gestion de la caisse'
-    ],
-    price: 399000
-  },
-,
   // Réception et Accueil
   {
     id: 'receptionniste-metier',
@@ -255,20 +165,6 @@ export const AGENT_MAITRISE_METIERS = [
     price: 299000
   },
   {
-    id: 'portier-bagagiste',
-    title: 'Portier / Bagagiste',
-    category: 'agent-maitrise',
-    shortDesc: 'Le professionnel de l\'accueil physique, des bagages et de la première impression client.',
-    longDesc: 'Le Portier et le Bagagiste accueillent les clients à l\'entrée de l\'hôtel, gèrent les bagages, orientent les véhicules et assurent les premiers et derniers contacts du séjour. Cette formation développe votre courtoisie, votre organisation, votre maîtrise des règles de sécurité et votre capacité à offrir un service personnalisé.',
-    image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Accueil à l\'entrée et gestion des bagages',
-      'Section 2 — Organisation des arrivées et des départs',
-      'Section 3 — Sécurité, courtoisie et service personnalisé'
-    ],
-    price: 249000
-  },
-  {
     id: 'concierge-metier',
     title: 'Concierge',
     category: 'agent-maitrise',
@@ -282,8 +178,6 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 299000
   },
-,
-,
   // Housekeeping
   {
     id: 'femme-de-chambre-valet',
@@ -299,7 +193,6 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 299000
   },
-,
   {
     id: 'prepose-entretien',
     title: 'Préposé à l\'Entretien',
@@ -314,7 +207,6 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 249000
   },
-,
 ];
 
 export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS];
