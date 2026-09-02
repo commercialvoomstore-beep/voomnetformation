@@ -841,7 +841,7 @@ const Home = ({ setCurrentPage }) => (
             {
               quote: "VOOMNET FORMATION m'a donné bien plus qu'un diplôme. J'ai acquis des compétences concrètes et une vraie confiance en moi. Aujourd'hui, je suis en poste dans un hôtel 5 étoiles.",
               name: "Mariam Diallo",
-              role: "Chef de Partie"
+              role: "Maître d'Hôtel"
             },
             {
               quote: "La qualité des formateurs et la dimension pratique des programmes m'ont permis de franchir un cap majeur dans ma carrière de réceptionniste.",
@@ -1078,19 +1078,15 @@ const TARIFS = {
   // Métiers supplémentaires
   'directeur-hotel': 799000,
   'maitre-dhotel-chef-service': 499000,
-  'chef-de-cuisine': 599000,
   'chef-detage': 499000,
   'chef-de-reception': 499000,
   'gouvernant-generale': 499000,
-  'chef-de-partie': 499000,
   'responsable-bar-restaurant': 499000,
   'commis-cuisine-metier': 399000,
   'serveur-hote-accueil': 299000,
-  'commis-de-service': 249000,
   'barman-mixologie': 399000,
   'receptionniste-metier': 299000,
   'night-auditor': 299000,
-  'portier-bagagiste': 249000,
   'concierge-metier': 299000,
   'femme-de-chambre-valet': 299000,
   'prepose-entretien': 249000,

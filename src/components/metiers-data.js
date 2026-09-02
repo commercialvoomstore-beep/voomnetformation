@@ -33,20 +33,6 @@ export const MANAGER_METIERS = [
     price: 499000
   },
   {
-    id: 'chef-de-cuisine',
-    title: 'Chef de Cuisine',
-    category: 'manager',
-    shortDesc: 'Le leader de la brigade culinaire, maître des saveurs, des coûts et de la créativité.',
-    longDesc: 'Le Chef de Cuisine dirige toute l\'activité culinaire d\'un établissement. Il conçoit les menus, manage la brigade, contrôle les coûts, assure la qualité sanitaire et créative des plats. Cette formation vous donne les bases du management de cuisine, de la gestion des approvisionnements, du calcul des coûts et du pilotage d\'une équipe de cuisiniers.',
-    image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Gestion de brigade et organisation du poste',
-      'Section 2 — Création de menus, coûts et gestion des stocks',
-      'Section 3 — Hygiène, HACCP et standards de la haute gastronomie'
-    ],
-    price: 599000
-  },
-  {
     id: 'chef-detage',
     title: 'Chef d\'Étage',
     category: 'manager',
@@ -85,20 +71,6 @@ export const MANAGER_METIERS = [
       'Section 1 — Organisation et supervision du service d\'étage',
       'Section 2 — Contrôle qualité et inspection des chambres',
       'Section 3 — Gestion des stocks, du linge et des produits d\'entretien'
-    ],
-    price: 499000
-  },
-  {
-    id: 'chef-de-partie',
-    title: 'Chef de Partie',
-    category: 'manager',
-    shortDesc: 'Le spécialiste d\'un poste de cuisine qui encadre et forme son équipe.',
-    longDesc: 'Le Chef de Partie est responsable d\'une section de la cuisine : entremets, viandes, poissons, garde-manger, pâtisserie, etc. Il organise son poste, encadre ses commis, participe à la création des recettes et assure la qualité des préparations. Cette formation vous donne les compétences techniques et managériales pour diriger un poste en brigade professionnelle.',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Organisation et gestion d\'un poste de cuisine',
-      'Section 2 — Techniques avancées et créativité culinaire',
-      'Section 3 — Encadrement des commis et contrôle qualité'
     ],
     price: 499000
   },
@@ -150,20 +122,6 @@ export const AGENT_MAITRISE_METIERS = [
     price: 299000
   },
   {
-    id: 'commis-de-service',
-    title: 'Commis de Service',
-    category: 'agent-maitrise',
-    shortDesc: 'Le collaborateur polyvalent qui soutient le service en salle avec efficacité.',
-    longDesc: 'Le Commis de Service assiste les serveurs dans la mise en place, le débarrassage, le ravitaillement des stations et le service des plats. Cette formation développe votre rapidité, votre sens du service et votre connaissance des règles de présentation pour évoluer vers des postes de serveur ou de maître d\'hôtel.',
-    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Mise en place et organisation de la salle',
-      'Section 2 — Assistance au service et débarrassage',
-      'Section 3 — Communication avec la cuisine et l\'équipe de salle'
-    ],
-    price: 249000
-  },
-  {
     id: 'barman-mixologie',
     title: 'Barman / Mixologie',
     category: 'agent-maitrise',
@@ -205,20 +163,6 @@ export const AGENT_MAITRISE_METIERS = [
       'Section 3 — Rapports de nuit et transmission à l\'équipe du matin'
     ],
     price: 299000
-  },
-  {
-    id: 'portier-bagagiste',
-    title: 'Portier / Bagagiste',
-    category: 'agent-maitrise',
-    shortDesc: 'Le professionnel de l\'accueil physique, des bagages et de la première impression client.',
-    longDesc: 'Le Portier et le Bagagiste accueillent les clients à l\'entrée de l\'hôtel, gèrent les bagages, orientent les véhicules et assurent les premiers et derniers contacts du séjour. Cette formation développe votre courtoisie, votre organisation, votre maîtrise des règles de sécurité et votre capacité à offrir un service personnalisé.',
-    image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Accueil à l\'entrée et gestion des bagages',
-      'Section 2 — Organisation des arrivées et des départs',
-      'Section 3 — Sécurité, courtoisie et service personnalisé'
-    ],
-    price: 249000
   },
   {
     id: 'concierge-metier',
