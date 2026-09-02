@@ -1815,6 +1815,7 @@ const Footer = ({ setCurrentPage }) => {
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
+              {quickLink('Métiers', 'metiers')}
               {quickLink('Nos Tarifs', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
