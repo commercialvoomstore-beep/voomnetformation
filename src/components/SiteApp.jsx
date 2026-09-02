@@ -442,7 +442,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-3 xl:gap-8 h-full shrink-0">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-8 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
