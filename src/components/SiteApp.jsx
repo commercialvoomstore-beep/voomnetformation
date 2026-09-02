@@ -1089,7 +1089,6 @@ const TARIFS = {
   'night-auditor': 299000,
   'concierge-metier': 299000,
   'femme-de-chambre-valet': 299000,
-  'prepose-entretien': 249000,
 };
 
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
