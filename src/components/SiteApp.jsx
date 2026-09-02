@@ -35,6 +35,11 @@ export function pathToPage(pathname) {
   return 'home';
 }
 
+const metierCategoryLabel = (category) =>
+  category === 'manager'
+    ? 'Postes de management & direction'
+    : "Postes d'agent de maîtrise & techniciens";
+
 import { 
   ChevronRight, 
   Menu, 
