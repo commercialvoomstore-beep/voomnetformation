@@ -1113,11 +1113,21 @@ const TARIFS = {
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
 
 const Tarifs = ({ setCurrentPage }) => {
-  const items = FORMATIONS.flatMap((pole) =>
+  const formationItems = FORMATIONS.flatMap((pole) =>
     pole.roles
       .filter((role) => TARIFS[role.id])
       .map((role) => ({ pole, role, price: TARIFS[role.id] }))
   );
+
+  const metierItems = ALL_METIERS
+    .filter((m) => TARIFS[m.id])
+    .map((m) => ({
+      pole: { id: m.category, title: metierCategoryLabel(m.category) },
+      role: m,
+      price: TARIFS[m.id],
+    }));
+
+  const items = [...formationItems, ...metierItems];
 
   return (
     <div className="bg-[#FBFAF7]">
