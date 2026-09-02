@@ -2094,12 +2094,27 @@ function SiteContent() {
         }
       });
 
+      if (!foundMetier) {
+        const extra = ALL_METIERS.find(m => m.id === metierId);
+        if (extra) {
+          foundMetier = extra;
+          parentPole = {
+            id: extra.category,
+            title: metierCategoryLabel(extra.category),
+            description: extra.shortDesc,
+            longDescription: extra.longDesc,
+            roles: ALL_METIERS.filter(m => m.category === extra.category),
+          };
+        }
+      }
+
       if (foundMetier) return <MetierPage metier={foundMetier} pole={parentPole} setCurrentPage={setCurrentPage} />;
     }
 
     switch (currentPage) {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
+      case 'metiers': return <MetiersPage setCurrentPage={setCurrentPage} />;
       case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
