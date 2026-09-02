@@ -231,7 +231,7 @@ const FORMATIONS = [
         id: 'audit-nuit',
         title: 'Audit de Nuit',
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
-        longDesc: 'L\'agent d\'audit de nuit assure la cl��ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
+        longDesc: 'L\'agent d\'audit de nuit assure la cl����ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         sections: [
           "Section 1 — Clôture journalière et contrôle des transactions",
@@ -423,16 +423,16 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-3 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
                   className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-3 pl-2 sm:pl-3 lg:pl-3 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-base xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-2 sm:ml-3 lg:ml-0 pl-2 sm:pl-3 lg:pl-0 border-l lg:border-l-0 xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex lg:hidden xl:flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
