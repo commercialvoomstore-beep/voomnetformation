@@ -423,14 +423,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-12 xl:mr-16 min-w-0 shrink" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-5 xl:mr-10 min-w-0 shrink" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-9 sm:h-10 lg:h-12 w-auto object-contain flex-shrink-0"
+                  className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-4 pl-2 sm:pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-2 sm:ml-3 lg:ml-3 pl-2 sm:pl-3 lg:pl-3 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-base xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -442,7 +442,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-6 xl:gap-9 h-full shrink-0">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-7 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -545,11 +545,11 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-1.5 xl:ml-4 gap-2 xl:gap-3 pl-2.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1.5 xl:gap-3 pl-2 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-4 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] xl:text-xs tracking-[0.13em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-3 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>

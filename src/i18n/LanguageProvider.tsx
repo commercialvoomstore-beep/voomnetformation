@@ -224,7 +224,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
+        className="flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
         aria-label={`Langue : ${current.code.toUpperCase()} ${current.label}`}
       >
         <img
@@ -236,7 +236,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
         />
         <span className="uppercase">{current.code}</span>
-        <span className="hidden lg:inline">{current.label}</span>
+        <span className="hidden xl:inline">{current.label}</span>
       </button>
       {open && (
         <>
