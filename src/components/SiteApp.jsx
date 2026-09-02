@@ -5,11 +5,13 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
+import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS } from './metiers-data';
 
 /** Correspondance page interne <-> URL publique partageable. */
 export const PAGE_PATHS = {
   home: '/',
   formations: '/formations',
+  metiers: '/metiers',
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
