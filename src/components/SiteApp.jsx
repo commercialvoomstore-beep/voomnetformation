@@ -1,6 +1,8 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
+import talentsPresenceImg from "@/assets/talents-presence.png";
+import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -423,14 +425,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-8 xl:mr-12 min-w-0 shrink" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-5 xl:mr-10 min-w-0 shrink" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-9 sm:h-10 lg:h-12 w-auto object-contain flex-shrink-0"
+                  className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-4 pl-2 sm:pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-2 sm:ml-3 lg:ml-3 pl-2 sm:pl-3 lg:pl-3 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-base xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -442,7 +444,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-5 xl:gap-8 h-full shrink-0">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-7 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -545,11 +547,11 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-1.5 xl:ml-4 gap-2 xl:gap-3 pl-2.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1.5 xl:gap-3 pl-2 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-4 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] xl:text-xs tracking-[0.13em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-3 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
@@ -849,6 +851,60 @@ const Home = ({ setCurrentPage }) => (
             <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">6</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Mois de stage garantis</div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Talents & Recrutement */}
+    <div className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Talents & Employabilité</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Des talents formés, des carrières lancées</h2>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
+            <img
+              src={talentsPresenceImg}
+              alt="Nos talents diplômés présentés aux établissements partenaires"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/40 to-transparent"></div>
+            <div className="absolute bottom-0 left-0 right-0 p-8">
+              <span className="inline-block bg-[#C9A44C] text-[#032b5f] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">Présence de nos talents</span>
+              <h3 className="text-2xl font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>Des équipes prêtes pour l'excellence</h3>
+              <p className="text-gray-200 text-sm leading-relaxed max-w-md">
+                Chaque promotion est présentée aux établissements partenaires, prête à intégrer des équipes exigeantes dès la sortie de formation.
+              </p>
+            </div>
+          </div>
+
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
+            <img
+              src={recruitmentEmployersImg}
+              alt="Recrutement et mise en relation avec nos employeurs partenaires"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/40 to-transparent"></div>
+            <div className="absolute bottom-0 left-0 right-0 p-8">
+              <span className="inline-block bg-[#C9A44C] text-[#032b5f] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">Recrutement & Employeurs</span>
+              <h3 className="text-2xl font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>Un réseau d'employeurs à votre écoute</h3>
+              <p className="text-gray-200 text-sm leading-relaxed max-w-md">
+                Nos partenariats avec des hôtels et restaurants de renom facilitent le placement de nos diplômés et accélèrent leur insertion professionnelle.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 text-center">
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#032b5f] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors uppercase text-sm tracking-wider shadow-lg"
+          >
+            Rejoindre notre réseau de talents <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>
