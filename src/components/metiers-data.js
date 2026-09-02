@@ -152,7 +152,7 @@ export const AGENT_MAITRISE_METIERS = [
   },
   {
     id: 'night-auditor',
-    title: 'Night Auditor',
+    title: 'Audit de Nuit',
     category: 'agent-maitrise',
     shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
     longDesc: 'L\'agent d\'audit de nuit assure la clôture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
