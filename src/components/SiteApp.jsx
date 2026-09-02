@@ -920,6 +920,108 @@ const Formations = ({ setCurrentPage }) => (
   </div>
 );
 
+const MetiersPage = ({ setCurrentPage }) => {
+  const renderMetierCard = (metier) => (
+    <button
+      key={metier.id}
+      onClick={() => setCurrentPage(`metier-${metier.id}`)}
+      className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all flex flex-col"
+    >
+      <div className="h-48 overflow-hidden relative">
+        <img
+          src={metier.image}
+          alt={metier.title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+          {formatFcfa(metier.price)}
+        </span>
+      </div>
+      <div className="p-6 flex flex-col flex-grow">
+        <h3 className="text-xl font-extrabold text-[#032b5f] mb-2 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
+          {metier.title}
+        </h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">
+          {metier.shortDesc}
+        </p>
+        <div className="flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
+          Voir la fiche <ChevronRight className="w-4 h-4 ml-1" />
+        </div>
+      </div>
+    </button>
+  );
+
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Trouvez la formation qui correspond à votre ambition</h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          De la direction d'hôtel aux postes d'agent de maîtrise, découvrez nos fiches métiers complètes avec programme, tarif et débouchés.
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+        {/* Managers */}
+        <section>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-[#C9A44C]/10 text-[#C9A44C] flex items-center justify-center">
+              <Award className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes de management & direction</h2>
+              <p className="text-gray-500 mt-1">Des parcours d'excellence pour diriger des équipes et piloter des établissements.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MANAGER_METIERS.map(renderMetierCard)}
+          </div>
+        </section>
+
+        {/* Agents de maîtrise / techniciens */}
+        <section>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center">
+              <Users className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes d'agent de maîtrise & techniciens</h2>
+              <p className="text-gray-500 mt-1">Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {AGENT_MAITRISE_METIERS.map(renderMetierCard)}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <div className="bg-[#032b5f] rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden">
+          <div className="relative z-10">
+            <h3 className="text-2xl md:text-4xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Vous ne savez pas quel métier choisir ?</h3>
+            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+              Notre équipe d'admissions vous aide à identifier la formation la plus adaptée à votre profil et à vos objectifs professionnels.
+            </p>
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-8 py-4 rounded-xl font-bold hover:bg-white transition-colors uppercase text-sm tracking-wider shadow-xl"
+            >
+              <Send className="w-4 h-4" /> Prendre rendez-vous
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <RelatedLinks
+        title="Poursuivre votre visite"
+        setCurrentPage={setCurrentPage}
+        links={CORE_LINKS.filter((l) => l.page !== 'metiers')}
+      />
+    </div>
+  );
+};
+
 const RelatedLinks = ({ title = 'À découvrir également', links, setCurrentPage }) => (
   <nav aria-label="Maillage interne" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
