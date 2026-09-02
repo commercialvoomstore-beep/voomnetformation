@@ -8,6 +8,11 @@ const TITLES: Record<string, { title: string; description: string }> = {
     description:
       "Découvrez les pôles Hébergement, Restauration, Réception / Réservation et Langues professionnelles de VOOMNET FORMATION.",
   },
+  "/metiers": {
+    title: "Formations par métier — VOOMNET FORMATION",
+    description:
+      "Découvrez les fiches métiers complètes de VOOMNET FORMATION : management, cuisine, salle, bar, réception, housekeeping et plus.",
+  },
   "/tarifs": {
     title: "Tarifs des formations — VOOMNET FORMATION",
     description:

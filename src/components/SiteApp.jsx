@@ -5,11 +5,13 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
+import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS } from './metiers-data';
 
 /** Correspondance page interne <-> URL publique partageable. */
 export const PAGE_PATHS = {
   home: '/',
   formations: '/formations',
+  metiers: '/metiers',
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
@@ -32,6 +34,11 @@ export function pathToPage(pathname) {
   if (clean.startsWith('/metier/')) return `metier-${clean.slice('/metier/'.length)}`;
   return 'home';
 }
+
+const metierCategoryLabel = (category) =>
+  category === 'manager'
+    ? 'Postes de management & direction'
+    : "Postes d'agent de maîtrise & techniciens";
 
 import { 
   ChevronRight, 
@@ -462,6 +469,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
 
               <button
+                onClick={() => setCurrentPage('metiers')}
+                className={navLinkClass(currentPage === 'metiers')}
+              >
+                Métiers
+              </button>
+
+              <button
                 onClick={() => setCurrentPage('tarifs')}
                 className={navLinkClass(currentPage === 'tarifs')}
               >
@@ -539,6 +553,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               ))}
             </div>
           </div>
+          <button
+            onClick={() => { setCurrentPage('metiers'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'metiers' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+          >
+            Métiers
+          </button>
+
           <button
             onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
@@ -899,6 +920,108 @@ const Formations = ({ setCurrentPage }) => (
   </div>
 );
 
+const MetiersPage = ({ setCurrentPage }) => {
+  const renderMetierCard = (metier) => (
+    <button
+      key={metier.id}
+      onClick={() => setCurrentPage(`metier-${metier.id}`)}
+      className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all flex flex-col"
+    >
+      <div className="h-48 overflow-hidden relative">
+        <img
+          src={metier.image}
+          alt={metier.title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+          {formatFcfa(metier.price)}
+        </span>
+      </div>
+      <div className="p-6 flex flex-col flex-grow">
+        <h3 className="text-xl font-extrabold text-[#032b5f] mb-2 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
+          {metier.title}
+        </h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">
+          {metier.shortDesc}
+        </p>
+        <div className="flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
+          Voir la fiche <ChevronRight className="w-4 h-4 ml-1" />
+        </div>
+      </div>
+    </button>
+  );
+
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Trouvez la formation qui correspond à votre ambition</h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          De la direction d'hôtel aux postes d'agent de maîtrise, découvrez nos fiches métiers complètes avec programme, tarif et débouchés.
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+        {/* Managers */}
+        <section>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-[#C9A44C]/10 text-[#C9A44C] flex items-center justify-center">
+              <Award className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes de management & direction</h2>
+              <p className="text-gray-500 mt-1">Des parcours d'excellence pour diriger des équipes et piloter des établissements.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MANAGER_METIERS.map(renderMetierCard)}
+          </div>
+        </section>
+
+        {/* Agents de maîtrise / techniciens */}
+        <section>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-12 rounded-2xl bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center">
+              <Users className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes d'agent de maîtrise & techniciens</h2>
+              <p className="text-gray-500 mt-1">Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {AGENT_MAITRISE_METIERS.map(renderMetierCard)}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <div className="bg-[#032b5f] rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden">
+          <div className="relative z-10">
+            <h3 className="text-2xl md:text-4xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Vous ne savez pas quel métier choisir ?</h3>
+            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+              Notre équipe d'admissions vous aide à identifier la formation la plus adaptée à votre profil et à vos objectifs professionnels.
+            </p>
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-8 py-4 rounded-xl font-bold hover:bg-white transition-colors uppercase text-sm tracking-wider shadow-xl"
+            >
+              <Send className="w-4 h-4" /> Prendre rendez-vous
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <RelatedLinks
+        title="Poursuivre votre visite"
+        setCurrentPage={setCurrentPage}
+        links={CORE_LINKS.filter((l) => l.page !== 'metiers')}
+      />
+    </div>
+  );
+};
+
 const RelatedLinks = ({ title = 'À découvrir également', links, setCurrentPage }) => (
   <nav aria-label="Maillage interne" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
@@ -952,16 +1075,59 @@ const TARIFS = {
   'concierge': 299000,
   'audit-nuit': 299000,
   'receptionniste': 299000,
+  // Métiers supplémentaires
+  'directeur-hotel': 799000,
+  'chef-de-service': 499000,
+  'maitre-dhotel-manager': 499000,
+  'chef-de-cuisine': 599000,
+  'chef-detage': 499000,
+  'chef-de-reception': 499000,
+  'gouvernant-generale': 499000,
+  'chef-de-partie': 499000,
+  'responsable-bar-restaurant': 499000,
+  'commis-cuisine-metier': 399000,
+  'apprenti-cuisinier': 349000,
+  'aide-cuisinier': 299000,
+  'plongeur': 249000,
+  'serveur-serveuse': 299000,
+  'commis-de-service': 249000,
+  'sommelier': 399000,
+  'caviste': 349000,
+  'hote-hotesse': 299000,
+  'barman-barmaid': 399000,
+  'mixologue': 399000,
+  'garcon-de-cafe': 249000,
+  'receptionniste-metier': 299000,
+  'night-auditor': 299000,
+  'portier-bagagiste': 249000,
+  'concierge-metier': 299000,
+  'majordome': 399000,
+  'prepose-room-service': 299000,
+  'femme-de-chambre-valet': 299000,
+  'agent-de-blanchisserie': 249000,
+  'prepose-entretien': 249000,
+  'concierge-medical': 349000,
+  'guest-relations': 299000,
 };
 
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
 
 const Tarifs = ({ setCurrentPage }) => {
-  const items = FORMATIONS.flatMap((pole) =>
+  const formationItems = FORMATIONS.flatMap((pole) =>
     pole.roles
       .filter((role) => TARIFS[role.id])
       .map((role) => ({ pole, role, price: TARIFS[role.id] }))
   );
+
+  const metierItems = ALL_METIERS
+    .filter((m) => TARIFS[m.id])
+    .map((m) => ({
+      pole: { id: m.category, title: metierCategoryLabel(m.category) },
+      role: m,
+      price: TARIFS[m.id],
+    }));
+
+  const items = [...formationItems, ...metierItems];
 
   return (
     <div className="bg-[#FBFAF7]">
@@ -1794,6 +1960,7 @@ const Footer = ({ setCurrentPage }) => {
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Liens Utiles</h4>
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
+              {quickLink('Métiers', 'metiers')}
               {quickLink('Nos Tarifs', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
@@ -1937,12 +2104,27 @@ function SiteContent() {
         }
       });
 
+      if (!foundMetier) {
+        const extra = ALL_METIERS.find(m => m.id === metierId);
+        if (extra) {
+          foundMetier = extra;
+          parentPole = {
+            id: extra.category,
+            title: metierCategoryLabel(extra.category),
+            description: extra.shortDesc,
+            longDescription: extra.longDesc,
+            roles: ALL_METIERS.filter(m => m.category === extra.category),
+          };
+        }
+      }
+
       if (foundMetier) return <MetierPage metier={foundMetier} pole={parentPole} setCurrentPage={setCurrentPage} />;
     }
 
     switch (currentPage) {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
+      case 'metiers': return <MetiersPage setCurrentPage={setCurrentPage} />;
       case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
