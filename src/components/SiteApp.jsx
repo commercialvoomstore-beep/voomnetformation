@@ -12,6 +12,8 @@ export const PAGE_PATHS = {
   home: '/',
   formations: '/formations',
   metiers: '/metiers',
+  'metiers-management': '/metiers/management',
+  'metiers-agents': '/metiers/agents-maitrise',
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
@@ -39,6 +41,24 @@ const metierCategoryLabel = (category) =>
   category === 'manager'
     ? 'Postes de management & direction'
     : "Postes d'agent de maîtrise & techniciens";
+
+/** Regroupement des métiers par catégorie, chacune devenant sa propre page. */
+const METIER_CATEGORIES = {
+  manager: {
+    page: 'metiers-management',
+    title: 'Postes de management & direction',
+    description: "Des parcours d'excellence pour diriger des équipes et piloter des établissements.",
+    accent: '#C9A44C',
+    list: MANAGER_METIERS,
+  },
+  'agent-maitrise': {
+    page: 'metiers-agents',
+    title: "Postes d'agent de maîtrise & techniciens",
+    description: "Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.",
+    accent: '#7C3AED',
+    list: AGENT_MAITRISE_METIERS,
+  },
+};
 
 import { 
   ChevronRight, 
@@ -365,6 +385,7 @@ const HeroSlider = ({ setCurrentPage }) => {
 
 const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) => {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showMetiersDropdown, setShowMetiersDropdown] = useState(false);
 
   const navLinkClass = (active) =>
 
@@ -468,12 +489,41 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 )}
               </div>
 
-              <button
-                onClick={() => setCurrentPage('metiers')}
-                className={navLinkClass(currentPage === 'metiers')}
+              <div
+                className="relative h-full flex items-center"
+                onMouseEnter={() => setShowMetiersDropdown(true)}
+                onMouseLeave={() => setShowMetiersDropdown(false)}
               >
-                Métiers
-              </button>
+                <button
+                  onClick={() => setCurrentPage('metiers')}
+                  className={navLinkClass(currentPage === 'metiers' || currentPage === 'metiers-management' || currentPage === 'metiers-agents')}
+                >
+                  Métiers
+                  <ChevronDown className={`w-4 h-4 ml-1.5 transition-transform duration-300 ${showMetiersDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showMetiersDropdown && (
+                  <div className="absolute top-[100%] left-0 w-80 bg-white shadow-2xl rounded-b-2xl overflow-hidden border-t-2 border-[#C9A44C] z-50">
+                    <div className="py-2">
+                      <button
+                        onClick={() => { setCurrentPage('metiers'); setShowMetiersDropdown(false); }}
+                        className="w-full text-left px-5 py-3 text-xs font-bold text-[#032b5f] hover:bg-slate-50 border-b border-gray-100 uppercase tracking-[0.14em] flex items-center justify-between"
+                      >
+                        Tous les Métiers <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
+                      </button>
+                      {Object.entries(METIER_CATEGORIES).map(([key, info]) => (
+                        <button
+                          key={key}
+                          onClick={() => { setCurrentPage(info.page); setShowMetiersDropdown(false); }}
+                          className="w-full text-left px-5 py-3 text-sm text-gray-700 hover:text-[#C9A44C] hover:bg-[#C9A44C]/10 transition-colors font-medium"
+                        >
+                          {info.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               <button
                 onClick={() => setCurrentPage('tarifs')}
@@ -553,12 +603,25 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               ))}
             </div>
           </div>
-          <button
-            onClick={() => { setCurrentPage('metiers'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'metiers' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
-          >
-            Métiers
-          </button>
+          <div className="py-1">
+            <button
+              onClick={() => { setCurrentPage('metiers'); setIsMenuOpen(false); }}
+              className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'metiers' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
+            >
+              Tous les Métiers
+            </button>
+            <div className="pl-4 space-y-1 mt-1 border-l-2 border-[#C9A44C]/25 ml-4">
+              {Object.entries(METIER_CATEGORIES).map(([key, info]) => (
+                <button
+                  key={key}
+                  onClick={() => { setCurrentPage(info.page); setIsMenuOpen(false); }}
+                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${currentPage === info.page ? 'text-[#032b5f] bg-[#C9A44C]/15' : 'text-gray-600'}`}
+                >
+                  {info.title}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <button
             onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
@@ -920,38 +983,38 @@ const Formations = ({ setCurrentPage }) => (
   </div>
 );
 
-const MetiersPage = ({ setCurrentPage }) => {
-  const renderMetierCard = (metier) => (
-    <button
-      key={metier.id}
-      onClick={() => setCurrentPage(`metier-${metier.id}`)}
-      className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all flex flex-col"
-    >
-      <div className="h-48 overflow-hidden relative">
-        <img
-          src={metier.image}
-          alt={metier.title}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-          {formatFcfa(metier.price)}
-        </span>
+const renderMetierCard = (metier, setCurrentPage) => (
+  <button
+    key={metier.id}
+    onClick={() => setCurrentPage(`metier-${metier.id}`)}
+    className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all flex flex-col"
+  >
+    <div className="h-48 overflow-hidden relative">
+      <img
+        src={metier.image}
+        alt={metier.title}
+        loading="lazy"
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+      <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+        {formatFcfa(metier.price)}
+      </span>
+    </div>
+    <div className="p-6 flex flex-col flex-grow">
+      <h3 className="text-xl font-extrabold text-[#032b5f] mb-2 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
+        {metier.title}
+      </h3>
+      <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">
+        {metier.shortDesc}
+      </p>
+      <div className="flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
+        Voir la fiche <ChevronRight className="w-4 h-4 ml-1" />
       </div>
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-extrabold text-[#032b5f] mb-2 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
-          {metier.title}
-        </h3>
-        <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">
-          {metier.shortDesc}
-        </p>
-        <div className="flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
-          Voir la fiche <ChevronRight className="w-4 h-4 ml-1" />
-        </div>
-      </div>
-    </button>
-  );
+    </div>
+  </button>
+);
 
+const MetiersPage = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
       <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
@@ -959,45 +1022,37 @@ const MetiersPage = ({ setCurrentPage }) => {
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Trouvez la formation qui correspond à votre ambition</h1>
         <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
         <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          De la direction d'hôtel aux postes d'agent de maîtrise, découvrez nos fiches métiers complètes avec programme, tarif et débouchés.
+          De la direction d'hôtel aux postes d'agent de maîtrise, choisissez votre univers pour découvrir les fiches métiers complètes avec programme, tarif et débouchés.
         </p>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
-        {/* Managers */}
-        <section>
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-[#C9A44C]/10 text-[#C9A44C] flex items-center justify-center">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes de management & direction</h2>
-              <p className="text-gray-500 mt-1">Des parcours d'excellence pour diriger des équipes et piloter des établissements.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {MANAGER_METIERS.map(renderMetierCard)}
-          </div>
-        </section>
-
-        {/* Agents de maîtrise / techniciens */}
-        <section>
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center">
-              <Users className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Postes d'agent de maîtrise & techniciens</h2>
-              <p className="text-gray-500 mt-1">Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {AGENT_MAITRISE_METIERS.map(renderMetierCard)}
-          </div>
-        </section>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {Object.entries(METIER_CATEGORIES).map(([key, info]) => (
+            <button
+              key={key}
+              onClick={() => setCurrentPage(info.page)}
+              className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all p-10 flex flex-col"
+            >
+              <div
+                className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
+                style={{ backgroundColor: `${info.accent}1A`, color: info.accent }}
+              >
+                {key === 'manager' ? <Award className="w-6 h-6" /> : <Users className="w-6 h-6" />}
+              </div>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
+                {info.title}
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-6 flex-grow">{info.description}</p>
+              <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] gap-1 group-hover:translate-x-1 transition-transform">
+                {info.list.length} métiers <ChevronRight className="w-4 h-4" />
+              </span>
+            </button>
+          ))}
+        </div>
 
         {/* CTA */}
-        <div className="bg-[#032b5f] rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden">
+        <div className="bg-[#032b5f] rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden mt-16">
           <div className="relative z-10">
             <h3 className="text-2xl md:text-4xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Vous ne savez pas quel métier choisir ?</h3>
             <p className="text-gray-300 max-w-2xl mx-auto mb-8">
@@ -1017,6 +1072,62 @@ const MetiersPage = ({ setCurrentPage }) => {
         title="Poursuivre votre visite"
         setCurrentPage={setCurrentPage}
         links={CORE_LINKS.filter((l) => l.page !== 'metiers')}
+      />
+    </div>
+  );
+};
+
+const MetierCategoryPage = ({ category, setCurrentPage }) => {
+  const info = METIER_CATEGORIES[category];
+  if (!info) return null;
+  const otherKey = category === 'manager' ? 'agent-maitrise' : 'manager';
+  const otherInfo = METIER_CATEGORIES[otherKey];
+
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{info.title}</h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">{info.description}</p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <button
+          onClick={() => setCurrentPage('metiers')}
+          className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#032b5f] hover:text-[#7C3AED] transition-colors mb-10"
+        >
+          <ArrowLeft className="w-4 h-4" /> Tous les métiers
+        </button>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {info.list.map((metier) => renderMetierCard(metier, setCurrentPage))}
+        </div>
+
+        {/* CTA */}
+        <div className="bg-[#032b5f] rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden mt-16">
+          <div className="relative z-10">
+            <h3 className="text-2xl md:text-4xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Vous ne savez pas quel métier choisir ?</h3>
+            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+              Notre équipe d'admissions vous aide à identifier la formation la plus adaptée à votre profil et à vos objectifs professionnels.
+            </p>
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-8 py-4 rounded-xl font-bold hover:bg-white transition-colors uppercase text-sm tracking-wider shadow-xl"
+            >
+              <Send className="w-4 h-4" /> Prendre rendez-vous
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <RelatedLinks
+        title="Poursuivre votre visite"
+        setCurrentPage={setCurrentPage}
+        links={[
+          { page: otherInfo.page, label: otherInfo.title, desc: otherInfo.description },
+          ...CORE_LINKS.filter((l) => l.page !== 'metiers'),
+        ]}
       />
     </div>
   );
@@ -2106,6 +2217,8 @@ function SiteContent() {
       case 'home': return <Home setCurrentPage={setCurrentPage} />;
       case 'formations': return <Formations setCurrentPage={setCurrentPage} />;
       case 'metiers': return <MetiersPage setCurrentPage={setCurrentPage} />;
+      case 'metiers-management': return <MetierCategoryPage category="manager" setCurrentPage={setCurrentPage} />;
+      case 'metiers-agents': return <MetierCategoryPage category="agent-maitrise" setCurrentPage={setCurrentPage} />;
       case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
