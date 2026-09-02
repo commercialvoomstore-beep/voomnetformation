@@ -443,21 +443,21 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 </button>
 
                 {showDropdown && (
-                  <div className="absolute top-[100%] left-0 w-80 bg-white shadow-2xl rounded-b-2xl overflow-hidden border-t-2 border-[#7C3AED] z-50">
+                  <div className="absolute top-[100%] left-0 w-80 bg-white shadow-2xl rounded-b-2xl overflow-hidden border-t-2 border-[#C9A44C] z-50">
                     <div className="py-2">
                       <button
                         onClick={() => { setCurrentPage('formations'); setShowDropdown(false); }}
                         className="w-full text-left px-5 py-3 text-xs font-bold text-[#032b5f] hover:bg-slate-50 border-b border-gray-100 uppercase tracking-[0.14em] flex items-center justify-between"
                       >
-                        Tous les Pôles <ChevronRight className="w-4 h-4 text-[#7C3AED]" />
+                        Tous les Pôles <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
                       </button>
                       {FORMATIONS.map(pole => (
                         <button
                           key={pole.id}
                           onClick={() => { setCurrentPage(`pole-${pole.id}`); setShowDropdown(false); }}
-                          className="w-full text-left px-5 py-3 text-sm text-gray-700 hover:text-[#7C3AED] hover:bg-violet-50 transition-colors flex items-center font-medium group"
+                          className="w-full text-left px-5 py-3 text-sm text-gray-700 hover:text-[#C9A44C] hover:bg-[#C9A44C]/10 transition-colors flex items-center font-medium group"
                         >
-                          <span className="w-6 h-6 mr-3 flex items-center justify-center text-[#032b5f] group-hover:text-[#7C3AED]">
+                          <span className="w-6 h-6 mr-3 flex items-center justify-center text-[#032b5f] group-hover:text-[#C9A44C]">
                             {pole.icon}
                           </span>
                           {pole.title}
@@ -510,7 +510,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               <LanguageSwitcher />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-[#032b5f] hover:text-[#7C3AED] p-2 rounded-xl"
+                className="text-[#032b5f] hover:text-[#C9A44C] p-2 rounded-xl"
                 aria-label="Menu"
               >
                 {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
@@ -523,13 +523,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
       <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
         <div className="px-4 space-y-2">
-          <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-violet-50 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-violet-100">
-            <Phone className="w-5 h-5 mr-2 text-[#7C3AED]" />
+          <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
+            <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
             +225 05 01 69 02 02
           </a>
           <button
             onClick={() => { setCurrentPage('home'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'home' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'home' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Accueil
           </button>
@@ -537,16 +537,16 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           <div className="py-1">
             <button
               onClick={() => { setCurrentPage('formations'); setIsMenuOpen(false); }}
-              className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'formations' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+              className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'formations' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
             >
               Toutes les Formations
             </button>
-            <div className="pl-4 space-y-1 mt-1 border-l-2 border-violet-100 ml-4">
+            <div className="pl-4 space-y-1 mt-1 border-l-2 border-[#C9A44C]/25 ml-4">
               {FORMATIONS.map(pole => (
                 <button
                   key={pole.id}
                   onClick={() => { setCurrentPage(`pole-${pole.id}`); setIsMenuOpen(false); }}
-                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${currentPage === `pole-${pole.id}` ? 'text-[#7C3AED] bg-violet-50' : 'text-gray-600'}`}
+                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${currentPage === `pole-${pole.id}` ? 'text-[#032b5f] bg-[#C9A44C]/15' : 'text-gray-600'}`}
                 >
                   {pole.title}
                 </button>
@@ -555,27 +555,27 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           </div>
           <button
             onClick={() => { setCurrentPage('metiers'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'metiers' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'metiers' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Métiers
           </button>
 
           <button
             onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Tarifs
           </button>
 
           <button
             onClick={() => { setCurrentPage('about'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             À Propos
           </button>
           <button
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-violet-50 text-[#7C3AED]' : 'text-[#032b5f]'}`}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Contact &amp; Inscription
           </button>
