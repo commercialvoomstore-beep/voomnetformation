@@ -231,7 +231,7 @@ const FORMATIONS = [
         id: 'audit-nuit',
         title: 'Audit de Nuit',
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
-        longDesc: 'L\'agent d\'audit de nuit assure la cl����ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
+        longDesc: 'L\'agent d\'audit de nuit assure la cl������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         sections: [
           "Section 1 — Clôture journalière et contrôle des transactions",
@@ -423,7 +423,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
             <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
@@ -558,14 +558,20 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                </div>
             </div>
 
-            <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <div className="lg:hidden flex items-center gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
+                onClick={() => setCurrentPage('contact')}
+                className="bg-[#032b5f] text-white px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[8px] sm:text-[10px] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap shrink-0"
+              >
+                S'inscrire
+              </button>
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-[#032b5f] hover:text-[#C9A44C] p-2 rounded-xl"
+                className="text-[#032b5f] hover:text-[#C9A44C] p-1 sm:p-2 rounded-xl shrink-0"
                 aria-label="Menu"
               >
-                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+                {isMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7" />}
               </button>
             </div>
           </div>
@@ -642,7 +648,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
-            Contact &amp; Inscription
+            Contact
+          </button>
+
+          <button
+            onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
+            className="block w-full text-center bg-[#032b5f] text-white px-4 py-4 rounded-xl text-base font-bold uppercase tracking-wider mt-2 hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors"
+          >
+            S'inscrire
           </button>
         </div>
       </div>
