@@ -76,10 +76,10 @@ export const MANAGER_METIERS = [
   },
   {
     id: 'responsable-bar-restaurant',
-    title: 'Responsable Bar-Restaurant',
+    title: 'Responsable Bar',
     category: 'manager',
-    shortDesc: 'Le manager qui anime et rentabilise l\'espace bar et restaurant d\'un établissement.',
-    longDesc: 'Le Responsable Bar-Restaurant pilote l\'activité commerciale et opérationnelle du bar et du restaurant. Il manage les équipes de salle et de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
+    shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
+    longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
     image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Management des équipes bar et restaurant',
@@ -192,20 +192,6 @@ export const AGENT_MAITRISE_METIERS = [
       'Section 3 — Organisation du travail quotidien et relation client'
     ],
     price: 299000
-  },
-  {
-    id: 'prepose-entretien',
-    title: 'Préposé à l\'Entretien',
-    category: 'agent-maitrise',
-    shortDesc: 'Le garant de la propreté et du bon entretien des espaces communs et techniques.',
-    longDesc: 'Le Préposé à l\'Entretien assure le nettoyage et l\'entretien des parties communes, des circulations et des espaces techniques. Il applique les protocoles de désinfection, utilise les équipements appropriés et veille au respect des normes d\'hygiène et de sécurité. Cette formation développe votre autonomie et votre polyvalence technique.',
-    image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Entretien des parties communes et circulations',
-      'Section 2 — Protocoles de désinfection et gestion des déchets',
-      'Section 3 — Sécurité, maintenance de premier niveau et signalement'
-    ],
-    price: 249000
   },
 ];
 
