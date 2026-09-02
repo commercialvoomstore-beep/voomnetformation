@@ -422,27 +422,27 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-9 xl:mr-12 min-w-0" onClick={() => setCurrentPage('home')}>
+          <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-8 xl:mr-12 min-w-0 shrink" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
                   className="h-9 sm:h-10 lg:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-4 pl-2 sm:pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                   <span className="flex flex-col sm:flex-row sm:items-center leading-tight" data-no-translate>
+                 <span className="ml-2 sm:ml-3 lg:ml-4 pl-2 sm:pl-3 lg:pl-4 border-l border-[#C9A44C]/60 text-[15px] sm:text-lg lg:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                   <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
                    </span>
-                  <span className="hidden lg:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase" style={{ fontFamily: "'Jost', sans-serif" }}>
+                  <span className="hidden xl:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase whitespace-nowrap" style={{ fontFamily: "'Jost', sans-serif" }}>
                     Hôtellerie &amp; Restauration
                   </span>
                 </span>
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-3.5 xl:gap-8 h-full">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-8 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -1345,7 +1345,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
-          onClick={() => setCurrentPage(`pole-${pole.id}`)}
+          onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
           className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour au {pole.title}
@@ -1480,7 +1480,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
       title="Poursuivre votre parcours"
       setCurrentPage={setCurrentPage}
       links={[
-        { page: `pole-${pole.id}`, label: `Tous les métiers du ${pole.title}`, desc: 'Retour à la présentation de ce pôle.' },
+        { page: pole.page || `pole-${pole.id}`, label: `Tous les métiers du ${pole.title}`, desc: 'Retour à la présentation de ce pôle.' },
         ...pole.roles.filter((role) => role.id !== metier.id).map((role) => ({ page: `metier-${role.id}`, label: role.title, desc: role.shortDesc })),
         ...CORE_LINKS.filter((l) => l.page !== 'formations'),
       ]}
@@ -2202,6 +2202,7 @@ function SiteContent() {
           foundMetier = extra;
           parentPole = {
             id: extra.category,
+            page: extra.category === 'manager' ? 'metiers-management' : 'metiers-agents',
             title: metierCategoryLabel(extra.category),
             description: extra.shortDesc,
             longDescription: extra.longDesc,
