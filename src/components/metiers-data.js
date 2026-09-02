@@ -40,9 +40,9 @@ export const MANAGER_METIERS = [
     longDesc: 'Le Maître d\'Hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle, supervise le placement, coordonne les équipes de salle et veille au respect des rituels du service haut de gamme. Cette formation prépare aux responsabilités de direction de salle avec un fort accent sur le relationnel, le management et l\'excellence opérationnelle.',
     image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
-      'Section 1 — Art de l\'accueil et protocole de service',
-      'Section 2 — Supervision de la salle et coordination avec la cuisine',
-      'Section 3 — Gestion des réclamations et management d\'équipe'
+      'Section 1 — Organisation et supervision du service',
+      'Section 2 — Management d\'équipe et animation des briefings',
+      'Section 3 — Qualité, satisfaction client et gestion des réclamations'
     ],
     price: 499000
   },
@@ -148,48 +148,9 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 399000
   },
-  {
-    id: 'apprenti-cuisinier',
-    title: 'Apprenti Cuisinier',
-    category: 'agent-maitrise',
-    shortDesc: 'L\'initiation complète aux techniques et aux gestes professionnels de la cuisine.',
-    longDesc: 'L\'Apprenti Cuisinier découvre les fondamentaux du métier : reconnaissance des produits, techniques de base, hygiène, organisation du poste et respect des consignes. Cette formation allie pratique intensive et accompagnement personnalisé pour faire émerger les bons réflexes professionnels dès les premiers pas en cuisine.',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Introduction aux techniques culinaires de base',
-      'Section 2 — Hygiène, sécurité et organisation du poste',
-      'Section 3 — Pratique guidée et assistant chef'
-    ],
-    price: 349000
-  },
-  {
-    id: 'aide-cuisinier',
-    title: 'Aide Cuisinier',
-    category: 'agent-maitrise',
-    shortDesc: 'Le soutien essentiel de la brigade pour la préparation et l\'organisation du poste.',
-    longDesc: 'L\'Aide Cuisinier assiste les chefs dans les tâches de préparation, de nettoyage et d\'organisation. Cette formation vous apprend les gestes techniques de base, le respect des règles d\'hygiène, la mise en place efficace et le travail en équipe dans un environnement professionnel exigeant.',
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Préparation des ingrédients et mise en place',
-      'Section 2 — Règles d\'hygiène et de sécurité alimentaire',
-      'Section 3 — Collaboration en brigade et gestion du poste'
-    ],
-    price: 299000
-  },
-  {
-    id: 'plongeur',
-    title: 'Plongeur',
-    category: 'agent-maitrise',
-    shortDesc: 'Le garant de la propreté des ustensiles et de la chaîne d\'hygiène en cuisine.',
-    longDesc: 'Le Plongeur assure le nettoyage des ustensiles, de la vaisselle et des espaces de cuisine. Indispensable au bon fonctionnement de la brigade, il respecte des protocoles d\'hygiène stricts et contribue à la sécurité alimentaire. Cette formation développe votre efficacité, votre organisation et votre capacité à travailler en soutien d\'une équipe.',
-    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Protocoles de nettoyage et de désinfection',
-      'Section 2 — Tri, stockage et entretien du matériel',
-      'Section 3 — Hygiène, sécurité et travail en équipe'
-    ],
-    price: 249000
-  },
+,
+,
+,
   // Service en Salle
   {
     id: 'serveur-serveuse',
@@ -219,34 +180,8 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 249000
   },
-  {
-    id: 'sommelier',
-    title: 'Sommelier',
-    category: 'agent-maitrise',
-    shortDesc: 'L\'expert des vins et des accords mets-vins au service de l\'expérience client.',
-    longDesc: 'Le Sommelier conseille les clients dans le choix des vins et spiritueux, gère la cave, établit les accords mets-vins et participe au service en salle. Cette formation vous initie à l\'œnologie, à la dégustation, à la gestion des stocks de cave et à l\'art du conseil gastronomique dans un cadre professionnel.',
-    image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Culture viticole et techniques de dégustation',
-      'Section 2 — Gestion de cave et accords mets-vins',
-      'Section 3 — Service du vin et relation client'
-    ],
-    price: 399000
-  },
-  {
-    id: 'caviste',
-    title: 'Caviste',
-    category: 'agent-maitrise',
-    shortDesc: 'Le spécialiste de la gestion, de la conservation et de la mise en valeur des vins.',
-    longDesc: 'Le Caviste assure la réception, le stockage, la conservation et la vente des vins et boissons. Il maîtrise les conditions de conservation, tient à jour l\'inventaire de la cave et conseille les clients ou les équipes de salle. Cette formation allie technique de conservation, culture des vins et gestion des stocks.',
-    image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Conservation et stockage des vins',
-      'Section 2 — Inventaire, commandes et gestion de cave',
-      'Section 3 — Conseil et présentation des produits'
-    ],
-    price: 349000
-  },
+,
+,
   {
     id: 'hote-hotesse',
     title: 'Hôte / Hôtesse',
@@ -255,9 +190,9 @@ export const AGENT_MAITRISE_METIERS = [
     longDesc: 'L\'Hôte et l\'Hôtesse d\'accueil sont les premiers visages de l\'établissement. Ils accueillent, informent, orientent les clients et contribuent à la qualité de l\'expérience dès l\'arrivée. Cette formation développe votre présentation, votre élocution, votre maîtrise des langues et votre sens du service personnalisé.',
     image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
-      'Section 1 — Accueil, orientation et information client',
-      'Section 2 — Communication et gestion des attentes',
-      'Section 3 — Protocole d\'accueil et standards de luxe'
+      'Section 1 — Accueil, réservations et placement',
+      'Section 2 — Service à table et prise de commande',
+      'Section 3 — Gestion des réclamations et de la caisse'
     ],
     price: 299000
   },
@@ -283,26 +218,13 @@ export const AGENT_MAITRISE_METIERS = [
     longDesc: 'Le Mixologue crée des cocktails originaux, maîtrise les techniques de préparation et participe à l\'ambiance et au service du bar. Cette formation développe votre créativité, votre connaissance des spiritueux, des sirops et des techniques de mixologie moderne pour offrir une expérience client mémorable.',
     image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
-      'Section 1 — Bases de la mixologie et techniques de préparation',
-      'Section 2 — Création de cocktails signatures et présentation',
-      'Section 3 — Service client et gestion du bar'
+      'Section 1 — Techniques de service au bar et au comptoir',
+      'Section 2 — Préparation des boissons et service responsable',
+      'Section 3 — Accueil client et gestion de la caisse'
     ],
     price: 399000
   },
-  {
-    id: 'garcon-de-cafe',
-    title: 'Garçon de Café',
-    category: 'agent-maitrise',
-    shortDesc: 'Le professionnel du service en café, brasserie et restauration rapide haut de gamme.',
-    longDesc: 'Le Garçon de Café assure le service en salle dans les cafés, brasseries et établissements de restauration rapide haut de gamme. Il prend les commandes, sert les boissons et les encas, gère la caisse et entretient son espace. Cette formation développe votre rapidité, votre sens du service et votre polyvalence.',
-    image: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Service en café et brasserie',
-      'Section 2 — Prise de commande et gestion de la caisse',
-      'Section 3 — Entretien de l\'espace et relation client'
-    ],
-    price: 249000
-  },
+,
   // Réception et Accueil
   {
     id: 'receptionniste-metier',
@@ -360,34 +282,8 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 299000
   },
-  {
-    id: 'majordome',
-    title: 'Majordome',
-    category: 'agent-maitrise',
-    shortDesc: 'Le professionnel du service personnalisé et de l\'anticipation des besoins VIP.',
-    longDesc: 'Le Majordome assure un service hautement personnalisé auprès d\'une clientèle VIP dans des résidences, hôtels de luxe ou pour des particuliers exigeants. Il gère le quotidien, coordonne les prestataires, anticipe les besoins et garantit discrétion et excellence. Cette formation développe votre polyvalence, votre rigueur et votre sens du service confidentiel.',
-    image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Service personnalisé et protocole VIP',
-      'Section 2 — Gestion du quotidien et coordination des prestataires',
-      'Section 3 — Discrétion, organisation et anticipation'
-    ],
-    price: 399000
-  },
-  {
-    id: 'prepose-room-service',
-    title: 'Préposé au Room Service',
-    category: 'agent-maitrise',
-    shortDesc: 'Le spécialiste du service en chambre avec ponctualité et présentation irréprochables.',
-    longDesc: 'Le Préposé au Room Service assure la prise de commande, la préparation et le service des repas et boissons en chambre. Il maîtrise le dressage des plateaux, la logistique des étages et les règles d\'hygiène. Cette formation développe votre autonomie, votre sens du détail et votre capacité à offrir un service discret et rapide.',
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Prise de commande et préparation des plateaux',
-      'Section 2 — Service en chambre et logistique d\'étage',
-      'Section 3 — Hygiène, discrétion et relation client'
-    ],
-    price: 299000
-  },
+,
+,
   // Housekeeping
   {
     id: 'femme-de-chambre-valet',
@@ -403,20 +299,7 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 299000
   },
-  {
-    id: 'agent-de-blanchisserie',
-    title: 'Agent de Blanchisserie',
-    category: 'agent-maitrise',
-    shortDesc: 'Le spécialiste du traitement, de l\'entretien et de la gestion du linge.',
-    longDesc: 'L\'Agent de Blanchisserie assure le tri, le lavage, le repassage et la distribution du linge hôtelier. Il respecte les protocoles d\'hygiène, entretient les machines et optimise les flux de linge. Cette formation développe votre maîtrise des techniques de blanchisserie, votre rigueur et votre sens de l\'organisation.',
-    image: 'https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Tri, lavage et entretien du linge',
-      'Section 2 — Repassage, pliage et distribution',
-      'Section 3 — Maintenance des machines et gestion des stocks'
-    ],
-    price: 249000
-  },
+,
   {
     id: 'prepose-entretien',
     title: 'Préposé à l\'Entretien',
@@ -431,34 +314,7 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 249000
   },
-  {
-    id: 'concierge-medical',
-    title: 'Concierge Médical',
-    category: 'agent-maitrise',
-    shortDesc: 'Le facilitateur d\'accès aux soins et services de santé pour les résidents et clients.',
-    longDesc: 'Le Concierge Médical accompagne les résidents et clients dans l\'accès aux soins de santé : prise de rendez-vous, coordination avec les professionnels de santé, suivi des traitements et gestion des urgences légères. Cette formation allie sens du service, organisation, confidentialité et connaissance des acteurs de santé locaux.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Accueil, orientation et prise de rendez-vous',
-      'Section 2 — Coordination avec les professionnels de santé',
-      'Section 3 — Confidentialité, gestion des urgences légères et suivi'
-    ],
-    price: 349000
-  },
-  {
-    id: 'guest-relations',
-    title: 'Guest Relations',
-    category: 'agent-maitrise',
-    shortDesc: 'Le garant de la satisfaction client et de la qualité de l\'expérience séjour.',
-    longDesc: 'Le Guest Relations Officer veille à la satisfaction des clients tout au long de leur séjour. Il accueille, identifie les besoins, traite les demandes spéciales et résout les réclamations avec diplomatie. Cette formation développe votre écoute active, votre réactivité et votre capacité à créer des moments mémorables pour la clientèle.',
-    image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-    sections: [
-      'Section 1 — Accueil personnalisé et identification des besoins',
-      'Section 2 — Gestion des demandes spéciales et des réclamations',
-      'Section 3 — Fidélisation et suivi de la satisfaction client'
-    ],
-    price: 299000
-  }
+,
 ];
 
 export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS];

@@ -402,7 +402,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-12 min-w-0" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-8 min-w-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
@@ -421,7 +421,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center space-x-7 xl:space-x-9 h-full">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-7 h-full">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -495,7 +495,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-3 xl:ml-5 gap-3 xl:gap-4 pl-4 xl:pl-6 border-l border-[#032b5f]/10">
+               <div className="flex items-center h-full ml-2 xl:ml-4 gap-2 xl:gap-3 pl-3 xl:pl-5 border-l border-[#032b5f]/10">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
@@ -1086,28 +1086,17 @@ const TARIFS = {
   'chef-de-partie': 499000,
   'responsable-bar-restaurant': 499000,
   'commis-cuisine-metier': 399000,
-  'apprenti-cuisinier': 349000,
-  'aide-cuisinier': 299000,
-  'plongeur': 249000,
   'serveur-serveuse': 299000,
   'commis-de-service': 249000,
-  'sommelier': 399000,
-  'caviste': 349000,
   'hote-hotesse': 299000,
   'barman-barmaid': 399000,
   'mixologue': 399000,
-  'garcon-de-cafe': 249000,
   'receptionniste-metier': 299000,
   'night-auditor': 299000,
   'portier-bagagiste': 249000,
   'concierge-metier': 299000,
-  'majordome': 399000,
-  'prepose-room-service': 299000,
   'femme-de-chambre-valet': 299000,
-  'agent-de-blanchisserie': 249000,
   'prepose-entretien': 249000,
-  'concierge-medical': 349000,
-  'guest-relations': 299000,
 };
 
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
