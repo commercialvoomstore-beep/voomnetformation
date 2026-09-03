@@ -1793,6 +1793,22 @@ const Contact = ({ setCurrentPage }) => {
     setSubmitting(true);
     setFeedback(null);
     const { error } = await supabase.from('candidatures').insert(payload);
+
+    // Also forward the candidature to contact@voomnetformation.ci via Formspree
+    // so the team receives it directly by email, in addition to the database record.
+    try {
+      await fetch('https://formspree.io/f/contact@voomnetformation.ci', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nouvelle candidature — ${payload.nom} ${payload.prenoms}`,
+          ...payload,
+        }),
+      });
+    } catch (formspreeError) {
+      console.log('[v0] Formspree notification failed:', formspreeError);
+    }
+
     setSubmitting(false);
 
     if (error) {
