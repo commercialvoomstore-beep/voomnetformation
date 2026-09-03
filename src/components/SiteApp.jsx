@@ -3,6 +3,9 @@ import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
 import talentsPresenceImg from "@/assets/talents-presence.png";
 import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
+import testimonialMariamImg from "@/assets/testimonial-mariam.png";
+import testimonialKouameImg from "@/assets/testimonial-kouame.png";
+import testimonialAwaImg from "@/assets/testimonial-awa.png";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -231,7 +234,7 @@ const FORMATIONS = [
         id: 'audit-nuit',
         title: 'Audit de Nuit',
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
-        longDesc: 'L\'agent d\'audit de nuit assure la cl����ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
+        longDesc: 'L\'agent d\'audit de nuit assure la cl��������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
         sections: [
           "Section 1 — Clôture journalière et contrôle des transactions",
@@ -423,7 +426,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
             <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
@@ -558,14 +561,20 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                </div>
             </div>
 
-            <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <div className="lg:hidden flex items-center gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
+                onClick={() => setCurrentPage('contact')}
+                className="bg-[#032b5f] text-white px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[8px] sm:text-[10px] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap shrink-0"
+              >
+                S'inscrire
+              </button>
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-[#032b5f] hover:text-[#C9A44C] p-2 rounded-xl"
+                className="text-[#032b5f] hover:text-[#C9A44C] p-1 sm:p-2 rounded-xl shrink-0"
                 aria-label="Menu"
               >
-                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+                {isMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7" />}
               </button>
             </div>
           </div>
@@ -642,7 +651,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
-            Contact &amp; Inscription
+            Contact
+          </button>
+
+          <button
+            onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
+            className="block w-full text-center bg-[#032b5f] text-white px-4 py-4 rounded-xl text-base font-bold uppercase tracking-wider mt-2 hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors"
+          >
+            S'inscrire
           </button>
         </div>
       </div>
@@ -920,25 +936,25 @@ const Home = ({ setCurrentPage }) => (
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {FORMATIONS.map((pole) => (
-            <div 
-              key={pole.id} 
+            <div
+              key={pole.id}
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
-              className="bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col transform hover:-translate-y-2 border border-gray-100"
+              className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <div className="h-52 overflow-hidden relative">
-                <div className="absolute inset-0 bg-[#032b5f]/30 group-hover:bg-[#032b5f]/10 transition-colors z-10"></div>
-                <img src={pole.image} alt={pole.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute bottom-4 right-4 z-20 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#7C3AED]">
-                  {pole.icon}
-                </div>
+              <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/55 to-[#032b5f]/10 group-hover:from-[#032b5f]/95 transition-colors"></div>
+
+              <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
+                {pole.icon}
               </div>
-              
-              <div className="p-8 flex-grow flex flex-col">
-                <h3 className="text-xl font-bold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
-                <p className="text-gray-500 text-sm mb-6 flex-grow leading-relaxed">{pole.description}</p>
-                <div className="flex items-center text-[#7C3AED] font-bold uppercase tracking-wider text-xs group-hover:translate-x-1 transition-transform">
-                  Explorer le pôle <ChevronRight className="w-4 h-4 ml-1" />
-                </div>
+
+              <div className="absolute bottom-0 left-0 right-0 p-7 pr-20">
+                <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
+                <p className="text-gray-200 text-sm leading-relaxed line-clamp-2">{pole.description}</p>
+              </div>
+
+              <div className="absolute bottom-5 right-5 w-11 h-11 rounded-full bg-[#C9A44C] flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
+                <ChevronRight className="w-4 h-4" />
               </div>
             </div>
           ))}
@@ -960,17 +976,20 @@ const Home = ({ setCurrentPage }) => (
             {
               quote: "VOOMNET FORMATION m'a donné bien plus qu'un diplôme. J'ai acquis des compétences concrètes et une vraie confiance en moi. Aujourd'hui, je suis en poste dans un hôtel 5 étoiles.",
               name: "Mariam Diallo",
-              role: "Maître d'Hôtel"
+              role: "Maître d'Hôtel",
+              photo: testimonialMariamImg
             },
             {
               quote: "La qualité des formateurs et la dimension pratique des programmes m'ont permis de franchir un cap majeur dans ma carrière de réceptionniste.",
               name: "Kouamé Aka",
-              role: "Chef de Réception"
+              role: "Chef de Réception",
+              photo: testimonialKouameImg
             },
             {
               quote: "L'immersion en hôtellerie est une expérience unique. On apprend directement sur le terrain avec des professionnels exigeants. Je recommande à 100%.",
               name: "Awa Soro",
-              role: "Directrice de Restaurant"
+              role: "Directrice de Restaurant",
+              photo: testimonialAwaImg
             }
           ].map((item, idx) => (
             <div key={idx} className="bg-slate-50 p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
@@ -982,9 +1001,16 @@ const Home = ({ setCurrentPage }) => (
                 </div>
                 <p className="text-gray-600 italic mb-6 leading-relaxed">"{item.quote}"</p>
               </div>
-              <div className="border-t border-gray-200 pt-4">
-                <div className="font-bold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>{item.name}</div>
-                <div className="text-xs text-[#7C3AED] font-bold uppercase tracking-wider">{item.role}</div>
+              <div className="border-t border-gray-200 pt-4 flex items-center gap-4">
+                <img
+                  src={item.photo}
+                  alt={item.name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-[#C9A44C]/40 shrink-0"
+                />
+                <div>
+                  <div className="font-bold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>{item.name}</div>
+                  <div className="text-xs text-[#7C3AED] font-bold uppercase tracking-wider">{item.role}</div>
+                </div>
               </div>
             </div>
           ))}
@@ -1007,24 +1033,25 @@ const Formations = ({ setCurrentPage }) => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {FORMATIONS.map(pole => (
-          <div 
+          <div
             key={pole.id}
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
-            className="bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all overflow-hidden border border-gray-100 flex flex-col cursor-pointer group"
+            className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            <div className="h-56 relative overflow-hidden">
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors z-10"></div>
-              <img src={pole.image} alt={pole.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute bottom-4 right-4 z-20 w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#7C3AED] shadow-md">
-                {pole.icon}
-              </div>
+            <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/55 to-[#032b5f]/10 group-hover:from-[#032b5f]/95 transition-colors"></div>
+
+            <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
+              {pole.icon}
             </div>
-            <div className="p-8 flex-grow flex flex-col">
-              <h3 className="text-2xl font-bold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
-              <p className="text-gray-600 mb-6 flex-grow leading-relaxed">{pole.description}</p>
-              <div className="inline-flex items-center font-bold text-[#7C3AED] group-hover:translate-x-1 transition-transform uppercase text-xs tracking-wider">
-                Découvrir les métiers <ChevronRight className="w-4 h-4 ml-1" />
-              </div>
+
+            <div className="absolute bottom-0 left-0 right-0 p-8 pr-20">
+              <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
+              <p className="text-gray-200 text-sm leading-relaxed line-clamp-3">{pole.description}</p>
+            </div>
+
+            <div className="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-[#C9A44C] flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
+              <ChevronRight className="w-5 h-5" />
             </div>
           </div>
         ))}
@@ -1043,29 +1070,31 @@ const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
     onClick={() => setCurrentPage(`metier-${metier.id}`)}
-    className="group text-left bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 hover:border-[#7C3AED] transition-all flex flex-col"
+    className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px]"
   >
-    <div className="h-48 overflow-hidden relative">
-      <img
-        src={metier.image}
-        alt={metier.title}
-        loading="lazy"
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-      />
-      <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-        {formatFcfa(metier.price)}
-      </span>
-    </div>
-    <div className="p-6 flex flex-col flex-grow">
-      <h3 className="text-xl font-extrabold text-[#032b5f] mb-2 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
+    <img
+      src={metier.image}
+      alt={metier.title}
+      loading="lazy"
+      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/60 to-[#032b5f]/5 group-hover:from-[#032b5f]/95 transition-colors"></div>
+
+    <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+      {formatFcfa(metier.price)}
+    </span>
+
+    <div className="absolute bottom-0 left-0 right-0 p-6 pr-16">
+      <h3 className="text-lg font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>
         {metier.title}
       </h3>
-      <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">
+      <p className="text-sm text-gray-200 leading-relaxed line-clamp-2">
         {metier.shortDesc}
       </p>
-      <div className="flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
-        Voir la fiche <ChevronRight className="w-4 h-4 ml-1" />
-      </div>
+    </div>
+
+    <div className="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
+      <ChevronRight className="w-4 h-4" />
     </div>
   </button>
 );
@@ -1362,20 +1391,21 @@ const PolePage = ({ pole, setCurrentPage }) => (
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {pole.roles.map((metier) => (
-          <div 
+          <div
             key={metier.id}
             onClick={() => setCurrentPage(`metier-${metier.id}`)}
-            className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all border border-gray-100 overflow-hidden cursor-pointer group flex flex-col"
+            className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px]"
           >
-            <div className="h-52 overflow-hidden relative">
-              <img src={metier.image} alt={metier.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/60 to-[#032b5f]/5 group-hover:from-[#032b5f]/95 transition-colors"></div>
+
+            <div className="absolute bottom-0 left-0 right-0 p-7 pr-16">
+              <h3 className="text-lg font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>{metier.title}</h3>
+              <p className="text-sm text-gray-200 leading-relaxed line-clamp-2">{metier.shortDesc}</p>
             </div>
-            <div className="p-8 flex-grow flex flex-col">
-              <h3 className="text-xl font-bold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>{metier.title}</h3>
-              <p className="text-gray-600 text-sm mb-6 flex-grow leading-relaxed">{metier.shortDesc}</p>
-              <div className="flex items-center text-xs font-bold text-[#7C3AED] uppercase tracking-wider group-hover:translate-x-1 transition-transform">
-                Voir le programme <ChevronRight className="w-4 h-4 ml-1" />
-              </div>
+
+            <div className="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-[#C9A44C] flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
+              <ChevronRight className="w-4 h-4" />
             </div>
           </div>
         ))}
@@ -1571,6 +1601,58 @@ const About = ({ setCurrentPage }) => (
         </div>
         <div>
           <img src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
+        </div>
+      </div>
+    </div>
+
+    {/* Chiffres institutionnels */}
+    <div className="py-16 bg-[#032b5f] text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="p-4 border-r border-white/10 last:border-0">
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">2</div>
+            <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Certifications internationales</div>
+          </div>
+          <div className="p-4 border-r border-white/10 last:border-0">
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">50+</div>
+            <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Hôtels partenaires</div>
+          </div>
+          <div className="p-4 border-r border-white/10 last:border-0">
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">6</div>
+            <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Mois de stage garantis</div>
+          </div>
+          <div className="p-4">
+            <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">100%</div>
+            <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Accompagnement à l'emploi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Nos valeurs */}
+    <div className="py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Notre philosophie</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Les valeurs qui nous animent</h2>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: <Award className="w-7 h-7" />, title: "Excellence", desc: "Des standards hôteliers internationaux exigés à chaque étape de la formation." },
+            { icon: <ShieldCheck className="w-7 h-7" />, title: "Rigueur", desc: "Une pédagogie disciplinée alliant théorie solide et pratique de terrain." },
+            { icon: <Globe2 className="w-7 h-7" />, title: "Ouverture internationale", desc: "Une double certification reconnue en Côte d'Ivoire et en Australie." },
+            { icon: <Users className="w-7 h-7" />, title: "Insertion professionnelle", desc: "Un accompagnement continu vers l'emploi au sein d'établissements partenaires." }
+          ].map((value) => (
+            <div key={value.title} className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
+              <div className="w-14 h-14 rounded-2xl bg-violet-100 text-[#7C3AED] flex items-center justify-center mb-6">
+                {value.icon}
+              </div>
+              <h3 className="text-lg font-bold text-[#032b5f] mb-3" style={{ fontFamily: "'Butler', serif" }}>{value.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{value.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
