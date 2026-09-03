@@ -1,31 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+// lastmod is regenerated on every server start so Googlebot always sees a
+// fresh modification date, reinforcing the daily changefreq crawl hint below.
+const LASTMOD = new Date().toISOString().slice(0, 10);
+
+const buildUrl = (path, changefreq, priority) =>
+  `  <url><loc>https://www.voomnetformation.ci${path}</loc><lastmod>${LASTMOD}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.voomnetformation.ci/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.voomnetformation.ci/formations</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.voomnetformation.ci/formations/hebergement</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/formations/restauration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/formations/reception</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/formations/langues</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metiers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metiers/management</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metiers/agents-maitrise</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/gouvernante</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/valet-femme-chambre</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/equipier-etage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/serveur-hotesse</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/maitre-hotel</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/commis-cuisine</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/bar-mixology</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/receptionniste</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/audit-nuit</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/concierge</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/metier/anglais-tourisme-hotellerie</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/tarifs</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/a-propos</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.voomnetformation.ci/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.voomnetformation.ci/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+${buildUrl("/", "daily", "1.0")}
+${buildUrl("/formations", "daily", "0.9")}
+${buildUrl("/formations/hebergement", "weekly", "0.8")}
+${buildUrl("/formations/restauration", "weekly", "0.8")}
+${buildUrl("/formations/reception", "weekly", "0.8")}
+${buildUrl("/formations/langues", "weekly", "0.8")}
+${buildUrl("/metiers", "daily", "0.9")}
+${buildUrl("/metiers/management", "weekly", "0.8")}
+${buildUrl("/metiers/agents-maitrise", "weekly", "0.8")}
+${buildUrl("/metier/gouvernante", "weekly", "0.7")}
+${buildUrl("/metier/valet-femme-chambre", "weekly", "0.7")}
+${buildUrl("/metier/equipier-etage", "weekly", "0.7")}
+${buildUrl("/metier/serveur-hotesse", "weekly", "0.7")}
+${buildUrl("/metier/maitre-hotel", "weekly", "0.7")}
+${buildUrl("/metier/commis-cuisine", "weekly", "0.7")}
+${buildUrl("/metier/bar-mixology", "weekly", "0.7")}
+${buildUrl("/metier/receptionniste", "weekly", "0.7")}
+${buildUrl("/metier/audit-nuit", "weekly", "0.7")}
+${buildUrl("/metier/concierge", "weekly", "0.7")}
+${buildUrl("/metier/anglais-tourisme-hotellerie", "weekly", "0.7")}
+${buildUrl("/tarifs", "weekly", "0.8")}
+${buildUrl("/a-propos", "weekly", "0.8")}
+${buildUrl("/faq", "weekly", "0.7")}
+${buildUrl("/contact", "daily", "0.9")}
 </urlset>`;
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -35,7 +42,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         new Response(SITEMAP, {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600, s-maxage=86400",
+            // 3-day cache so any CDN/edge cache in front of the site is
+            // forced to refetch the sitemap at least every 3 days, matching
+            // the requested revisit cadence.
+            "Cache-Control": "public, max-age=259200, s-maxage=259200, must-revalidate",
           },
         }),
     },
