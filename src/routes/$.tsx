@@ -11,38 +11,64 @@ import { METIER_SEO } from "@/components/metier-seo-data";
 const SITE_URL = "https://www.voomnetformation.ci";
 const ORG_ID = `${SITE_URL}/#organization`;
 
-const TITLES: Record<string, { title: string; description: string }> = {
+const TITLES: Record<string, { title: string; description: string; keywords: string }> = {
   "/formations": {
-    title: "Nos formations — VOOMNET FORMATION",
+    title: "Formations Hôtellerie & Restauration Abidjan | Voomnet Formation",
     description:
-      "Découvrez les pôles Hébergement, Restauration, Réception / Réservation et Langues professionnelles de VOOMNET FORMATION.",
+      "4 pôles de formations certifiantes en Côte d'Ivoire : hébergement, restauration, réception et anglais. Boostez votre carrière grâce à nos stages garantis.",
+    keywords: "formation certifiante hôtellerie, pôle de formation, cours hôtellerie Côte d'Ivoire, stage garanti",
   },
   "/metiers": {
-    title: "Formations par métier — VOOMNET FORMATION",
+    title: "Management & Métiers de l'Hôtellerie | Voomnet Formation",
     description:
-      "Découvrez les fiches métiers complètes de VOOMNET FORMATION : management, cuisine, salle, bar, réception, housekeeping et plus.",
+      "Accédez aux postes de direction, d'agent de maîtrise ou de technicien hôtelier. Découvrez les opportunités après Voomnet et nos 50+ hôtels partenaires.",
+    keywords:
+      "management hôtelier Côte d'Ivoire, postes de direction restauration, agent de maîtrise hôtellerie, hôtels partenaires Abidjan",
+  },
+  "/metiers/management": {
+    title: "Formation Management Hôtelier | Voomnet Formation Abidjan",
+    description:
+      "Accédez aux postes de direction en hôtellerie et restauration. Formation management, leadership et gestion d'établissement à Abidjan.",
+    keywords: "management hôtelier Côte d'Ivoire, formation direction hôtel, leadership restauration Abidjan",
+  },
+  "/metiers/agents-maitrise": {
+    title: "Formation Agent de Maîtrise Hôtellerie | Voomnet Formation",
+    description:
+      "Devenez agent de maîtrise ou technicien hôtelier qualifié. Formation encadrement d'équipe et expertise technique à Abidjan, Côte d'Ivoire.",
+    keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
   "/tarifs": {
-    title: "Tarifs des formations — VOOMNET FORMATION",
+    title: "Tarifs Formation Hôtellerie Abidjan | Voomnet Formation",
     description:
-      "Consultez les tarifs en FCFA de chaque formation : serveur, maître d'hôtel, commis de cuisine, gouvernante, réceptionniste, barman et plus.",
+      "Consultez nos tarifs de formation en hôtellerie et restauration à Abidjan. Frais accessibles en FCFA, financement possible et stage garanti.",
+    keywords:
+      "tarifs formation hôtellerie Abidjan, prix formation restauration Côte d'Ivoire, frais de scolarité hôtellerie, financement formation",
   },
   "/a-propos": {
-    title: "À propos — VOOMNET FORMATION",
+    title: "À Propos de Voomnet Formation | École Hôtellerie Abidjan",
     description:
-      "VOOMNET FORMATION, institut d'excellence dédié aux métiers de l'hôtellerie et de la restauration en Afrique de l'Ouest.",
+      "Découvrez Voomnet Formation, institut d'excellence en hôtellerie et restauration à Abidjan. Notre mission, nos valeurs et notre réseau d'hôtels partenaires.",
+    keywords:
+      "école hôtellerie Abidjan, institut de formation Côte d'Ivoire, à propos Voomnet Formation, valeurs pédagogiques hôtellerie",
   },
   "/contact": {
-    title: "Contact & candidature — VOOMNET FORMATION",
+    title: "Contact & Inscription | Voomnet Formation Abidjan",
     description:
-      "Contactez VOOMNET FORMATION ou déposez votre candidature en ligne pour rejoindre nos formations en hôtellerie et restauration.",
+      "Contactez Voomnet Formation ou déposez votre candidature en ligne pour rejoindre nos formations en hôtellerie et restauration à Abidjan, Côte d'Ivoire.",
+    keywords:
+      "contact école hôtellerie Abidjan, inscription formation restauration, candidature Voomnet Formation, adresse Voomnet Abidjan",
   },
   "/faq": {
-    title: "Questions fréquentes — VOOMNET FORMATION",
+    title: "Questions Fréquentes | Voomnet Formation Abidjan",
     description:
-      "Réponses aux questions les plus fréquentes sur les inscriptions, les tarifs, les stages et les certifications VOOMNET FORMATION.",
+      "Toutes les réponses sur les inscriptions, tarifs, stages et certifications de Voomnet Formation, l'école d'hôtellerie et restauration à Abidjan.",
+    keywords:
+      "FAQ formation hôtellerie, inscription école restauration Abidjan, questions certification hôtelière, stage garanti hôtellerie",
   },
 };
+
+const DEFAULT_KEYWORDS =
+  "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation";
 
 function metaFor(pathname: string) {
   const clean = pathname.replace(/\/+$/, "") || "/";
@@ -54,8 +80,9 @@ function metaFor(pathname: string) {
     const pole = POLES_SEO[slug];
     if (pole) {
       return {
-        title: `${pole.title} — VOOMNET FORMATION`,
-        description: `${pole.description} Métiers formés : ${pole.roles.join(", ")}.`,
+        title: pole.seoTitle ?? `${pole.title} — VOOMNET FORMATION`,
+        description: pole.seoDescription ?? `${pole.description} Métiers formés : ${pole.roles.join(", ")}.`,
+        keywords: pole.keywords ?? DEFAULT_KEYWORDS,
       };
     }
   }
@@ -65,8 +92,10 @@ function metaFor(pathname: string) {
     const metier = METIER_SEO[slug];
     if (metier) {
       return {
-        title: `${metier.title} — VOOMNET FORMATION`,
-        description: `${metier.shortDesc} Formation certifiante du ${metier.pole} chez VOOMNET FORMATION, Abidjan.`,
+        title: metier.seoTitle ?? `${metier.title} — VOOMNET FORMATION`,
+        description:
+          metier.seoDescription ?? `${metier.shortDesc} Formation certifiante du ${metier.pole} chez VOOMNET FORMATION, Abidjan.`,
+        keywords: metier.keywords ?? DEFAULT_KEYWORDS,
       };
     }
   }
@@ -75,6 +104,7 @@ function metaFor(pathname: string) {
     title: "VOOMNET FORMATION — Institut d'Excellence Hôtellerie & Restauration",
     description:
       "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel avec double certification internationale.",
+    keywords: DEFAULT_KEYWORDS,
   };
 }
 
@@ -156,12 +186,13 @@ function schemasFor(pathname: string) {
 
 export const Route = createFileRoute("/$")({
   head: ({ match }) => {
-    const { title, description } = metaFor(match.pathname);
+    const { title, description, keywords } = metaFor(match.pathname);
     const canonical = `${SITE_URL}${match.pathname.replace(/\/+$/, "") || "/"}`;
     return {
       meta: [
         { title },
         { name: "description", content: description },
+        { name: "keywords", content: keywords },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
