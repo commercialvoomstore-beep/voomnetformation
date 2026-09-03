@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 // @ts-expect-error - JSX component without type declarations
 import SiteApp from "@/components/SiteApp.jsx";
 
+const SITE_URL = "https://www.voomnetformation.ci";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -18,8 +20,12 @@ export const Route = createFileRoute("/")({
           "Former l'élite africaine de l'hospitalité : hébergement, restauration, réception, langues. Double certification internationale.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: SiteApp,
 });
