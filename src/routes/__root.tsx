@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel. Double certification internationale. Candidatures ouvertes en Afrique de l'Ouest : Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Togo, Ghana, Nigeria, Guinée, Cap-Vert et plus.",
       },
       { name: "author", content: "VOOMNET Formation" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "VOOMNET Formation — Institut d'Excellence Hôtellerie & Restauration" },
       {
         property: "og:description",
@@ -92,8 +93,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "VOOMNET Formation" },
+      { property: "og:locale", content: "fr_FR" },
+      { property: "og:image", content: "https://www.voomnetformation.ci/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "VOOMNET Formation — Institut d'Excellence Hôtellerie & Restauration" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@VoomnetFormation" },
+      { name: "twitter:image", content: "https://www.voomnetformation.ci/og-image.jpg" },
     ],
     links: [
       {
@@ -114,13 +121,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Organization",
+          "@type": "EducationalOrganization",
+          "@id": "https://www.voomnetformation.ci/#organization",
           name: "VOOMNET Formation",
+          legalName: "VOOMNET Formation",
           alternateName: "Institut d'Excellence Hôtellerie & Restauration",
           description:
-            "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel avec double certification internationale.",
-          url: "https://original-site-repro.lovable.app",
+            "VOOMNET Formation est un institut de formation professionnelle en hôtellerie et restauration basé à Abidjan, Côte d'Ivoire, délivrant une double certification internationale reconnue et accompagnant ses diplômés vers l'emploi dans les métiers de l'hébergement, de la restauration, de la réception et des langues professionnelles du tourisme.",
+          url: "https://www.voomnetformation.ci",
+          logo: "https://www.voomnetformation.ci/favicon.png",
+          image: "https://www.voomnetformation.ci/og-image.jpg",
+          email: "contact@voomnetformation.ci",
           telephone: "+225 05 01 69 02 02",
+          priceRange: "299000 FCFA - 799000 FCFA",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Abidjan",
+            addressCountry: "CI",
+          },
+          sameAs: [
+            "https://facebook.com/voomnetformation",
+            "https://instagram.com/voomnetformation",
+            "https://linkedin.com/company/voomnetformation",
+            "https://youtube.com/@voomnetformation",
+          ],
           areaServed: [
             { "@type": "Country", name: "Côte d'Ivoire" },
             { "@type": "Country", name: "Bénin" },
@@ -143,6 +167,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "@type": "ContactPoint",
             telephone: "+225 05 01 69 02 02",
             contactType: "Admissions",
+            areaServed: "Afrique de l'Ouest",
             availableLanguage: [
               "French",
               "English",

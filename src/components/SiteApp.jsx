@@ -11,6 +11,7 @@ import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS } from './metiers-data';
+import { FAQS } from './faq-data';
 
 /** Correspondance page interne <-> URL publique partageable. */
 export const PAGE_PATHS = {
@@ -1664,40 +1665,7 @@ const About = ({ setCurrentPage }) => (
 const FAQ = ({ setCurrentPage }) => {
   const [openIndex, setOpenIndex] = useState(0);
 
-  const faqs = [
-    {
-      question: "Quelles sont les formations proposées par VOOMNET FORMATION ?",
-      answer: "Nous proposons des programmes certifiants dans quatre pôles : Hébergement (gouvernante, valet/femme de chambre, équipier d'étage), Restauration (serveur/hôtesse, maître d'hôtel, commis de cuisine, bar/mixology), Réception & Réservation (réceptionniste, audit de nuit, concierge) ainsi que Langues & Communication (anglais professionnel du tourisme et de l'hôtellerie)."
-    },
-    {
-      question: "Quels sont les prérequis pour s'inscrire ?",
-      answer: "Nos formations s'adressent à toute personne majeure ou mineure accompagnée, passionnée par l'hôtellerie et la restauration. Le dossier de candidature comprend une pièce d'identité, le dernier diplôme obtenu, une photo d'identité et un CV. Certains parcours peuvent recommander un niveau scolaire minimum précisé dans la fiche formation."
-    },
-    {
-      question: "Les formations sont-elles reconnues internationalement ?",
-      answer: "Oui, VOOMNET FORMATION délivre une double certification internationale reconnue dans le secteur de l'hôtellerie et de la restauration, garantissant la valeur de vos compétences auprès des employeurs en Afrique de l'Ouest et à l'international."
-    },
-    {
-      question: "Quelle est la durée d'une formation ?",
-      answer: "La durée varie selon le métier visé. La plupart des sections professionnelles sont concentrées sur plusieurs semaines avec un rythme intensif alliant théorie, ateliers pratiques et immersion en entreprise. Les détails exacts sont indiqués sur chaque fiche de formation."
-    },
-    {
-      question: "Proposez-vous un accompagnement à l'insertion professionnelle ?",
-      answer: "Absolument. L'accompagnement insertion professionnelle est au cœur de notre pédagogie. Nous vous aidons à construire votre CV, à préparer vos entretiens et à vous mettre en relation avec notre réseau d'établissements partenaires en Côte d'Ivoire et dans la sous-région ouest-africaine."
-    },
-    {
-      question: "Puis-je suivre une formation si je ne réside pas en Côte d'Ivoire ?",
-      answer: "Oui, VOOMNET FORMATION accueille des candidats de l'ensemble des pays d'Afrique de l'Ouest : Bénin, Burkina Faso, Cap-Vert, Gambie, Ghana, Guinée, Guinée-Bissau, Liberia, Mali, Mauritanie, Niger, Nigeria, Sénégal, Sierra Leone et Togo. Notre équipe vous accompagne dans les démarches administratives."
-    },
-    {
-      question: "Comment s'inscrire ?",
-      answer: "Rendez-vous sur la page Contact & Inscription, remplissez le formulaire en ligne avec vos informations personnelles, votre niveau d'études, votre pays et la formation souhaitée. Notre équipe pédagogique vous recontactera dans les plus brefs délais pour finaliser votre inscription."
-    },
-    {
-      question: "Les cours sont-ils pratiques ou uniquement théoriques ?",
-      answer: "Notre méthode repose sur une pédagogie active : 70 % de pratique en conditions réelles et 30 % de théorie. Les apprenants évoluent dans des ateliers équipés et bénéficient de mises en situation professionnelles pour être immédiatement opérationnels."
-    }
-  ];
+  const faqs = FAQS;
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
