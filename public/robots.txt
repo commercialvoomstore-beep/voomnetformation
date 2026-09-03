@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://voomnetformation.ci/sitemap.xml
+Sitemap: https://www.voomnetformation.ci/sitemap.xml
