@@ -7,17 +7,21 @@ const SITE_URL = "https://www.voomnetformation.ci";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Institut d'Excellence Hôtellerie & Restauration — VOOMNET Formation" },
+      { title: "École d'Hôtellerie et Restauration Côte d'Ivoire | Voomnet Formation" },
       {
         name: "description",
         content:
-          "Formations en hôtellerie, restauration, réception et anglais professionnel. Double certification internationale et stage garanti. Candidatures ouvertes en Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Togo, Ghana, Nigeria, Guinée et dans toute l'Afrique de l'Ouest.",
+          "Devenez un professionnel de l'hôtellerie en Côte d'Ivoire. Double certification internationale et stage de 6 mois garanti. Intégrez l'élite à Abidjan.",
       },
-      { property: "og:title", content: "Institut d'Excellence Hôtellerie & Restauration — VOOMNET Formation" },
+      {
+        name: "keywords",
+        content: "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation",
+      },
+      { property: "og:title", content: "École d'Hôtellerie et Restauration Côte d'Ivoire | Voomnet Formation" },
       {
         property: "og:description",
         content:
-          "Former l'élite africaine de l'hospitalité : hébergement, restauration, réception, langues. Double certification internationale.",
+          "Devenez un professionnel de l'hôtellerie en Côte d'Ivoire. Double certification internationale et stage de 6 mois garanti. Intégrez l'élite à Abidjan.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
