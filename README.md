@@ -1,4 +1,5 @@
-# Voomnet Formation — Institut d'Excellence Hôtellerie & Restauration
+# Voomnet Formation — Institut
+ d'Excellence Hôtellerie & Restauration
 
 Site web officiel de **Voomnet Formation**, centre de formation dédié aux métiers de l'hôtellerie, de la restauration, de la réception et des langues professionnelles. Le site présente les formations, collecte les candidatures et expose un tableau de bord administrateur sécurisé.
 
