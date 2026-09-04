@@ -7,21 +7,21 @@ const SITE_URL = "https://www.voomnetformation.ci";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "École d'Hôtellerie et Restauration Côte d'Ivoire | Voomnet Formation" },
+      { title: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire" },
       {
         name: "description",
         content:
-          "Devenez un professionnel de l'hôtellerie en Côte d'Ivoire. Double certification internationale et stage de 6 mois garanti. Intégrez l'élite à Abidjan.",
+          "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
       },
       {
         name: "keywords",
         content: "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation",
       },
-      { property: "og:title", content: "École d'Hôtellerie et Restauration Côte d'Ivoire | Voomnet Formation" },
+      { property: "og:title", content: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire" },
       {
         property: "og:description",
         content:
-          "Devenez un professionnel de l'hôtellerie en Côte d'Ivoire. Double certification internationale et stage de 6 mois garanti. Intégrez l'élite à Abidjan.",
+          "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
