@@ -47,16 +47,16 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
   "/tarifs": {
-    title: "Tarifs Formation Hôtellerie Abidjan | Voomnet Formation",
+    title: "Nos Tarifs de Formation d'Hôtellerie & Restauration Abidjan",
     description:
       "Consultez nos tarifs de formation en hôtellerie et restauration à Abidjan. Frais accessibles en FCFA, financement possible et stage garanti.",
     keywords:
       "tarifs formation hôtellerie Abidjan, prix formation restauration Côte d'Ivoire, frais de scolarité hôtellerie, financement formation",
   },
   "/a-propos": {
-    title: "À Propos de Voomnet Formation | École Hôtellerie Abidjan",
+    title: "Cabinet de Formations en Hôtellerie & Restauration à Abidjan",
     description:
-      "Découvrez Voomnet Formation, institut d'excellence en hôtellerie et restauration à Abidjan. Notre mission, nos valeurs et notre réseau d'hôtels partenaires.",
+      "Devenez professionnel de l'hôtellerie et de la restauration avec Voomnet Formation. Stages pratiques à Abidjan pour une insertion rapide.",
     keywords:
       "école hôtellerie Abidjan, institut de formation Côte d'Ivoire, à propos Voomnet Formation, valeurs pédagogiques hôtellerie",
   },
@@ -75,9 +75,6 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
       "FAQ formation hôtellerie, inscription école restauration Abidjan, questions certification hôtelière, stage garanti hôtellerie",
   },
 };
-
-const DEFAULT_KEYWORDS =
-  "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation";
 
 function metaFor(pathname: string) {
   const clean = pathname.replace(/\/+$/, "") || "/";
