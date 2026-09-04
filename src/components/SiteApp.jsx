@@ -307,7 +307,7 @@ const HeroSlider = ({ setCurrentPage }) => {
       title1: "Former l'élite africaine",
       title2: "de l'hospitalité",
       title3: "et de la restauration",
-      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
+      subtitle: "Une formation d'excellence et un stage de 6 mois garanti dans les plus grands hôtels.",
       image: "https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg"
     },
     {
@@ -412,6 +412,10 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                <a href="tel:+2250501690202" className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap font-semibold hover:text-[#C9A44C] transition-colors">
                  <Phone className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
                  +225 05 01 69 02 02
+               </a>
+               <a href="tel:+2252724404420" className="hidden md:flex items-center gap-1.5 sm:gap-2 whitespace-nowrap font-semibold hover:text-[#C9A44C] transition-colors">
+                 <Phone className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
+                 27 24 404 420
                </a>
                <a href="mailto:contact@voomnetformation.ci" className="hidden sm:flex items-center gap-2 min-w-0 hover:text-[#C9A44C] transition-colors">
                  <Mail className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
@@ -588,6 +592,10 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
             +225 05 01 69 02 02
+          </a>
+          <a href="tel:+2252724404420" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
+            <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
+            27 24 404 420
           </a>
           <button
             onClick={() => { setCurrentPage('home'); setIsMenuOpen(false); }}
@@ -1515,7 +1523,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             <ul className="space-y-4">
               {[
                 "Stage de 6 mois garanti dans un établissement partenaire",
-                "Double certification reconnue sur le plan international",
+                "Certification reconnue dans le secteur de l'hôtellerie et de la restauration",
                 "Formateurs professionnels issus des plus grands établissements",
                 "Accompagnement personnalisé pour l'insertion professionnelle"
               ].map((avantage, idx) => (
@@ -1597,7 +1605,7 @@ const About = ({ setCurrentPage }) => (
           </p>
           <div className="flex items-center gap-4 text-[#032b5f] font-bold">
             <ShieldCheck className="w-8 h-8 text-[#7C3AED]" />
-            <span>Double Certification Internationale Garantie</span>
+            <span>Certification Reconnue et Stage Garanti</span>
           </div>
         </div>
         <div>
@@ -1643,7 +1651,7 @@ const About = ({ setCurrentPage }) => (
           {[
             { icon: <Award className="w-7 h-7" />, title: "Excellence", desc: "Des standards hôteliers internationaux exigés à chaque étape de la formation." },
             { icon: <ShieldCheck className="w-7 h-7" />, title: "Rigueur", desc: "Une pédagogie disciplinée alliant théorie solide et pratique de terrain." },
-            { icon: <Globe2 className="w-7 h-7" />, title: "Ouverture internationale", desc: "Une double certification reconnue en Côte d'Ivoire et en Australie." },
+            { icon: <Globe2 className="w-7 h-7" />, title: "Ouverture internationale", desc: "Une certification reconnue et un réseau de partenaires en Afrique de l'Ouest." },
             { icon: <Users className="w-7 h-7" />, title: "Insertion professionnelle", desc: "Un accompagnement continu vers l'emploi au sein d'établissements partenaires." }
           ].map((value) => (
             <div key={value.title} className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
@@ -2151,8 +2159,12 @@ const Footer = ({ setCurrentPage }) => {
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-400">
                 <Phone className="w-4 h-4 text-[#7C3AED] shrink-0" />
-                <span className="font-semibold text-white">+225 05 01 69 02 02</span>
+                <div className="flex flex-col">
+                  <a href="tel:+2250501690202" className="font-semibold text-white hover:text-[#C9A44C] transition-colors">+225 05 01 69 02 02</a>
+                  <a href="tel:+2252724404420" className="font-semibold text-white hover:text-[#C9A44C] transition-colors">27 24 404 420</a>
+                </div>
               </div>
+           
               <div className="flex items-center gap-3 text-sm text-gray-400">
                 <Mail className="w-4 h-4 text-[#7C3AED] shrink-0" />
                 <a href="mailto:contact@voomnetformation.ci" className="hover:text-white transition-colors">contact@voomnetformation.ci</a>
@@ -2212,7 +2224,7 @@ const Footer = ({ setCurrentPage }) => {
         {/* Zone certifications / avantages */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { icon: Award, label: 'Double certification internationale' },
+            { icon: Award, label: 'Certification reconnue et de qualité' },
             { icon: ShieldCheck, label: 'Formations certifiantes reconnues' },
             { icon: Users, label: 'Accompagnement insertion professionnelle' },
             { icon: Globe2, label: 'Réseau ouest-africain et international' },

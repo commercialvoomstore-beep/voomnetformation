@@ -109,7 +109,7 @@ function metaFor(pathname: string) {
   return {
     title: "VOOMNET FORMATION — Institut d'Excellence Hôtellerie & Restauration",
     description:
-      "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel avec double certification internationale.",
+      "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel avec certification reconnue.",
     keywords: DEFAULT_KEYWORDS,
   };
 }
