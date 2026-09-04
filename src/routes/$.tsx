@@ -11,17 +11,26 @@ import { METIER_SEO } from "@/components/metier-seo-data";
 const SITE_URL = "https://www.voomnetformation.ci";
 const ORG_ID = `${SITE_URL}/#organization`;
 
+const DEFAULT_KEYWORDS =
+  "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation";
+
 const TITLES: Record<string, { title: string; description: string; keywords: string }> = {
+  "/": {
+    title: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire",
+    description:
+      "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
+    keywords: DEFAULT_KEYWORDS,
+  },
   "/formations": {
-    title: "Formations Hôtellerie & Restauration Abidjan | Voomnet Formation",
+    title: "Nos formations en hôtellerie et restauration à Abidjan",
     description:
       "4 pôles de formations certifiantes en Côte d'Ivoire : hébergement, restauration, réception et anglais. Boostez votre carrière grâce à nos stages garantis.",
     keywords: "formation certifiante hôtellerie, pôle de formation, cours hôtellerie Côte d'Ivoire, stage garanti",
   },
   "/metiers": {
-    title: "Management & Métiers de l'Hôtellerie | Voomnet Formation",
+    title: "Nos formations en Métier d'Hôtellerie & Restauration en Côte d'Ivoire",
     description:
-      "Accédez aux postes de direction, d'agent de maîtrise ou de technicien hôtelier. Découvrez les opportunités après Voomnet et nos 50+ hôtels partenaires.",
+      "Boostez votre carrière avec Voomnet Formation à Abidjan Cocody. Des formations certifiantes et pratiques en hôtellerie, restauration en Côte d'Ivoire.",
     keywords:
       "management hôtelier Côte d'Ivoire, postes de direction restauration, agent de maîtrise hôtellerie, hôtels partenaires Abidjan",
   },
