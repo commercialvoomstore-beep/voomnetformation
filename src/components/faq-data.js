@@ -30,7 +30,7 @@ export const FAQS = [
   {
     question: "Les formations sont-elles reconnues internationalement ?",
     answer:
-      "Oui. VOOMNET FORMATION délivre une certification reconnue dans le secteur de l'hôtellerie et de la restauration, garantissant la valeur de vos compétences auprès des employeurs en Afrique de l'Ouest et à l'international."
+      "Oui. VOOMNET FORMATION délivre une double certification internationale reconnue dans le secteur de l'hôtellerie et de la restauration, garantissant la valeur de vos compétences auprès des employeurs en Afrique de l'Ouest et à l'international."
   },
   {
     question: "Quelle est la durée d'une formation ?",

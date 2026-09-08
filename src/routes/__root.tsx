@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel. Certification reconnue. Candidatures ouvertes en Afrique de l'Ouest : Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Togo, Ghana, Nigeria, Guinée, Cap-Vert et plus.",
+          "Formations professionnelles en hôtellerie, restauration, réception et anglais professionnel. Double certification internationale. Candidatures ouvertes en Afrique de l'Ouest : Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Togo, Ghana, Nigeria, Guinée, Cap-Vert et plus.",
       },
       { name: "author", content: "VOOMNET Formation" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Former l'élite africaine de l'hospitalité : hébergement, restauration, réception, langues. Certification reconnue.",
+          "Former l'élite africaine de l'hospitalité : hébergement, restauration, réception, langues. Double certification internationale.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "VOOMNET Formation" },
@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           legalName: "VOOMNET Formation",
           alternateName: "Institut d'Excellence Hôtellerie & Restauration",
           description:
-            "VOOMNET Formation est un institut de formation professionnelle en hôtellerie et restauration basé à Abidjan, Côte d'Ivoire, délivrant une certification reconnue et accompagnant ses diplômés vers l'emploi dans les métiers de l'hébergement, de la restauration, de la réception et des langues professionnelles du tourisme.",
+            "VOOMNET Formation est un institut de formation professionnelle en hôtellerie et restauration basé à Abidjan, Côte d'Ivoire, délivrant une double certification internationale reconnue et accompagnant ses diplômés vers l'emploi dans les métiers de l'hébergement, de la restauration, de la réception et des langues professionnelles du tourisme.",
           url: "https://www.voomnetformation.ci",
           logo: "https://www.voomnetformation.ci/favicon.png",
           image: "https://www.voomnetformation.ci/og-image.jpg",
