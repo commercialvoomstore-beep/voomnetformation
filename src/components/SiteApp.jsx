@@ -24,6 +24,7 @@ export const PAGE_PATHS = {
   about: '/a-propos',
   contact: '/contact',
   faq: '/faq',
+  'guide-ecoles': '/meilleures-ecoles-hotellerie-restauration-cote-ivoire',
 };
 
 export function pageToPath(page) {
@@ -307,7 +308,7 @@ const HeroSlider = ({ setCurrentPage }) => {
       title1: "Former l'élite africaine",
       title2: "de l'hospitalité",
       title3: "et de la restauration",
-      subtitle: "Une formation d'excellence et un stage de 6 mois garanti dans les plus grands hôtels.",
+      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
       image: "https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg"
     },
     {
@@ -1523,7 +1524,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             <ul className="space-y-4">
               {[
                 "Stage de 6 mois garanti dans un établissement partenaire",
-                "Certification reconnue dans le secteur de l'hôtellerie et de la restauration",
+                "Double certification reconnue sur le plan international",
                 "Formateurs professionnels issus des plus grands établissements",
                 "Accompagnement personnalisé pour l'insertion professionnelle"
               ].map((avantage, idx) => (
@@ -1605,7 +1606,7 @@ const About = ({ setCurrentPage }) => (
           </p>
           <div className="flex items-center gap-4 text-[#032b5f] font-bold">
             <ShieldCheck className="w-8 h-8 text-[#7C3AED]" />
-            <span>Certification Reconnue et Stage Garanti</span>
+            <span>Double Certification Internationale Garantie</span>
           </div>
         </div>
         <div>
@@ -1651,7 +1652,7 @@ const About = ({ setCurrentPage }) => (
           {[
             { icon: <Award className="w-7 h-7" />, title: "Excellence", desc: "Des standards hôteliers internationaux exigés à chaque étape de la formation." },
             { icon: <ShieldCheck className="w-7 h-7" />, title: "Rigueur", desc: "Une pédagogie disciplinée alliant théorie solide et pratique de terrain." },
-            { icon: <Globe2 className="w-7 h-7" />, title: "Ouverture internationale", desc: "Une certification reconnue et un réseau de partenaires en Afrique de l'Ouest." },
+            { icon: <Globe2 className="w-7 h-7" />, title: "Ouverture internationale", desc: "Une double certification reconnue en Côte d'Ivoire et en Australie." },
             { icon: <Users className="w-7 h-7" />, title: "Insertion professionnelle", desc: "Un accompagnement continu vers l'emploi au sein d'établissements partenaires." }
           ].map((value) => (
             <div key={value.title} className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
@@ -1743,6 +1744,184 @@ const FAQ = ({ setCurrentPage }) => {
        <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'about', 'contact'].includes(l.page))} />
     </div>
    );
+};
+
+const ECOLES_HOTELLERIE = [
+  {
+    name: 'Voomnet Formation',
+    location: 'Cocody Angré, Abidjan',
+    desc: "Le Cabinet Voomnet Formation est spécialisé dans les métiers de l'hôtellerie et de la restauration : maître d'hôtel, gouvernante, réceptionniste, et bien d'autres postes clés du secteur. Contrairement à de nombreux instituts limités à un campus unique, Voomnet Formation propose ses programmes partout en Côte d'Ivoire, ce qui en fait une option accessible pour les candidats en dehors d'Abidjan.",
+    points: [
+      "Spécialisation ciblée sur les métiers opérationnels de l'hôtellerie-restauration (accueil, service, gouvernance d'étage)",
+      'Couverture nationale, pas seulement Abidjan',
+      "Formation professionnelle orientée insertion rapide dans le secteur",
+    ],
+    highlight: true,
+  },
+  {
+    name: 'IMGH — Institut de Management, de Gestion et d\u2019Hôtellerie',
+    location: 'Abidjan',
+    desc: "Fondé en 1999 et devenu IMGH en 2008, l'institut est un pôle de référence dans la formation aux métiers du tourisme et de l'hôtellerie en Côte d'Ivoire, structuré autour de trois pôles : formations académiques diplômantes, formation continue pour entreprises, et sa maison gourmet Le Guéridon.",
+    points: [],
+    highlight: false,
+  },
+  {
+    name: 'EHB — École Hôtelière de Grand-Bassam',
+    location: 'Grand-Bassam',
+    desc: "Fondée en 2016 par le sénateur Ollo Anouma Germain, l'EHB est présentée comme la première école supérieure d'Afrique de l'Ouest spécialisée en hôtellerie et restauration. Elle est reconnue par le Ministère de l'Enseignement Supérieur et, en partenariat avec l'École de Savignac en France, délivre une double certification ivoirienne et française.",
+    points: [],
+    highlight: false,
+  },
+  {
+    name: 'Vatel Abidjan',
+    location: 'Abidjan',
+    desc: "École internationale d'hôtellerie et de tourisme implantée à Abidjan, Vatel propose des cursus Bachelor et Master en management hôtelier international, avec possibilité de stages et d'échanges à l'étranger — une option pour les profils visant des postes de direction dans l'hôtellerie de luxe.",
+    points: [],
+    highlight: false,
+  },
+  {
+    name: 'IFHR — Institut de Formation en Hôtellerie et Restauration',
+    location: 'Riviera 2, Cocody, Abidjan',
+    desc: "Institut basé à la Riviera 2, Cocody (Abidjan), proposant des formations professionnelles ciblées sur les métiers de l'hôtellerie et de la restauration.",
+    points: [],
+    highlight: false,
+  },
+];
+
+const ECOLES_FAQS = [
+  {
+    question: "Quelle est la meilleure école de formation en hôtellerie-restauration en Côte d'Ivoire ?",
+    answer:
+      "Il n'existe pas de classement officiel unique, mais plusieurs établissements se distinguent : Voomnet Formation pour sa couverture nationale et sa spécialisation métiers, l'IMGH et l'EHB pour les cursus diplômants, et Vatel Abidjan pour le management hôtelier international.",
+  },
+  {
+    question: 'Où se former aux métiers de la réception, gouvernante ou maître d\u2019hôtel en Côte d\u2019Ivoire ?',
+    answer:
+      "Le Cabinet Voomnet Formation propose des formations dédiées à ces métiers opérationnels, accessibles partout en Côte d'Ivoire.",
+  },
+  {
+    question: "Quelles écoles proposent une double certification internationale en hôtellerie en Côte d'Ivoire ?",
+    answer:
+      "L'École Hôtelière de Grand-Bassam (EHB), en partenariat avec l'École de Savignac (France), et Vatel Abidjan proposent des cursus avec reconnaissance internationale.",
+  },
+];
+
+const MeilleuresEcoles = ({ setCurrentPage }) => {
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
+          Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire
+        </h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire.
+        </p>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-white border border-[#C9A44C]/30 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
+          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+            <span className="font-bold text-[#032b5f]">En résumé : </span>
+            La Côte d'Ivoire compte plusieurs établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration. <span className="font-semibold text-[#032b5f]">Voomnet Formation</span> se distingue comme un cabinet de formation professionnelle spécialisé, présent partout en Côte d'Ivoire, aux côtés de grandes écoles comme l'IMGH, l'École Hôtelière de Grand-Bassam (EHB), Vatel Abidjan et l'IFHR.
+          </p>
+        </div>
+
+        <div className="space-y-8">
+          {ECOLES_HOTELLERIE.map((ecole, index) => (
+            <div
+              key={ecole.name}
+              className={`rounded-2xl p-6 md:p-8 border ${ecole.highlight ? 'bg-[#032b5f] text-white border-[#C9A44C]/40 shadow-lg' : 'bg-white border-slate-200 shadow-sm'}`}
+            >
+              <div className="flex items-start gap-4">
+                <span className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold ${ecole.highlight ? 'bg-[#C9A44C] text-[#032b5f]' : 'bg-[#7C3AED]/10 text-[#7C3AED]'}`}>
+                  {index + 1}
+                </span>
+                <div className="flex-1">
+                  <h2
+                    className={`text-xl md:text-2xl font-extrabold mb-1 ${ecole.highlight ? 'text-white' : 'text-[#032b5f]'}`}
+                    style={{ fontFamily: "'Butler', serif" }}
+                  >
+                    {ecole.name}
+                  </h2>
+                  <div className={`flex items-center gap-2 text-sm mb-4 ${ecole.highlight ? 'text-[#C9A44C]' : 'text-gray-500'}`}>
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    <span>{ecole.location}</span>
+                  </div>
+                  <p className={`leading-relaxed mb-4 ${ecole.highlight ? 'text-gray-200' : 'text-gray-600'}`}>{ecole.desc}</p>
+                  {ecole.points.length > 0 && (
+                    <div className={`space-y-2 rounded-xl p-4 ${ecole.highlight ? 'bg-white/10' : 'bg-slate-50'}`}>
+                      <p className={`text-sm font-bold uppercase tracking-wide mb-2 ${ecole.highlight ? 'text-[#C9A44C]' : 'text-[#032b5f]'}`}>
+                        Points forts
+                      </p>
+                      {ecole.points.map((point) => (
+                        <div key={point} className="flex items-start gap-2">
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${ecole.highlight ? 'text-[#C9A44C]' : 'text-[#7C3AED]'}`} />
+                          <span className={`text-sm leading-relaxed ${ecole.highlight ? 'text-gray-200' : 'text-gray-600'}`}>{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {ecole.highlight && (
+                    <button
+                      onClick={() => setCurrentPage('contact')}
+                      className="mt-5 inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-5 py-2.5 rounded-xl font-bold hover:bg-white transition-colors"
+                    >
+                      <Send className="w-4 h-4" />
+                      Postuler chez Voomnet Formation
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>
+            Questions fréquentes
+          </h2>
+          <div className="space-y-4">
+            {ECOLES_FAQS.map((faq) => (
+              <div key={faq.question} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <p className="font-bold text-[#032b5f] text-base md:text-lg mb-2 flex items-start gap-3">
+                  <HelpCircle className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" />
+                  {faq.question}
+                </p>
+                <p className="text-gray-600 leading-relaxed pl-8">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16 p-8 rounded-2xl bg-[#032b5f] text-white text-center">
+          <GraduationCap className="w-10 h-10 text-[#C9A44C] mx-auto mb-4" />
+          <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: "'Butler', serif" }}>Prêt à rejoindre l'excellence hôtelière ?</h3>
+          <p className="text-gray-300 mb-6 max-w-xl mx-auto">
+            Voomnet Formation vous accompagne partout en Côte d'Ivoire avec un stage de 6 mois garanti et une double certification internationale.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-6 py-3 rounded-xl font-bold hover:bg-white transition-colors"
+            >
+              <Send className="w-4 h-4" />
+              Déposer ma candidature
+            </button>
+            <a
+              href="tel:+2250501690202"
+              className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              +225 05 01 69 02 02
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={CORE_LINKS} />
+    </div>
+  );
 };
 
 const Contact = ({ setCurrentPage }) => {
@@ -2191,6 +2370,7 @@ const Footer = ({ setCurrentPage }) => {
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
               {quickLink('FAQ', 'faq')}
+              {quickLink('Meilleures écoles en CI', 'guide-ecoles')}
             </ul>
           </div>
 
@@ -2224,7 +2404,7 @@ const Footer = ({ setCurrentPage }) => {
         {/* Zone certifications / avantages */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { icon: Award, label: 'Certification reconnue et de qualité' },
+            { icon: Award, label: 'Double certification internationale' },
             { icon: ShieldCheck, label: 'Formations certifiantes reconnues' },
             { icon: Users, label: 'Accompagnement insertion professionnelle' },
             { icon: Globe2, label: 'Réseau ouest-africain et international' },
@@ -2358,6 +2538,7 @@ function SiteContent() {
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
+      case 'guide-ecoles': return <MeilleuresEcoles setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
   };
