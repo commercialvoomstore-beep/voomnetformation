@@ -81,6 +81,13 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords:
       "meilleure école hôtellerie Côte d'Ivoire, centre de formation restauration Abidjan, IMGH, EHB Grand-Bassam, Vatel Abidjan, IFHR",
   },
+  "/placement-personnel-hotellerie-restauration": {
+    title: "Placement de personnel hôtellerie-restauration | Voomnet",
+    description:
+      "Voomnet Formation place du personnel qualifié en hôtellerie, restauration et événements partout en Côte d'Ivoire. Candidats : déposez votre profil en ligne.",
+    keywords:
+      "placement personnel hôtellerie Côte d'Ivoire, recrutement restauration Abidjan, personnel événementiel, emploi hôtellerie restauration, candidature serveur cuisine",
+  },
 };
 
 function metaFor(pathname: string) {
