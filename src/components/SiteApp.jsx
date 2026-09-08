@@ -100,7 +100,8 @@ import {
   CalendarDays,
   Send,
   Briefcase,
-  UtensilsCrossed
+  UtensilsCrossed,
+  UserPlus
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -437,14 +438,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-8">
           <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
+                  className="h-8 min-[380px]:h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-1.5 min-[380px]:ml-2 sm:ml-3 pl-1.5 min-[380px]:pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[12px] min-[380px]:text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -578,20 +579,22 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                </div>
             </div>
 
-            <div className="xl:hidden flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="xl:hidden flex items-center gap-0.5 min-[380px]:gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setCurrentPage('contact')}
-                className="bg-[#032b5f] text-white px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[8px] sm:text-[10px] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap shrink-0"
+                className="flex items-center justify-center gap-1 bg-[#032b5f] text-white px-1.5 min-[380px]:px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[8px] sm:text-[10px] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap shrink-0"
+                aria-label="S'inscrire"
               >
-                S'inscrire
+                <UserPlus className="w-3.5 h-3.5 min-[380px]:hidden" />
+                <span className="hidden min-[380px]:inline">S'inscrire</span>
               </button>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-[#032b5f] hover:text-[#C9A44C] p-1 sm:p-2 rounded-xl shrink-0"
                 aria-label="Menu"
               >
-                {isMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7" />}
+                {isMenuOpen ? <X className="h-5 w-5 min-[380px]:h-6 min-[380px]:w-6 sm:h-7 sm:w-7" /> : <Menu className="h-5 w-5 min-[380px]:h-6 min-[380px]:w-6 sm:h-7 sm:w-7" />}
               </button>
             </div>
           </div>
