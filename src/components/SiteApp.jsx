@@ -444,7 +444,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   alt="Logo VOOMNET Formation"
                   className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-0 pl-2 sm:pl-3 lg:pl-0 border-l lg:border-l-0 xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex lg:hidden xl:flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-2 sm:ml-3 pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -456,7 +456,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-1.5 xl:gap-7 h-full shrink-0">
+            <div className="hidden xl:flex items-center gap-4 2xl:gap-7 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -558,8 +558,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 title="Placement de personnel"
               >
                 <Briefcase className="w-3.5 h-3.5 mr-1.5 text-[#C9A44C]" />
-                <span className="hidden xl:inline">Placement de personnel</span>
-                <span className="xl:hidden">Placement</span>
+                Placement de personnel
               </button>
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -568,18 +567,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1 xl:gap-3 pl-1.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-2 2xl:ml-4 gap-2 2xl:gap-3 pl-3 2xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2.5 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.04em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-4 2xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] 2xl:text-xs tracking-[0.08em] 2xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
                </div>
             </div>
 
-            <div className="lg:hidden flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="xl:hidden flex items-center gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -600,7 +599,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       </div>
 
 
-      <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+          <div className={`xl:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
         <div className="px-4 space-y-2">
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
