@@ -444,7 +444,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   alt="Logo VOOMNET Formation"
                   className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-2 sm:ml-3 lg:ml-0 pl-2 sm:pl-3 lg:pl-0 border-l lg:border-l-0 xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex lg:hidden xl:flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-2 sm:ml-3 pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -456,7 +456,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-1.5 xl:gap-7 h-full shrink-0">
+            <div className="hidden xl:flex items-center gap-4 2xl:gap-7 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -558,8 +558,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 title="Placement de personnel"
               >
                 <Briefcase className="w-3.5 h-3.5 mr-1.5 text-[#C9A44C]" />
-                <span className="hidden xl:inline">Placement de personnel</span>
-                <span className="xl:hidden">Placement</span>
+                Placement de personnel
               </button>
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -568,18 +567,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1 xl:gap-3 pl-1.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-2 2xl:ml-4 gap-2 2xl:gap-3 pl-3 2xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2.5 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.04em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-4 2xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] 2xl:text-xs tracking-[0.08em] 2xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
                </div>
             </div>
 
-            <div className="lg:hidden flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="xl:hidden flex items-center gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -600,7 +599,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       </div>
 
 
-      <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+          <div className={`xl:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
         <div className="px-4 space-y-2">
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
@@ -1946,38 +1945,42 @@ const MeilleuresEcoles = ({ setCurrentPage }) => {
 const PLACEMENT_METIERS = [
   {
     icon: <BedDouble className="w-6 h-6" />,
-    title: 'Hôtellerie',
-    postes: ['Réceptionniste', "Gouvernante / Gouvernant d'étage", 'Femme de chambre / Valet de chambre', 'Concierge', 'Audit de nuit (réceptionniste de nuit)', "Manager / Superviseur d'hébergement"],
+    title: 'Hôtellerie & Hébergement',
+    subtitle: "L'art de recevoir",
+    postes: ['Réceptionniste (Jour / Audit de Nuit)', 'Concierge', "Gouvernant(e) d'étage / Manager d'hébergement", 'Femme / Valet de chambre'],
   },
   {
     icon: <GlassWater className="w-6 h-6" />,
-    title: 'Restauration & service en salle',
-    postes: ["Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid'],
+    title: 'Restauration & Service',
+    subtitle: "L'élégance en salle",
+    postes: ["Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid (Mixologues)'],
   },
   {
     icon: <ChefHat className="w-6 h-6" />,
-    title: 'Cuisine',
+    title: 'Cuisine & Gastronomie',
+    subtitle: 'La maîtrise des saveurs',
     postes: ['Chef cuisinier', 'Chef de partie', 'Commis de cuisine', 'Pâtissier'],
   },
   {
     icon: <Sparkles className="w-6 h-6" />,
-    title: 'Événements & cérémonies exceptionnelles',
-    postes: ['Personnel extra (mariages, cérémonies, réceptions)', 'Serveur / Serveuse événementiel(le)', "Maître d'hôtel événementiel", "Hôtesse d'accueil", 'Barman événementiel', 'Personnel de cuisine renfort (traiteur, cocktail, buffet)'],
+    title: 'Événements & Cérémonies',
+    subtitle: 'Les Extras Voomnet',
+    postes: ['Personnel extra haute qualification', 'Maître d\u2019hôtel & Serveurs événementiels', 'Hôtes(ses) d\u2019accueil VIP', 'Barman événementiel', 'Renfort cuisine (Traiteur, cocktail, buffet)'],
   },
 ];
 
 const PLACEMENT_ETAPES = [
-  { title: "L'employeur exprime son besoin", desc: "Poste recherché, ville d'affectation, profil souhaité (expérience, disponibilité, langues, etc.)." },
-  { title: 'Voomnet présente des candidats présélectionnés', desc: 'Des profils formés ou évalués sur les compétences clés du poste.' },
-  { title: "L'employeur choisit", desc: 'Organisez vos entretiens et sélectionnez parmi les profils proposés.' },
+  { title: 'Exprimez votre vision', desc: "Contactez-nous (poste, ville, exigences particulières). C'est le point de départ de notre mission." },
+  { title: "Découvrez l'excellence", desc: 'Voomnet vous présente une sélection affinée de candidats déjà évalués sur leurs compétences clés.' },
+  { title: 'Faites votre choix', desc: 'Vous rencontrez les profils, vous décidez. Nous nous occupons du reste.' },
 ];
 
 const PLACEMENT_FAQS = [
-  { question: 'Qui est Voomnet Formation ?', answer: "Voomnet Formation est un cabinet de formation et de placement spécialisé dans les métiers de l'hôtellerie et de la restauration en Côte d'Ivoire." },
-  { question: "Voomnet Formation intervient-il en dehors d'Abidjan ?", answer: "Oui. Voomnet Formation place du personnel hôtellerie-restauration partout en Côte d'Ivoire, pas uniquement à Abidjan." },
-  { question: 'Quels métiers Voomnet Formation peut-il pourvoir ?', answer: "L'ensemble des métiers de l'hôtellerie (réception, gouvernance, hébergement), de la restauration en salle (maître d'hôtel, chef de rang, serveur, barman) et de la cuisine (chef, commis, pâtissier)." },
-  { question: 'Voomnet Formation place-t-il du personnel pour des événements ponctuels ?', answer: 'Oui. Le cabinet fournit du personnel qualifié pour les cérémonies exceptionnelles et événements ponctuels (mariages, réceptions, séminaires, cocktails d\u2019entreprise), en plus des placements permanents.' },
-  { question: 'Comment un hôtel ou un restaurant peut-il recruter via Voomnet Formation ?', answer: "En contactant le cabinet avec le poste recherché, la ville d'affectation et le profil souhaité ; il présente ensuite des candidats présélectionnés en vue d'entretiens." },
+  { question: 'Qui est Voomnet Formation ?', answer: "Nous sommes la référence en Côte d'Ivoire pour la formation et le placement de personnel hautement qualifié, dédié exclusivement aux métiers de l'hôtellerie, de la restauration et de l'événementiel." },
+  { question: "Voomnet Formation intervient-il en dehors d'Abidjan ?", answer: "Absolument. Notre force est notre présence nationale. Nous plaçons du personnel partout en Côte d'Ivoire, là où se trouve l'activité touristique." },
+  { question: 'Quels métiers Voomnet Formation peut-il pourvoir ?', answer: "De la direction de l'hébergement aux brigades de cuisine, en passant par le service en salle haut de gamme. Si c'est un métier de l'hôtellerie-restauration, nous avons les talents." },
+  { question: 'Gérez-vous le personnel pour des événements ponctuels (les extras) ?', answer: "Oui, c'est l'une de nos grandes forces ! Nous fournissons des brigades complètes ou des renforts ciblés pour des cérémonies exceptionnelles (mariages, séminaires, galas)." },
+  { question: 'Comment recruter notre futur talent via Voomnet ?', answer: "C'est très simple : contactez-nous avec vos critères. Nous activons notre réseau et vous présentons des candidats présélectionnés pour vos entretiens." },
 ];
 
 const PLACEMENT_POSTES = [
@@ -2046,29 +2049,44 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
           <Briefcase className="w-4 h-4" /> Placement de personnel
         </span>
         <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
-          Placement de personnel qualifié en hôtellerie, restauration & événements
+          L'Excellence Hôtelière et Événementielle, Clé en Main
         </h1>
         <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
         <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          Abidjan et toute la Côte d'Ivoire — des candidats formés et opérationnels pour les hôtels, restaurants, traiteurs et organisateurs d'événements.
+          Abidjan &amp; toute la Côte d'Ivoire — Dotez votre établissement des meilleurs talents, formés, opérationnels et prêts à faire la différence.
         </p>
+        <div className="mt-8">
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-7 py-3.5 rounded-xl font-bold hover:bg-white transition-colors"
+          >
+            <CalendarDays className="w-4 h-4" />
+            Vérifier les disponibilités
+          </button>
+        </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 mb-14 shadow-sm">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 mb-14 shadow-sm space-y-4">
           <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-            Voomnet Formation est un cabinet de formation et de placement spécialisé dans les métiers de l'hôtellerie, de la restauration et des événements en Côte d'Ivoire. Le cabinet met à disposition des hôtels, restaurants, traiteurs, établissements touristiques et organisateurs d'événements des candidats formés et opérationnels, y compris pour des besoins ponctuels lors de cérémonies exceptionnelles, à Abidjan comme dans toutes les régions du pays.
+            Avez-vous déjà manqué de personnel qualifié lors d'un pic d'activité ? Vous savez à quel point un recrutement précipité peut impacter l'expérience de vos clients.
+          </p>
+          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+            <span className="font-semibold text-[#032b5f]">Voomnet Formation n'est pas qu'un simple cabinet de placement.</span> Nous sommes votre partenaire stratégique pour garantir l'excellence de votre service. Nous mettons à disposition des hôtels, restaurants, traiteurs et organisateurs d'événements, un personnel d'élite, rigoureusement formé à nos standards exigeants. Que ce soit pour un besoin permanent ou un renfort ponctuel lors d'une cérémonie prestigieuse, nous avons la perle rare, partout en Côte d'Ivoire.
+          </p>
+          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+            Ne laissez plus le hasard dicter la qualité de votre service. Découvrez pourquoi les leaders du secteur nous font confiance.
           </p>
         </div>
 
         <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Pourquoi confier votre recrutement à Voomnet Formation</h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8 text-balance" style={{ fontFamily: "'Butler', serif" }}>Pourquoi Voomnet Formation est le choix évident pour votre établissement ?</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {[
-              { t: 'Candidats formés aux standards du métier', d: 'Issus de nos programmes de formation professionnelle en hôtellerie-restauration, directement opérationnels sur le terrain.' },
-              { t: 'Couverture nationale', d: "Nous plaçons du personnel à Abidjan, à l'intérieur du pays et dans les zones touristiques, partout en Côte d'Ivoire." },
-              { t: 'Tous les postes du secteur', d: "De la réception à la cuisine, en passant par le service en salle et la gouvernance." },
-              { t: 'Un interlocuteur unique', d: 'Pour exprimer un besoin, recevoir des profils présélectionnés et organiser les entretiens.' },
+              { t: 'Des Talents "Prêts à l\'Emploi"', d: "Fini les longues périodes de formation en interne ! Nos candidats sont issus de nos propres programmes professionnels. Ils maîtrisent les codes, les gestes et l'exigence de l'hôtellerie-restauration avant même leur premier jour chez vous." },
+              { t: 'Une Réactivité Nationale', d: "Une urgence à Assinie ? Un besoin structurel à Yamoussoukro ou un événement au Plateau ? Notre réseau couvre l'intégralité du territoire ivoirien. Nous sommes là où vous avez besoin de nous." },
+              { t: "L'Expertise à 360°", d: "De l'accueil chaleureux d'un réceptionniste à la précision d'un chef de partie, en passant par l'efficacité discrète d'une gouvernante, nous couvrons absolument tous les métiers de votre secteur." },
+              { t: 'Un Partenaire Unique, Zéro Tracas', d: "Libérez-vous des contraintes chronophages du recrutement. Un seul interlocuteur Voomnet comprend votre besoin, filtre les profils et vous présente uniquement l'excellence." },
             ].map((item) => (
               <div key={item.t} className="flex items-start gap-3 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <CheckCircle2 className="w-6 h-6 text-[#7C3AED] shrink-0 mt-0.5" />
@@ -2082,13 +2100,17 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
         </div>
 
         <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Les métiers placés par Voomnet Formation</h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>L'Arsenal de Talents Voomnet</h2>
+          <p className="text-gray-600 mb-8 leading-relaxed">Prêts à être déployés. Vous ne trouvez pas le profil exact ci-dessous ? Contactez-nous, notre vivier est vaste et constamment mis à jour !</p>
           <div className="grid md:grid-cols-2 gap-6">
             {PLACEMENT_METIERS.map((cat) => (
               <div key={cat.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center">{cat.icon}</span>
-                  <h3 className="text-lg font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>{cat.title}</h3>
+                  <span className="w-11 h-11 rounded-xl bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center shrink-0">{cat.icon}</span>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#032b5f] leading-tight" style={{ fontFamily: "'Butler', serif" }}>{cat.title}</h3>
+                    <p className="text-xs font-semibold text-[#C9A44C] uppercase tracking-wide">{cat.subtitle}</p>
+                  </div>
                 </div>
                 <ul className="space-y-2">
                   {cat.postes.map((poste) => (
@@ -2102,7 +2124,7 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
             ))}
           </div>
           <p className="text-sm text-gray-500 leading-relaxed mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
-            Voomnet Formation place également du personnel qualifié pour les événements ponctuels et cérémonies exceptionnelles : mariages, baptêmes, anniversaires, séminaires, inaugurations et réceptions d'entreprise. Un profil qui ne figure pas dans cette liste peut tout de même être étudié.
+            <span className="font-semibold text-[#032b5f]">Événements &amp; Cérémonies :</span> mariages, galas, séminaires, inaugurations... Sécurisez la réussite de vos événements avec notre « Task Force » dédiée, en brigades complètes ou en renforts ciblés.
           </p>
         </div>
 
@@ -2129,14 +2151,30 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
           </p>
         </div>
 
+        <div className="mb-16 rounded-2xl p-8 md:p-10 bg-gradient-to-br from-[#7C3AED] to-[#032b5f] text-white text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-balance" style={{ fontFamily: "'Butler', serif" }}>
+            Ne laissez pas passer les meilleurs talents !
+          </h2>
+          <p className="text-gray-200 mb-6 max-w-2xl mx-auto leading-relaxed">
+            La haute saison approche ? Un événement crucial se prépare ? Les meilleurs profils sont très sollicités. Demandez-nous dès maintenant si le profil dont vous rêvez est disponible !
+          </p>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-7 py-3.5 rounded-xl font-bold hover:bg-white transition-colors"
+          >
+            <CalendarDays className="w-4 h-4" />
+            Vérifier les disponibilités
+          </button>
+        </div>
+
         {/* Formulaire candidat (chercheurs d'emploi) */}
         <div id="candidature" className="bg-white border-2 border-[#C9A44C]/30 rounded-2xl p-6 md:p-10 shadow-lg mb-16">
           <div className="flex items-center gap-3 mb-2">
             <UtensilsCrossed className="w-7 h-7 text-[#7C3AED]" />
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Vous cherchez un emploi ? Inscrivez-vous</h2>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Vous êtes un Talent de l'Hôtellerie-Restauration ?</h2>
           </div>
           <p className="text-gray-600 mb-8 leading-relaxed">
-            Vous êtes candidat en hôtellerie ou en restauration ? Déposez votre profil : nous vous contacterons dès qu'une opportunité correspond à vos compétences, partout en Côte d'Ivoire.
+            Propulsez votre carrière avec Voomnet ! Vous avez le sens du service et l'exigence du travail bien fait ? Déposez votre profil dans notre vivier d'excellence. Nous vous contacterons dès qu'une opportunité à la hauteur de vos ambitions se présente, partout en Côte d'Ivoire.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
