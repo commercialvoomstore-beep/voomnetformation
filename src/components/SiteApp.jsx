@@ -25,6 +25,7 @@ export const PAGE_PATHS = {
   contact: '/contact',
   faq: '/faq',
   'guide-ecoles': '/meilleures-ecoles-hotellerie-restauration-cote-ivoire',
+  placement: '/placement-personnel-hotellerie-restauration',
 };
 
 export function pageToPath(page) {
@@ -97,7 +98,9 @@ import {
   GraduationCap,
   FileText,
   CalendarDays,
-  Send
+  Send,
+  Briefcase,
+  UtensilsCrossed
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -550,6 +553,15 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 À Propos
               </button>
               <button
+                onClick={() => setCurrentPage('placement')}
+                className={navLinkClass(currentPage === 'placement')}
+                title="Placement de personnel"
+              >
+                <Briefcase className="w-3.5 h-3.5 mr-1.5 text-[#C9A44C]" />
+                <span className="hidden xl:inline">Placement de personnel</span>
+                <span className="xl:hidden">Placement</span>
+              </button>
+              <button
                 onClick={() => setCurrentPage('contact')}
                 className={navLinkClass(currentPage === 'contact')}
               >
@@ -656,6 +668,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             À Propos
+          </button>
+          <button
+            onClick={() => { setCurrentPage('placement'); setIsMenuOpen(false); }}
+            className={`flex items-center gap-2 w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'placement' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
+          >
+            <Briefcase className="w-4 h-4 text-[#C9A44C]" />
+            Placement de personnel
           </button>
           <button
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
@@ -1924,6 +1943,306 @@ const MeilleuresEcoles = ({ setCurrentPage }) => {
   );
 };
 
+const PLACEMENT_METIERS = [
+  {
+    icon: <BedDouble className="w-6 h-6" />,
+    title: 'Hôtellerie',
+    postes: ['Réceptionniste', "Gouvernante / Gouvernant d'étage", 'Femme de chambre / Valet de chambre', 'Concierge', 'Audit de nuit (réceptionniste de nuit)', "Manager / Superviseur d'hébergement"],
+  },
+  {
+    icon: <GlassWater className="w-6 h-6" />,
+    title: 'Restauration & service en salle',
+    postes: ["Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid'],
+  },
+  {
+    icon: <ChefHat className="w-6 h-6" />,
+    title: 'Cuisine',
+    postes: ['Chef cuisinier', 'Chef de partie', 'Commis de cuisine', 'Pâtissier'],
+  },
+  {
+    icon: <Sparkles className="w-6 h-6" />,
+    title: 'Événements & cérémonies exceptionnelles',
+    postes: ['Personnel extra (mariages, cérémonies, réceptions)', 'Serveur / Serveuse événementiel(le)', "Maître d'hôtel événementiel", "Hôtesse d'accueil", 'Barman événementiel', 'Personnel de cuisine renfort (traiteur, cocktail, buffet)'],
+  },
+];
+
+const PLACEMENT_ETAPES = [
+  { title: "L'employeur exprime son besoin", desc: "Poste recherché, ville d'affectation, profil souhaité (expérience, disponibilité, langues, etc.)." },
+  { title: 'Voomnet présente des candidats présélectionnés', desc: 'Des profils formés ou évalués sur les compétences clés du poste.' },
+  { title: "L'employeur choisit", desc: 'Organisez vos entretiens et sélectionnez parmi les profils proposés.' },
+];
+
+const PLACEMENT_FAQS = [
+  { question: 'Qui est Voomnet Formation ?', answer: "Voomnet Formation est un cabinet de formation et de placement spécialisé dans les métiers de l'hôtellerie et de la restauration en Côte d'Ivoire." },
+  { question: "Voomnet Formation intervient-il en dehors d'Abidjan ?", answer: "Oui. Voomnet Formation place du personnel hôtellerie-restauration partout en Côte d'Ivoire, pas uniquement à Abidjan." },
+  { question: 'Quels métiers Voomnet Formation peut-il pourvoir ?', answer: "L'ensemble des métiers de l'hôtellerie (réception, gouvernance, hébergement), de la restauration en salle (maître d'hôtel, chef de rang, serveur, barman) et de la cuisine (chef, commis, pâtissier)." },
+  { question: 'Voomnet Formation place-t-il du personnel pour des événements ponctuels ?', answer: 'Oui. Le cabinet fournit du personnel qualifié pour les cérémonies exceptionnelles et événements ponctuels (mariages, réceptions, séminaires, cocktails d\u2019entreprise), en plus des placements permanents.' },
+  { question: 'Comment un hôtel ou un restaurant peut-il recruter via Voomnet Formation ?', answer: "En contactant le cabinet avec le poste recherché, la ville d'affectation et le profil souhaité ; il présente ensuite des candidats présélectionnés en vue d'entretiens." },
+];
+
+const PLACEMENT_POSTES = [
+  'Réceptionniste', "Gouvernante / Gouvernant d'étage", 'Femme de chambre / Valet de chambre', 'Concierge', 'Réceptionniste de nuit', "Manager / Superviseur d'hébergement",
+  "Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid',
+  'Chef cuisinier', 'Chef de partie', 'Commis de cuisine', 'Pâtissier',
+  "Hôtesse d'accueil", 'Personnel extra événementiel', 'Autre (préciser dans le message)',
+];
+
+const PlacementPersonnel = ({ setCurrentPage }) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const get = (k) => String(fd.get(k) ?? '').trim();
+
+    const payload = {
+      nom_complet: get('nom_complet').slice(0, 150),
+      telephone: get('telephone').slice(0, 30),
+      email: get('email').slice(0, 255) || null,
+      ville: get('ville').slice(0, 120),
+      poste_recherche: get('poste_recherche'),
+      experience: get('experience') || null,
+      disponibilite: get('disponibilite') || null,
+      langues: get('langues').slice(0, 150) || null,
+      message: get('message').slice(0, 1000) || null,
+    };
+
+    if (!payload.nom_complet || !payload.telephone || !payload.ville || !payload.poste_recherche) {
+      setFeedback({ type: 'error', text: 'Merci de remplir tous les champs obligatoires.' });
+      return;
+    }
+
+    setSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const res = await fetch('https://formspree.io/f/contact@voomnetformation.ci', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Candidature placement — ${payload.nom_complet} (${payload.poste_recherche})`,
+          ...payload,
+        }),
+      });
+      setSubmitting(false);
+      if (!res.ok) throw new Error('send failed');
+      form.reset();
+      setFeedback({ type: 'success', text: 'Votre candidature a bien été envoyée. Notre équipe vous contactera dès qu\u2019une opportunité correspond à votre profil.' });
+    } catch (err) {
+      console.log('[v0] Placement form submit failed:', err);
+      setSubmitting(false);
+      setFeedback({ type: 'error', text: "L'envoi a échoué. Merci de réessayer ou de nous contacter par WhatsApp." });
+    }
+  };
+
+  const inputClass = 'w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none transition-all text-[#032b5f]';
+
+  return (
+    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
+      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
+        <span className="inline-flex items-center gap-2 bg-white/10 border border-[#C9A44C]/40 text-[#C9A44C] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5">
+          <Briefcase className="w-4 h-4" /> Placement de personnel
+        </span>
+        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
+          Placement de personnel qualifié en hôtellerie, restauration & événements
+        </h1>
+        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          Abidjan et toute la Côte d'Ivoire — des candidats formés et opérationnels pour les hôtels, restaurants, traiteurs et organisateurs d'événements.
+        </p>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 mb-14 shadow-sm">
+          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+            Voomnet Formation est un cabinet de formation et de placement spécialisé dans les métiers de l'hôtellerie, de la restauration et des événements en Côte d'Ivoire. Le cabinet met à disposition des hôtels, restaurants, traiteurs, établissements touristiques et organisateurs d'événements des candidats formés et opérationnels, y compris pour des besoins ponctuels lors de cérémonies exceptionnelles, à Abidjan comme dans toutes les régions du pays.
+          </p>
+        </div>
+
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Pourquoi confier votre recrutement à Voomnet Formation</h2>
+          <div className="grid md:grid-cols-2 gap-5">
+            {[
+              { t: 'Candidats formés aux standards du métier', d: 'Issus de nos programmes de formation professionnelle en hôtellerie-restauration, directement opérationnels sur le terrain.' },
+              { t: 'Couverture nationale', d: "Nous plaçons du personnel à Abidjan, à l'intérieur du pays et dans les zones touristiques, partout en Côte d'Ivoire." },
+              { t: 'Tous les postes du secteur', d: "De la réception à la cuisine, en passant par le service en salle et la gouvernance." },
+              { t: 'Un interlocuteur unique', d: 'Pour exprimer un besoin, recevoir des profils présélectionnés et organiser les entretiens.' },
+            ].map((item) => (
+              <div key={item.t} className="flex items-start gap-3 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <CheckCircle2 className="w-6 h-6 text-[#7C3AED] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-[#032b5f] mb-1">{item.t}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{item.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Les métiers placés par Voomnet Formation</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {PLACEMENT_METIERS.map((cat) => (
+              <div key={cat.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-11 h-11 rounded-xl bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center">{cat.icon}</span>
+                  <h3 className="text-lg font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>{cat.title}</h3>
+                </div>
+                <ul className="space-y-2">
+                  {cat.postes.map((poste) => (
+                    <li key={poste} className="flex items-start gap-2 text-sm text-gray-600">
+                      <ChevronRight className="w-4 h-4 text-[#C9A44C] shrink-0 mt-0.5" />
+                      {poste}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-gray-500 leading-relaxed mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            Voomnet Formation place également du personnel qualifié pour les événements ponctuels et cérémonies exceptionnelles : mariages, baptêmes, anniversaires, séminaires, inaugurations et réceptions d'entreprise. Un profil qui ne figure pas dans cette liste peut tout de même être étudié.
+          </p>
+        </div>
+
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Comment fonctionne le placement</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {PLACEMENT_ETAPES.map((etape, i) => (
+              <div key={etape.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <span className="w-10 h-10 rounded-full bg-[#032b5f] text-[#C9A44C] flex items-center justify-center font-bold mb-4">{i + 1}</span>
+                <p className="font-bold text-[#032b5f] mb-2">{etape.title}</p>
+                <p className="text-sm text-gray-600 leading-relaxed">{etape.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-16 bg-[#032b5f] text-white rounded-2xl p-8">
+          <div className="flex items-center gap-3 mb-4">
+            <MapPin className="w-6 h-6 text-[#C9A44C]" />
+            <h2 className="text-xl md:text-2xl font-extrabold" style={{ fontFamily: "'Butler', serif" }}>Zones couvertes</h2>
+          </div>
+          <p className="text-gray-200 leading-relaxed">
+            Voomnet Formation intervient à Abidjan (Cocody, Plateau, Marcory, Zone 4, Riviera...) et partout en Côte d'Ivoire : Grand-Bassam, Assinie, Yamoussoukro, Bouaké, San-Pédro et l'ensemble des zones à forte activité hôtelière et touristique.
+          </p>
+        </div>
+
+        {/* Formulaire candidat (chercheurs d'emploi) */}
+        <div id="candidature" className="bg-white border-2 border-[#C9A44C]/30 rounded-2xl p-6 md:p-10 shadow-lg mb-16">
+          <div className="flex items-center gap-3 mb-2">
+            <UtensilsCrossed className="w-7 h-7 text-[#7C3AED]" />
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Vous cherchez un emploi ? Inscrivez-vous</h2>
+          </div>
+          <p className="text-gray-600 mb-8 leading-relaxed">
+            Vous êtes candidat en hôtellerie ou en restauration ? Déposez votre profil : nous vous contacterons dès qu'une opportunité correspond à vos compétences, partout en Côte d'Ivoire.
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid md:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="nom_complet" className="block text-sm font-bold text-[#032b5f] mb-1.5">Nom & prénoms <span className="text-[#7C3AED]">*</span></label>
+                <input id="nom_complet" name="nom_complet" type="text" required maxLength={150} className={inputClass} placeholder="Ex. Koffi Aya Marie" />
+              </div>
+              <div>
+                <label htmlFor="telephone" className="block text-sm font-bold text-[#032b5f] mb-1.5">Téléphone / WhatsApp <span className="text-[#7C3AED]">*</span></label>
+                <input id="telephone" name="telephone" type="tel" required maxLength={30} className={inputClass} placeholder="+225 ..." />
+              </div>
+              <div>
+                <label htmlFor="email" className="block text-sm font-bold text-[#032b5f] mb-1.5">Email</label>
+                <input id="email" name="email" type="email" maxLength={255} className={inputClass} placeholder="votre@email.com" />
+              </div>
+              <div>
+                <label htmlFor="ville" className="block text-sm font-bold text-[#032b5f] mb-1.5">Ville / zone <span className="text-[#7C3AED]">*</span></label>
+                <input id="ville" name="ville" type="text" required maxLength={120} className={inputClass} placeholder="Ex. Abidjan, Cocody" />
+              </div>
+              <div>
+                <label htmlFor="poste_recherche" className="block text-sm font-bold text-[#032b5f] mb-1.5">Poste recherché <span className="text-[#7C3AED]">*</span></label>
+                <select id="poste_recherche" name="poste_recherche" required defaultValue="" className={inputClass}>
+                  <option value="" disabled>Sélectionnez un poste</option>
+                  {PLACEMENT_POSTES.map((p) => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="experience" className="block text-sm font-bold text-[#032b5f] mb-1.5">Expérience</label>
+                <select id="experience" name="experience" defaultValue="" className={inputClass}>
+                  <option value="">Sélectionnez</option>
+                  <option value="Débutant">Débutant</option>
+                  <option value="Moins de 1 an">Moins de 1 an</option>
+                  <option value="1 à 3 ans">1 à 3 ans</option>
+                  <option value="3 à 5 ans">3 à 5 ans</option>
+                  <option value="Plus de 5 ans">Plus de 5 ans</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="disponibilite" className="block text-sm font-bold text-[#032b5f] mb-1.5">Disponibilité</label>
+                <select id="disponibilite" name="disponibilite" defaultValue="" className={inputClass}>
+                  <option value="">Sélectionnez</option>
+                  <option value="Immédiate">Immédiate</option>
+                  <option value="Sous 1 semaine">Sous 1 semaine</option>
+                  <option value="Sous 1 mois">Sous 1 mois</option>
+                  <option value="Événementiel ponctuel">Événementiel ponctuel</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="langues" className="block text-sm font-bold text-[#032b5f] mb-1.5">Langues parlées</label>
+                <input id="langues" name="langues" type="text" maxLength={150} className={inputClass} placeholder="Ex. Français, Anglais" />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="message" className="block text-sm font-bold text-[#032b5f] mb-1.5">Présentation / message</label>
+              <textarea id="message" name="message" rows={4} maxLength={1000} className={inputClass} placeholder="Parlez-nous de votre parcours et de vos disponibilités..." />
+            </div>
+
+            {feedback && (
+              <div className={`rounded-xl px-4 py-3 text-sm font-medium ${feedback.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                {feedback.text}
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center justify-center gap-2 bg-[#032b5f] text-white px-8 py-3.5 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors disabled:opacity-60 w-full sm:w-auto"
+              >
+                <Send className="w-4 h-4" />
+                {submitting ? 'Envoi en cours...' : 'Envoyer ma candidature'}
+              </button>
+              <a
+                href="https://wa.me/2250501690202"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#128C7E] px-6 py-3.5 rounded-xl font-bold hover:bg-[#25D366]/10 transition-colors w-full sm:w-auto"
+              >
+                <WhatsAppIcon className="w-5 h-5" /> Postuler via WhatsApp
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <div className="mb-4">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Questions fréquentes</h2>
+          <div className="space-y-4">
+            {PLACEMENT_FAQS.map((faq) => (
+              <div key={faq.question} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <p className="font-bold text-[#032b5f] text-base md:text-lg mb-2 flex items-start gap-3">
+                  <HelpCircle className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" />
+                  {faq.question}
+                </p>
+                <p className="text-gray-600 leading-relaxed pl-8">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <RelatedLinks title="Explorer aussi" setCurrentPage={setCurrentPage} links={CORE_LINKS} />
+    </div>
+  );
+};
+
 const Contact = ({ setCurrentPage }) => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -2539,6 +2858,7 @@ function SiteContent() {
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
       case 'guide-ecoles': return <MeilleuresEcoles setCurrentPage={setCurrentPage} />;
+      case 'placement': return <PlacementPersonnel setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
   };
