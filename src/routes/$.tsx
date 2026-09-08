@@ -74,6 +74,13 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords:
       "FAQ formation hôtellerie, inscription école restauration Abidjan, questions certification hôtelière, stage garanti hôtellerie",
   },
+  "/meilleures-ecoles-hotellerie-restauration-cote-ivoire": {
+    title: "Meilleures écoles hôtellerie-restauration en CI | Voomnet",
+    description:
+      "Découvrez les meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire : Voomnet Formation, IMGH, EHB, Vatel Abidjan, IFHR.",
+    keywords:
+      "meilleure école hôtellerie Côte d'Ivoire, centre de formation restauration Abidjan, IMGH, EHB Grand-Bassam, Vatel Abidjan, IFHR",
+  },
 };
 
 function metaFor(pathname: string) {
