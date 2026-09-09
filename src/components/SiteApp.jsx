@@ -154,6 +154,18 @@ const FORMATIONS = [
           "Section 2 — Hygiène sanitaire et gestion des déchets",
           "Section 3 — Sécurité, maintenance de premier niveau"
         ]
+      },
+      {
+        id: 'chef-detage',
+        title: 'Chef d\'Étage',
+        shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
+        longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
+        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        sections: [
+          "Section 1 — Organisation et supervision des étages",
+          "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
+          "Section 3 — Gestion des stocks, du linge et management d'équipe"
+        ]
       }
     ]
   },
@@ -213,6 +225,18 @@ const FORMATIONS = [
           "Section 3 — Service responsable des boissons alcoolisées",
           "Section 4 — L'Art de la Mixologie et du Service des Cocktails"
         ]
+      },
+      {
+        id: 'responsable-bar-restaurant',
+        title: 'Responsable Bar',
+        shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
+        longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
+        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        sections: [
+          "Section 1 — Management des équipes bar et restaurant",
+          "Section 2 — Création de cartes, mixologie et service des boissons",
+          "Section 3 — Gestion commerciale, stocks et rentabilité"
+        ]
       }
     ]
   },
@@ -258,6 +282,18 @@ const FORMATIONS = [
           "Section 1 — Service de conciergerie et recommandations",
           "Section 2 — Gestion des bagages et services voiturier/transport",
           "Section 3 — Expérience client globale et demandes spéciales"
+        ]
+      },
+      {
+        id: 'chef-de-reception',
+        title: 'Chef de Réception',
+        shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
+        longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
+        image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        sections: [
+          "Section 1 — Management de l'équipe d'accueil",
+          "Section 2 — Maîtrise des PMS, réservations et revenue management",
+          "Section 3 — Relation client, réclamations et service VIP"
         ]
       }
     ]
@@ -457,7 +493,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-1.5 xl:gap-4 2xl:gap-7 h-full shrink-0">
+            <div className="hidden lg:flex items-center h-full min-w-0 flex-1 xl:flex-initial">
+             <div className="flex items-center gap-1 xl:gap-4 2xl:gap-7 h-full min-w-0 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -474,7 +511,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                   onClick={() => setCurrentPage('formations')}
                   className={navLinkClass(currentPage === 'formations' || currentPage.startsWith('pole-'))}
                 >
-                  Nos Formations
+                  <span className="hidden xl:inline">Nos Formations</span>
+                  <span className="xl:hidden">Formations</span>
                   <ChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform duration-300 ${showDropdown ? 'rotate-180' : ''}`} />
                 </button>
 
@@ -557,10 +595,10 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 onClick={() => setCurrentPage('placement')}
                 className={navLinkClass(currentPage === 'placement')}
                 title="Placement de personnel"
+                aria-label="Placement de personnel"
               >
-                <Briefcase className="w-3.5 h-3.5 mr-1 xl:mr-1.5 text-[#C9A44C]" />
+                <Briefcase className="w-4 h-4 lg:w-3.5 lg:h-3.5 xl:mr-1.5 lg:mr-0 mr-1 text-[#C9A44C]" />
                 <span className="hidden xl:inline">Placement de personnel</span>
-                <span className="xl:hidden">Placement</span>
               </button>
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -568,12 +606,13 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 Contact
               </button>
+             </div>
 
-               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1 xl:gap-3 pl-1.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-0.5 xl:ml-4 gap-0.5 xl:gap-3 pl-1 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2.5 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.04em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-2 xl:px-7 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
