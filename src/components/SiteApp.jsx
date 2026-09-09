@@ -400,7 +400,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center whitespace-nowrap uppercase text-[11px] xl:text-[12px] tracking-[0.04em] xl:tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center whitespace-nowrap uppercase text-[9.5px] lg:text-[10px] xl:text-[12px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#032b5f] after:scale-x-100'
         : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
@@ -457,7 +457,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden xl:flex items-center gap-4 2xl:gap-7 h-full shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-4 2xl:gap-7 h-full shrink-0">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -558,8 +558,9 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 className={navLinkClass(currentPage === 'placement')}
                 title="Placement de personnel"
               >
-                <Briefcase className="w-3.5 h-3.5 mr-1.5 text-[#C9A44C]" />
-                Placement de personnel
+                <Briefcase className="w-3.5 h-3.5 mr-1 xl:mr-1.5 text-[#C9A44C]" />
+                <span className="hidden xl:inline">Placement de personnel</span>
+                <span className="xl:hidden">Placement</span>
               </button>
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -568,18 +569,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 Contact
               </button>
 
-               <div className="flex items-center h-full ml-2 2xl:ml-4 gap-2 2xl:gap-3 pl-3 2xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-1 xl:ml-4 gap-1 xl:gap-3 pl-1.5 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-4 2xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] 2xl:text-xs tracking-[0.08em] 2xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-2.5 xl:px-7 py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[10px] xl:text-xs tracking-[0.04em] xl:tracking-[0.16em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
                </div>
             </div>
 
-            <div className="xl:hidden flex items-center gap-0.5 min-[380px]:gap-1 sm:gap-2 shrink-0">
+            <div className="lg:hidden flex items-center gap-0.5 min-[380px]:gap-1 sm:gap-2 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setCurrentPage('contact')}
@@ -602,7 +603,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       </div>
 
 
-          <div className={`xl:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+          <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
         <div className="px-4 space-y-2">
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
@@ -1320,6 +1321,19 @@ const TARIFS = {
 
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
 
+// Métiers de ALL_METIERS qui font doublon avec un rôle déjà présent dans FORMATIONS
+const DUPLICATE_METIER_IDS = new Set([
+  'gouvernant-generale',
+  'femme-de-chambre-valet',
+  'serveur-hote-accueil',
+  'maitre-dhotel-chef-service',
+  'commis-cuisine-metier',
+  'barman-mixologie',
+  'receptionniste-metier',
+  'night-auditor',
+  'concierge-metier',
+]);
+
 const Tarifs = ({ setCurrentPage }) => {
   const formationItems = FORMATIONS.flatMap((pole) =>
     pole.roles
@@ -1328,7 +1342,7 @@ const Tarifs = ({ setCurrentPage }) => {
   );
 
   const metierItems = ALL_METIERS
-    .filter((m) => TARIFS[m.id])
+    .filter((m) => TARIFS[m.id] && !DUPLICATE_METIER_IDS.has(m.id))
     .map((m) => ({
       pole: { id: m.category, title: metierCategoryLabel(m.category) },
       role: m,
