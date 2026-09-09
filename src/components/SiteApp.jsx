@@ -97,7 +97,8 @@ import {
   GraduationCap,
   FileText,
   Send,
-  UserPlus
+  UserPlus,
+  CreditCard
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -1374,6 +1375,46 @@ const Home = ({ setCurrentPage }) => (
       </div>
     </div>
 
+    {/* Modalités de paiement */}
+    <div className="py-24 bg-[#FBFAF7]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Financement</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Modalités de paiement</h2>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+          <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed text-justify sm:text-center">
+            Un paiement en deux fois est proposé pour chaque formation, afin d'accompagner sereinement votre projet professionnel.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-8">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
+            <div className="w-16 h-16 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center mb-5">
+              <CreditCard className="w-8 h-8" />
+            </div>
+            <div className="text-5xl font-black text-[#7C3AED] mb-3">70%</div>
+            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début de la formation</div>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
+            <div className="w-16 h-16 rounded-full bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center mb-5">
+              <CreditCard className="w-8 h-8" />
+            </div>
+            <div className="text-5xl font-black text-[#032b5f] mb-3">30%</div>
+            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début du stage</div>
+          </div>
+        </div>
+
+        <div className="mt-10 text-center">
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#032b5f] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors uppercase text-sm tracking-wider shadow-lg"
+          >
+            <Send className="w-4 h-4" /> Construire mon plan de financement
+          </button>
+        </div>
+      </div>
+    </div>
+
     {/* Talents & Recrutement */}
     <div className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1849,7 +1890,6 @@ const PolePage = ({ pole, setCurrentPage }) => (
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h1>
-            <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed text-justify">{pole.longDescription}</p>
       </div>
     </div>
 
