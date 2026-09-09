@@ -1292,64 +1292,17 @@ const CORE_LINKS = [
 ];
 
 /* Tarifs par métier (FCFA) */
-const TARIFS = {
-  'serveur-hotesse': 299000,
-  'maitre-hotel': 499000,
-  'commis-cuisine': 399000,
-  'bar-mixology': 399000,
-  'gouvernante': 499000,
-  'valet-femme-chambre': 299000,
-  'equipier-etage': 299000,
-  'concierge': 299000,
-  'audit-nuit': 299000,
-  'receptionniste': 299000,
-  // Métiers supplémentaires
-  'directeur-hotel': 799000,
-  'maitre-dhotel-chef-service': 499000,
-  'chef-detage': 499000,
-  'chef-de-reception': 499000,
-  'gouvernant-generale': 499000,
-  'responsable-bar-restaurant': 499000,
-  'commis-cuisine-metier': 399000,
-  'serveur-hote-accueil': 299000,
-  'barman-mixologie': 399000,
-  'receptionniste-metier': 299000,
-  'night-auditor': 299000,
-  'concierge-metier': 299000,
-  'femme-de-chambre-valet': 299000,
-};
-
 const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
 
-// Métiers de ALL_METIERS qui font doublon avec un rôle déjà présent dans FORMATIONS
-const DUPLICATE_METIER_IDS = new Set([
-  'gouvernant-generale',
-  'femme-de-chambre-valet',
-  'serveur-hote-accueil',
-  'maitre-dhotel-chef-service',
-  'commis-cuisine-metier',
-  'barman-mixologie',
-  'receptionniste-metier',
-  'night-auditor',
-  'concierge-metier',
-]);
-
 const Tarifs = ({ setCurrentPage }) => {
-  const formationItems = FORMATIONS.flatMap((pole) =>
-    pole.roles
-      .filter((role) => TARIFS[role.id])
-      .map((role) => ({ pole, role, price: TARIFS[role.id] }))
-  );
-
-  const metierItems = ALL_METIERS
-    .filter((m) => TARIFS[m.id] && !DUPLICATE_METIER_IDS.has(m.id))
-    .map((m) => ({
-      pole: { id: m.category, title: metierCategoryLabel(m.category) },
-      role: m,
-      price: TARIFS[m.id],
-    }));
-
-  const items = [...formationItems, ...metierItems];
+  // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
+  // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
+  // ne contient chaque identifiant de métier qu'une seule fois.
+  const items = ALL_METIERS.map((m) => ({
+    pole: { id: m.category, title: metierCategoryLabel(m.category) },
+    role: m,
+    price: m.price,
+  }));
 
   return (
     <div className="bg-[#FBFAF7]">
