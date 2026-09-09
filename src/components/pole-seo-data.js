@@ -32,7 +32,7 @@ export const POLES_SEO = {
     description:
       "Devenez l'ambassadeur de l'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d'exception.",
     roles: ["Réceptionniste et Agent d'accueil", 'Audit de Nuit', 'Concierge et Responsable Client'],
-    seoTitle: "Formation Réceptionniste & Conciergerie d'Hôtel | Voomnet",
+    seoTitle: "Formation Réceptionniste & Conciergerie d'Hôtel | Voomnet Formation",
     seoDescription:
       "Devenez réceptionniste, agent d'accueil, auditeur de nuit ou concierge d'hôtel en Côte d'Ivoire. Maîtrisez la relation client et la facturation.",
     keywords: "formation réceptionniste Côte d'Ivoire, night auditor Abidjan, concierge d'hôtel formation, agent d'accueil",
@@ -42,7 +42,7 @@ export const POLES_SEO = {
     description:
       "Maîtrisez l'anglais hôtelier et professionnel indispensable pour évoluer dans l'hôtellerie internationale et la restauration de luxe.",
     roles: ['Anglais Professionnel du Tourisme et de l\'Hôtellerie'],
-    seoTitle: "Anglais Professionnel du Tourisme & de l'Hôtellerie | Voomnet",
+    seoTitle: "Anglais Professionnel du Tourisme & de l'Hôtellerie | Voomnet Formation",
     seoDescription:
       "Maîtrisez l'anglais de l'hôtellerie internationale en Côte d'Ivoire. Formation intensive et certifiante accessible à Abidjan pour propulser votre profil.",
     keywords: "anglais hôtelier Côte d'Ivoire, anglais du tourisme Abidjan, anglais professionnel communication",

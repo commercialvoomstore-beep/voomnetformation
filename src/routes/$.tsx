@@ -65,7 +65,7 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     description:
       "Contactez Voomnet Formation ou déposez votre candidature en ligne pour rejoindre nos formations en hôtellerie et restauration à Abidjan, Côte d'Ivoire.",
     keywords:
-      "contact école hôtellerie Abidjan, inscription formation restauration, candidature Voomnet Formation, adresse Voomnet Abidjan",
+      "contact école hôtellerie Abidjan, inscription formation restauration, candidature Voomnet Formation, adresse Voomnet Formation Abidjan",
   },
   "/faq": {
     title: "Questions Fréquentes | Voomnet Formation Abidjan",
@@ -75,7 +75,7 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
       "FAQ formation hôtellerie, inscription école restauration Abidjan, questions certification hôtelière, stage garanti hôtellerie",
   },
   "/meilleures-ecoles-hotellerie-restauration-cote-ivoire": {
-    title: "Meilleures écoles hôtellerie-restauration en CI | Voomnet",
+    title: "Meilleures écoles hôtellerie-restauration en CI | Voomnet Formation",
     description:
       "Découvrez les meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire : Voomnet Formation, IMGH, EHB, Vatel Abidjan, IFHR.",
     keywords:

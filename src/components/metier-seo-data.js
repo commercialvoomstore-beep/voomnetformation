@@ -94,7 +94,7 @@ export const METIER_SEO = {
     pole: 'Pôle Réception / Réservation',
     shortDesc: "Clôture comptable, sécurité nocturne et traitement des demandes urgentes en hôtellerie.",
     price: 299000,
-    seoTitle: 'Formation Auditeur de Nuit (Night Auditor) | Voomnet CI',
+    seoTitle: 'Formation Auditeur de Nuit (Night Auditor) | Voomnet Formation CI',
     seoDescription:
       "Devenez agent d'audit de nuit en hôtellerie à Abidjan. Formation pratique : comptabilité nocturne, clôture des caisses et sécurité des clients.",
     keywords: "formation night auditor Abidjan, audit de nuit hôtellerie Côte d'Ivoire, comptabilité nocturne hôtel, sécurité clients hôtel",
@@ -114,7 +114,7 @@ export const METIER_SEO = {
     pole: 'Pôle Langues & Communication',
     shortDesc: "Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.",
     price: null,
-    seoTitle: "Anglais Professionnel du Tourisme & de l'Hôtellerie | Voomnet",
+    seoTitle: "Anglais Professionnel du Tourisme & de l'Hôtellerie | Voomnet Formation",
     seoDescription:
       "Maîtrisez l'anglais de l'hôtellerie internationale en Côte d'Ivoire. Formation intensive et certifiante accessible à Abidjan pour propulser votre profil.",
     keywords: "anglais hôtelier Côte d'Ivoire, anglais du tourisme Abidjan, anglais professionnel communication, cours d'anglais hôtellerie",
