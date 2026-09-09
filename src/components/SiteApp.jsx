@@ -25,7 +25,6 @@ export const PAGE_PATHS = {
   contact: '/contact',
   faq: '/faq',
   'guide-ecoles': '/meilleures-ecoles-hotellerie-restauration-cote-ivoire',
-  placement: '/placement-personnel-hotellerie-restauration',
 };
 
 export function pageToPath(page) {
@@ -97,10 +96,7 @@ import {
   Youtube,
   GraduationCap,
   FileText,
-  CalendarDays,
   Send,
-  Briefcase,
-  UtensilsCrossed,
   UserPlus
 } from 'lucide-react';
 
@@ -340,6 +336,458 @@ const FORMATIONS = [
   }
 ];
 
+/** Contenu "Rôle & Fonctions" affiché sur chaque page de formation/métier, indexé par id. */
+const GOUVERNANTE_ROLE = {
+  role: "La gouvernante générale est le pilier de l'expérience client en chambre. Bras droit de la direction hébergement, elle incarne l'exigence, le sens du détail et le standing qui font la réputation d'un établissement haut de gamme.",
+  fonctions: [
+    "Planifier et répartir le travail quotidien des équipes de valets et femmes de chambre",
+    "Contrôler la qualité et la conformité des chambres selon les standards de l'établissement",
+    "Gérer les stocks de linge, de produits d'entretien et le budget housekeeping",
+    "Former, encadrer et évaluer le personnel d'étage",
+    "Assurer la liaison avec la réception pour les arrivées, départs et demandes clients",
+  ],
+};
+const VALET_ROLE = {
+  role: "Le valet et la femme de chambre sont au cœur de l'expérience client en chambre. Discrets et minutieux, ils garantissent chaque jour un cadre impeccable, confortable et accueillant.",
+  fonctions: [
+    "Nettoyer et remettre en état les chambres et suites selon les protocoles hôteliers",
+    "Réaliser la mise en place (literie, linge, produits d'accueil)",
+    "Signaler les anomalies techniques ou objets oubliés",
+    "Respecter les normes d'hygiène, de sécurité et la discrétion vis-à-vis des clients",
+    "Gérer le chariot ainsi que les stocks de linge et de produits sur son secteur",
+  ],
+};
+const EQUIPIER_ETAGE_ROLE = {
+  role: "L'équipier d'étage et l'agent sanitaire veillent à la propreté et à la salubrité de tous les espaces communs, garantissant une expérience saine et agréable à chaque visiteur.",
+  fonctions: [
+    "Entretenir les parties communes, couloirs et espaces à forte fréquentation",
+    "Appliquer les protocoles de désinfection et de gestion des déchets",
+    "Utiliser et entretenir le matériel et les équipements de nettoyage",
+    "Signaler les incidents et besoins de maintenance",
+    "Respecter les consignes de sécurité et d'hygiène en vigueur",
+  ],
+};
+const CHEF_ETAGE_ROLE = {
+  role: "Le chef d'étage encadre l'ensemble du service d'hébergement au quotidien. Véritable relais entre la gouvernante générale et les équipes de terrain, il garantit la fluidité, la qualité et la réactivité du service en chambre.",
+  fonctions: [
+    "Coordonner et superviser les équipes de gouvernantes, valets et femmes de chambre",
+    "Contrôler la propreté et la conformité des chambres avant remise en service",
+    "Gérer les stocks de linge, de produits d'entretien et les commandes",
+    "Traiter les demandes et réclamations clients liées à l'hébergement",
+    "Assurer le reporting auprès de la direction hébergement",
+  ],
+};
+const SERVEUR_ROLE = {
+  role: "Premier visage de l'établissement en salle, le serveur et l'hôtesse d'accueil créent l'ambiance et l'expérience qui donneront envie au client de revenir.",
+  fonctions: [
+    "Accueillir, installer et conseiller la clientèle",
+    "Prendre et transmettre les commandes avec précision",
+    "Assurer le service à table selon les règles de l'art",
+    "Gérer les encaissements et la facturation",
+    "Traiter avec tact les remarques et réclamations des clients",
+  ],
+};
+const MAITRE_HOTEL_ROLE = {
+  role: "Le maître d'hôtel dirige l'ensemble du service en salle. Garant de l'excellence opérationnelle, il conjugue sens de l'accueil, gestion d'équipe et diplomatie face à une clientèle exigeante.",
+  fonctions: [
+    "Organiser le plan de salle, les réservations et l'affectation des rangs",
+    "Superviser et animer l'équipe de serveurs et chefs de rang",
+    "Accueillir personnellement la clientèle VIP",
+    "Veiller au respect des standards de service et à la satisfaction client",
+    "Gérer les situations délicates et les réclamations",
+  ],
+};
+const COMMIS_CUISINE_ROLE = {
+  role: "Le commis de cuisine est la première marche vers les grandes brigades. Rigoureux et rapide, il assiste les chefs de partie dans la préparation et la réalisation des plats.",
+  fonctions: [
+    "Réaliser la mise en place (épluchage, découpe, préparations de base)",
+    "Assister les chefs de partie pendant le service",
+    "Appliquer scrupuleusement les règles d'hygiène et la méthode HACCP",
+    "Participer au nettoyage et au rangement du poste de travail",
+    "Gérer les stocks et signaler les besoins en denrées",
+  ],
+};
+const BAR_MIXOLOGY_ROLE = {
+  role: "Le barman et le spécialiste en mixologie créent des expériences uniques autour du service des boissons, entre technique, créativité et sens du relationnel.",
+  fonctions: [
+    "Préparer et servir les boissons chaudes, froides et cocktails",
+    "Créer et faire évoluer la carte de cocktails signature",
+    "Appliquer les règles du service responsable de l'alcool",
+    "Gérer les stocks, les approvisionnements et la caisse du bar",
+    "Conseiller et fidéliser la clientèle du bar",
+  ],
+};
+const RESPONSABLE_BAR_ROLE = {
+  role: "Le responsable bar pilote la performance commerciale et opérationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
+  fonctions: [
+    "Manager et planifier l'équipe de bar",
+    "Concevoir les cartes de boissons et cocktails",
+    "Piloter les coûts, les marges et les approvisionnements",
+    "Garantir la qualité de service et la satisfaction client",
+    "Développer les ventes et la fidélisation de la clientèle",
+  ],
+};
+const RECEPTIONNISTE_ROLE = {
+  role: "Le réceptionniste est le premier et le dernier contact du client. Il incarne l'image de l'établissement et fluidifie chaque étape du séjour.",
+  fonctions: [
+    "Assurer l'accueil, le check-in et le check-out des clients",
+    "Gérer les réservations et les canaux de distribution",
+    "Facturer les séjours et traiter les paiements",
+    "Répondre aux demandes spéciales et coordonner avec les autres services",
+    "Maîtriser les logiciels hôteliers (PMS) et les procédures de sécurité",
+  ],
+};
+const AUDIT_NUIT_ROLE = {
+  role: "L'agent d'audit de nuit garantit la continuité du service et la sécurité de l'établissement durant la nuit, tout en assurant la clôture comptable de la journée.",
+  fonctions: [
+    "Clôturer les comptes et transactions de la journée",
+    "Assurer l'accueil et la sécurité des clients pendant la nuit",
+    "Surveiller les accès et réagir aux situations d'urgence",
+    "Établir les rapports de nuit",
+    "Transmettre les informations essentielles à l'équipe du matin",
+  ],
+};
+const CONCIERGE_ROLE = {
+  role: "Le concierge est l'architecte des expériences sur-mesure. Il transforme chaque demande, même la plus exigeante, en souvenir mémorable pour le client.",
+  fonctions: [
+    "Répondre aux demandes personnalisées (réservations, excursions, spectacles)",
+    "Coordonner les services de voiturier et de bagagerie",
+    "Entretenir un réseau de partenaires et prestataires de qualité",
+    "Anticiper les besoins de la clientèle VIP",
+    "Gérer les situations imprévues avec réactivité et élégance",
+  ],
+};
+const CHEF_RECEPTION_ROLE = {
+  role: "Le chef de réception dirige l'équipe d'accueil et garantit un service fluide, professionnel et chaleureux du premier au dernier contact avec le client.",
+  fonctions: [
+    "Manager et planifier l'équipe de réception",
+    "Superviser les check-in/check-out et la gestion des réservations",
+    "Optimiser le taux d'occupation et le revenue management",
+    "Gérer les situations complexes et les réclamations clients",
+    "Assurer la coordination avec les autres départements de l'hôtel",
+  ],
+};
+const ANGLAIS_ROLE = {
+  role: "Ce programme s'adresse à tous les professionnels et futurs professionnels de l'hôtellerie souhaitant évoluer avec aisance face à une clientèle internationale, quel que soit leur niveau de départ.",
+  fonctions: [
+    "Communiquer avec fluidité à l'oral comme à l'écrit en anglais professionnel",
+    "Maîtriser le vocabulaire spécifique à la réception, la restauration et la conciergerie",
+    "Gérer des situations réelles avec une clientèle anglophone",
+    "Rédiger des courriels et documents professionnels en anglais",
+    "Se présenter aux certifications internationales reconnues",
+  ],
+};
+const DIRECTEUR_HOTEL_ROLE = {
+  role: "Le directeur d'hôtel est le stratège qui pilote la performance globale de l'établissement : image de marque, rentabilité et excellence de l'expérience client sur tous les fronts.",
+  fonctions: [
+    "Définir et piloter la stratégie commerciale et financière de l'hôtel",
+    "Manager l'ensemble des chefs de service et des équipes",
+    "Garantir la qualité de service et la satisfaction client à tous les niveaux",
+    "Optimiser les revenus (revenue management) et maîtriser les charges",
+    "Représenter l'établissement auprès des partenaires et investisseurs",
+  ],
+};
+
+const ROLE_DETAILS = {
+  gouvernante: GOUVERNANTE_ROLE,
+  'gouvernant-generale': GOUVERNANTE_ROLE,
+  'valet-femme-chambre': VALET_ROLE,
+  'femme-de-chambre-valet': VALET_ROLE,
+  'equipier-etage': EQUIPIER_ETAGE_ROLE,
+  'chef-detage': CHEF_ETAGE_ROLE,
+  'serveur-hotesse': SERVEUR_ROLE,
+  'serveur-hote-accueil': SERVEUR_ROLE,
+  'maitre-hotel': MAITRE_HOTEL_ROLE,
+  'maitre-dhotel-chef-service': MAITRE_HOTEL_ROLE,
+  'commis-cuisine': COMMIS_CUISINE_ROLE,
+  'commis-cuisine-metier': COMMIS_CUISINE_ROLE,
+  'bar-mixology': BAR_MIXOLOGY_ROLE,
+  'barman-mixologie': BAR_MIXOLOGY_ROLE,
+  'responsable-bar-restaurant': RESPONSABLE_BAR_ROLE,
+  receptionniste: RECEPTIONNISTE_ROLE,
+  'receptionniste-metier': RECEPTIONNISTE_ROLE,
+  'audit-nuit': AUDIT_NUIT_ROLE,
+  'night-auditor': AUDIT_NUIT_ROLE,
+  concierge: CONCIERGE_ROLE,
+  'concierge-metier': CONCIERGE_ROLE,
+  'chef-de-reception': CHEF_RECEPTION_ROLE,
+  'anglais-tourisme-hotellerie': ANGLAIS_ROLE,
+  'directeur-hotel': DIRECTEUR_HOTEL_ROLE,
+};
+
+/**
+ * Contenu enrichi affiché sur chaque page métier : compétences développées,
+ * public visé et perspectives de carrière, indexé par id (avec alias).
+ */
+const GOUVERNANTE_EXTRA = {
+  competences: [
+    "Leadership et gestion d'équipe — encadrer, motiver et évaluer le personnel d'étage",
+    "Organisation et planification — anticiper les besoins et optimiser les ressources humaines",
+    "Gestion budgétaire — piloter des stocks et un budget housekeeping",
+    "Rigueur et sens du détail — appliquer des standards de qualité exigeants et constants",
+    "Communication et diplomatie — interagir avec la direction, la réception et une clientèle exigeante",
+    "Culture de l'hôtellerie de luxe — maîtriser les codes et standards internationaux du secteur",
+  ],
+  publicVise: "Ce parcours s'adresse aux professionnels de l'hôtellerie (valets, femmes de chambre, réceptionnistes) souhaitant évoluer vers l'encadrement, aux personnes en reconversion attirées par un secteur en croissance constante, ainsi qu'aux jeunes diplômés visant un métier de management opérationnel à forte employabilité. Sens de l'organisation, exigence, leadership naturel et goût prononcé pour le service et le détail sont les qualités recherchées.",
+  perspectives: [
+    "Gouvernante Générale dans des hôtels 4 et 5 étoiles, resorts et établissements de luxe",
+    "Évolution vers des postes de Direction Hébergement",
+    "Opportunités dans les chaînes hôtelières internationales présentes en Afrique",
+    "Un métier recherché : les établissements haut de gamme peinent à trouver des profils formés aux standards internationaux",
+  ],
+};
+const VALET_EXTRA = {
+  competences: [
+    "Techniques professionnelles de nettoyage et de remise en état des chambres",
+    "Sens du détail et exigence constante sur la présentation des suites",
+    "Organisation du temps et gestion des priorités sur un secteur de chambres",
+    "Discrétion et respect de l'intimité des clients",
+    "Application rigoureuse des normes d'hygiène et de sécurité",
+  ],
+  publicVise: "Cette formation s'adresse à toute personne souhaitant intégrer rapidement le secteur de l'hébergement hôtelier : débutants motivés, personnes en reconversion ou professionnels souhaitant structurer leur pratique. Minutie, discrétion, endurance physique et goût du travail bien fait sont les qualités attendues.",
+  perspectives: [
+    "Valet ou Femme de chambre dans des hôtels 4 et 5 étoiles",
+    "Évolution vers les postes de Chef d'Étage ou Gouvernante Générale",
+    "Intégration dans des resorts, palaces et résidences de standing",
+    "Un premier métier stable et recherché partout en Côte d'Ivoire",
+  ],
+};
+const EQUIPIER_ETAGE_EXTRA = {
+  competences: [
+    "Maîtrise des protocoles de désinfection et d'hygiène sanitaire",
+    "Utilisation sécurisée des équipements et produits professionnels",
+    "Organisation méthodique de grands espaces à forte fréquentation",
+    "Vigilance et réactivité face aux incidents et besoins de maintenance",
+    "Respect strict des consignes de sécurité au travail",
+  ],
+  publicVise: "Ce métier convient aux personnes rigoureuses, endurantes et soucieuses de l'hygiène publique, qu'elles débutent dans le secteur ou souhaitent s'y réorienter. Aucune expérience préalable n'est exigée : seuls le sérieux et la motivation comptent.",
+  perspectives: [
+    "Équipier d'étage ou Agent sanitaire en hôtellerie, résidences ou grands complexes",
+    "Évolution vers les postes de Valet / Femme de chambre puis Chef d'Étage",
+    "Débouchés dans les grands établissements et complexes touristiques",
+    "Une porte d'entrée solide vers l'ensemble des métiers de l'hébergement",
+  ],
+};
+const CHEF_ETAGE_EXTRA = {
+  competences: [
+    "Encadrement et coordination d'équipes pluridisciplinaires",
+    "Contrôle qualité rigoureux et exigence de standing constante",
+    "Gestion des stocks, du linge et des approvisionnements",
+    "Traitement diplomate des réclamations clients",
+    "Reporting structuré auprès de la direction hébergement",
+  ],
+  publicVise: "Cette formation s'adresse aux professionnels de l'étage souhaitant accéder à un premier poste d'encadrement, ainsi qu'aux profils organisés et rigoureux en reconversion vers le management hôtelier opérationnel.",
+  perspectives: [
+    "Chef d'Étage dans des hôtels 4 et 5 étoiles",
+    "Évolution vers Gouvernante Générale puis Direction Hébergement",
+    "Postes à responsabilité dans les chaînes hôtelières internationales",
+    "Un tremplin naturel vers le management de l'hébergement",
+  ],
+};
+const SERVEUR_EXTRA = {
+  competences: [
+    "Techniques du service à table selon les règles de l'art",
+    "Sens de l'accueil et anticipation des besoins des clients",
+    "Gestion de la caisse, de la facturation et des encaissements",
+    "Communication et gestion élégante des réclamations",
+    "Culture du service 5 étoiles et esprit d'équipe en salle",
+  ],
+  publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
+  perspectives: [
+    "Serveur ou Hôtesse d'accueil dans la restauration haut de gamme",
+    "Évolution vers Chef de rang puis Maître d'hôtel",
+    "Intégration dans les hôtels, restaurants gastronomiques et palaces",
+    "Un métier ouvrant sur de nombreuses opportunités à l'international",
+  ],
+};
+const MAITRE_HOTEL_EXTRA = {
+  competences: [
+    "Management d'équipe et animation des briefings de service",
+    "Organisation du plan de salle et des réservations",
+    "Diplomatie et gestion des situations délicates avec la clientèle VIP",
+    "Exigence sur les standards de service et le contrôle qualité",
+    "Vision globale de l'expérience client en salle",
+  ],
+  publicVise: "Cette formation s'adresse aux serveurs expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils dotés d'un leadership naturel et d'un goût affirmé pour le service haut de gamme et le relationnel client.",
+  perspectives: [
+    "Maître d'Hôtel dans des restaurants gastronomiques et hôtels de luxe",
+    "Évolution vers Chef de Service ou Directeur de Restauration",
+    "Opportunités dans les palaces et grandes chaînes internationales",
+    "Un poste clé, très recherché dans la restauration haut de gamme",
+  ],
+};
+const COMMIS_CUISINE_EXTRA = {
+  competences: [
+    "Hygiène alimentaire et application stricte de la méthode HACCP",
+    "Techniques de découpe, cuissons et préparations de base",
+    "Rapidité d'exécution et résistance au rythme intense du service",
+    "Rigueur dans la mise en place et le rangement du poste",
+    "Esprit d'équipe et respect de la hiérarchie de brigade",
+  ],
+  publicVise: "Ce métier s'adresse aux passionnés de cuisine, débutants ou en reconversion, prêts à s'investir dans un parcours exigeant. Rigueur, rapidité, résistance physique et goût du travail en brigade sont indispensables.",
+  perspectives: [
+    "Commis de cuisine dans des restaurants, hôtels et palaces",
+    "Évolution vers Chef de partie puis Chef de cuisine",
+    "Intégration dans les brigades de la haute gastronomie africaine et internationale",
+    "Un tremplin vers une carrière culinaire durable et reconnue",
+  ],
+};
+const BAR_MIXOLOGY_EXTRA = {
+  competences: [
+    "Techniques de préparation des cocktails et des boissons chaudes/froides",
+    "Créativité et élaboration de cartes de cocktails signature",
+    "Application des règles du service responsable de l'alcool",
+    "Gestion des stocks, approvisionnements et caisse du bar",
+    "Sens du relationnel et fidélisation de la clientèle",
+  ],
+  publicVise: "Cette formation s'adresse aux personnes créatives, sociables et rigoureuses souhaitant exercer un métier technique et valorisant au contact direct de la clientèle, dans les bars d'hôtels, restaurants ou établissements de nuit.",
+  perspectives: [
+    "Barman ou spécialiste en Mixologie dans hôtels, bars et restaurants",
+    "Évolution vers Responsable Bar ou Chef Barman",
+    "Participation à des compétitions de mixologie et réseaux professionnels",
+    "Un métier créatif en forte demande dans l'hôtellerie de loisirs",
+  ],
+};
+const RESPONSABLE_BAR_EXTRA = {
+  competences: [
+    "Management d'équipe et planification des services",
+    "Création de cartes et pilotage de l'offre boissons",
+    "Gestion commerciale, marges et maîtrise des coûts",
+    "Développement des ventes et fidélisation de la clientèle",
+    "Supervision de la qualité de service et de l'ambiance du lieu",
+  ],
+  publicVise: "Ce parcours s'adresse aux professionnels du bar ou de la restauration souhaitant évoluer vers un poste de management, ainsi qu'aux profils entrepreneuriaux intéressés par la gestion commerciale d'un espace bar.",
+  perspectives: [
+    "Responsable Bar dans des hôtels, restaurants et établissements de nuit",
+    "Évolution vers la Direction de la Restauration ou l'ouverture d'un établissement",
+    "Opportunités dans les chaînes hôtelières et groupes de restauration",
+    "Un poste stratégique à la croisée du management et de la créativité",
+  ],
+};
+const RECEPTIONNISTE_EXTRA = {
+  competences: [
+    "Maîtrise des logiciels hôteliers (PMS) et des procédures de check-in/check-out",
+    "Gestion multicanal des réservations et de la facturation",
+    "Accueil international et communication en plusieurs langues",
+    "Coordination avec les autres services de l'hôtel",
+    "Gestion sereine des demandes spéciales et des imprévus",
+  ],
+  publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser.",
+  perspectives: [
+    "Réceptionniste dans des hôtels, resorts et établissements de standing",
+    "Évolution vers Chef de Réception puis Direction Hébergement",
+    "Opportunités dans les chaînes hôtelières internationales",
+    "Un métier polyvalent, porte d'entrée vers de nombreuses carrières hôtelières",
+  ],
+};
+const AUDIT_NUIT_EXTRA = {
+  competences: [
+    "Clôture comptable et contrôle rigoureux des transactions",
+    "Vigilance et gestion des situations d'urgence nocturnes",
+    "Rédaction de rapports de nuit clairs et complets",
+    "Autonomie et sang-froid dans la prise de décision",
+    "Sens des responsabilités et de la sécurité",
+  ],
+  publicVise: "Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
+  perspectives: [
+    "Agent d'Audit de Nuit dans des hôtels de toutes catégories",
+    "Évolution vers Réceptionniste senior puis Chef de Réception",
+    "Opportunités dans les établissements ouverts 24h/24",
+    "Un métier recherché pour sa fiabilité et son autonomie",
+  ],
+};
+const CONCIERGE_EXTRA = {
+  competences: [
+    "Constitution et entretien d'un réseau de partenaires de qualité",
+    "Anticipation des besoins d'une clientèle exigeante",
+    "Créativité dans la personnalisation des services proposés",
+    "Réactivité et gestion élégante des imprévus",
+    "Excellente culture générale et connaissance de la destination",
+  ],
+  publicVise: "Ce métier s'adresse aux personnes curieuses, cultivées et sociables, disposant d'un excellent sens du service et d'un vaste réseau relationnel, ou souhaitant le développer activement.",
+  perspectives: [
+    "Concierge dans des hôtels de luxe, palaces et résidences haut de gamme",
+    "Évolution vers Responsable Client ou Chef Concierge",
+    "Intégration aux réseaux internationaux de conciergerie",
+    "Un métier prestigieux au cœur de l'expérience client",
+  ],
+};
+const CHEF_RECEPTION_EXTRA = {
+  competences: [
+    "Leadership et management de l'équipe d'accueil",
+    "Maîtrise avancée des PMS et du revenue management",
+    "Gestion des situations complexes et des réclamations",
+    "Coordination inter-services et vision globale de l'hôtel",
+    "Sens de l'organisation et de la performance commerciale",
+  ],
+  publicVise: "Cette formation s'adresse aux réceptionnistes expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils organisés et orientés résultats désireux de piloter un service accueil.",
+  perspectives: [
+    "Chef de Réception dans des hôtels 4 et 5 étoiles",
+    "Évolution vers Direction Hébergement puis Direction d'Hôtel",
+    "Opportunités dans les chaînes hôtelières internationales",
+    "Un poste stratégique à la jonction du commercial et de l'opérationnel",
+  ],
+};
+const ANGLAIS_EXTRA = {
+  competences: [
+    "Communication fluide à l'oral et à l'écrit en anglais professionnel",
+    "Vocabulaire spécialisé de l'hôtellerie, de la restauration et du tourisme",
+    "Rédaction de courriels et documents professionnels en anglais",
+    "Gestion de situations réelles avec une clientèle anglophone",
+    "Confiance et aisance face à des interlocuteurs internationaux",
+  ],
+  publicVise: "Ce programme s'adresse à tous les professionnels et futurs professionnels de l'hôtellerie, quel que soit leur niveau de départ, souhaitant évoluer avec aisance face à une clientèle internationale.",
+  perspectives: [
+    "Meilleure employabilité dans tous les métiers de l'hôtellerie",
+    "Accès facilité aux établissements internationaux et de luxe",
+    "Préparation aux certifications d'anglais professionnel reconnues",
+    "Un atout décisif pour évoluer vers des postes à responsabilité",
+  ],
+};
+const DIRECTEUR_HOTEL_EXTRA = {
+  competences: [
+    "Pilotage stratégique, financier et commercial d'un établissement",
+    "Leadership et management d'équipes multidisciplinaires",
+    "Maîtrise du revenue management et de la rentabilité",
+    "Vision globale de la qualité de service et de l'image de marque",
+    "Représentation de l'établissement auprès des partenaires et investisseurs",
+  ],
+  publicVise: "Cette formation de haut niveau s'adresse aux cadres expérimentés de l'hôtellerie souhaitant accéder à la direction générale, ainsi qu'aux profils à fort potentiel de leadership visant une carrière de dirigeant.",
+  perspectives: [
+    "Directeur ou Directrice d'hôtels 4 et 5 étoiles, resorts et palaces",
+    "Postes de direction au sein de groupes hôteliers internationaux",
+    "Évolution vers des fonctions de direction régionale ou de groupe",
+    "Un sommet de carrière accessible aux profils les plus déterminés",
+  ],
+};
+
+const METIER_EXTRA = {
+  gouvernante: GOUVERNANTE_EXTRA,
+  'gouvernant-generale': GOUVERNANTE_EXTRA,
+  'valet-femme-chambre': VALET_EXTRA,
+  'femme-de-chambre-valet': VALET_EXTRA,
+  'equipier-etage': EQUIPIER_ETAGE_EXTRA,
+  'chef-detage': CHEF_ETAGE_EXTRA,
+  'serveur-hotesse': SERVEUR_EXTRA,
+  'serveur-hote-accueil': SERVEUR_EXTRA,
+  'maitre-hotel': MAITRE_HOTEL_EXTRA,
+  'maitre-dhotel-chef-service': MAITRE_HOTEL_EXTRA,
+  'commis-cuisine': COMMIS_CUISINE_EXTRA,
+  'commis-cuisine-metier': COMMIS_CUISINE_EXTRA,
+  'bar-mixology': BAR_MIXOLOGY_EXTRA,
+  'barman-mixologie': BAR_MIXOLOGY_EXTRA,
+  'responsable-bar-restaurant': RESPONSABLE_BAR_EXTRA,
+  receptionniste: RECEPTIONNISTE_EXTRA,
+  'receptionniste-metier': RECEPTIONNISTE_EXTRA,
+  'audit-nuit': AUDIT_NUIT_EXTRA,
+  'night-auditor': AUDIT_NUIT_EXTRA,
+  concierge: CONCIERGE_EXTRA,
+  'concierge-metier': CONCIERGE_EXTRA,
+  'chef-de-reception': CHEF_RECEPTION_EXTRA,
+  'anglais-tourisme-hotellerie': ANGLAIS_EXTRA,
+  'directeur-hotel': DIRECTEUR_HOTEL_EXTRA,
+};
+
 const HeroSlider = ({ setCurrentPage }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -436,7 +884,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center whitespace-nowrap uppercase text-[9.5px] lg:text-[10px] xl:text-[12px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center whitespace-nowrap uppercase text-[10px] lg:text-[11px] xl:text-[12px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#032b5f] after:scale-x-100'
         : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
@@ -448,7 +896,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       {/* Bandeau supérieur */}
        <div className="block bg-[#021d3b] text-white/90 border-b border-[#C9A44C]/30">
          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-           <div className="flex items-center justify-between h-8 lg:h-9 text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.1em]">
+           <div className="flex items-center justify-between h-9 lg:h-10 text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.1em]">
              <div className="flex items-center gap-3 sm:gap-6 min-w-0">
                <a href="tel:+2250501690202" className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap font-semibold hover:text-[#C9A44C] transition-colors">
                  <Phone className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
@@ -472,16 +920,16 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-8">
-          <div className="flex justify-between flex-nowrap h-[72px] lg:h-[84px]">
-            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-6">
+          <div className="flex justify-between flex-nowrap h-[80px] lg:h-[96px]">
+            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-8 min-[380px]:h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain flex-shrink-0"
+                  className="h-9 min-[380px]:h-10 sm:h-11 lg:h-12 xl:h-14 w-auto object-contain flex-shrink-0"
                 />
-                 <span className="ml-1.5 min-[380px]:ml-2 sm:ml-3 pl-1.5 min-[380px]:pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[12px] min-[380px]:text-[15px] sm:text-lg xl:text-xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                 <span className="ml-1.5 min-[380px]:ml-2 sm:ml-3 pl-1.5 min-[380px]:pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[13px] min-[380px]:text-[16px] sm:text-xl xl:text-2xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                    <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
@@ -493,8 +941,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center h-full min-w-0 flex-1 xl:flex-initial">
-             <div className="flex items-center gap-1 xl:gap-4 2xl:gap-7 h-full min-w-0 overflow-x-auto no-scrollbar">
+            <div className="hidden lg:flex items-center h-full min-w-0 flex-1">
+             <div className="flex items-center gap-1 xl:gap-2.5 2xl:gap-4 h-full min-w-0 overflow-x-auto overflow-y-visible no-scrollbar">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -592,15 +1040,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 À Propos
               </button>
               <button
-                onClick={() => setCurrentPage('placement')}
-                className={navLinkClass(currentPage === 'placement')}
-                title="Placement de personnel"
-                aria-label="Placement de personnel"
-              >
-                <Briefcase className="w-4 h-4 lg:w-3.5 lg:h-3.5 xl:mr-1.5 lg:mr-0 mr-1 text-[#C9A44C]" />
-                <span className="hidden xl:inline">Placement de personnel</span>
-              </button>
-              <button
                 onClick={() => setCurrentPage('contact')}
                 className={navLinkClass(currentPage === 'contact')}
               >
@@ -608,11 +1047,11 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </button>
              </div>
 
-               <div className="flex items-center h-full ml-0.5 xl:ml-4 gap-0.5 xl:gap-3 pl-1 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-0.5 xl:ml-3 gap-0.5 xl:gap-2 pl-1 xl:pl-4 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2 xl:px-7 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-2 xl:px-5 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.1em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
@@ -710,13 +1149,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'about' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             À Propos
-          </button>
-          <button
-            onClick={() => { setCurrentPage('placement'); setIsMenuOpen(false); }}
-            className={`flex items-center gap-2 w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'placement' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
-          >
-            <Briefcase className="w-4 h-4 text-[#C9A44C]" />
-            Placement de personnel
           </button>
           <button
             onClick={() => { setCurrentPage('contact'); setIsMenuOpen(false); }}
@@ -1384,7 +1816,7 @@ const Tarifs = ({ setCurrentPage }) => {
         <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
           <h2 className="text-2xl font-extrabold text-[#032b5f] mb-3" style={{ fontFamily: "'Butler', serif" }}>Facilités de paiement</h2>
           <p className="text-gray-600 max-w-2xl mx-auto mb-6">
-            Un paiement échelonné est possible pour chaque formation. Contactez notre service admissions pour construire votre plan de financement.
+            Un paiement en deux fois est proposé pour chaque formation : <strong className="text-[#032b5f]">70% avant le début de la formation</strong> et <strong className="text-[#032b5f]">30% avant le début du stage</strong>. Contactez notre service admissions pour construire votre plan de financement.
           </p>
           <button
             onClick={() => setCurrentPage('contact')}
@@ -1417,7 +1849,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h1>
-        <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed">{pole.longDescription}</p>
+            <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed text-justify">{pole.longDescription}</p>
       </div>
     </div>
 
@@ -1500,48 +1932,47 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
           <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
             <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
               <BookOpen className="w-7 h-7 text-[#7C3AED] mr-3" />
-              Description du Métier & Objectifs
+              Le Métier : bien plus qu'un poste
             </h2>
-            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+            <p className="text-gray-700 text-lg leading-relaxed text-justify mb-6">
               {metier.longDesc}
             </p>
-            {metier.sections && (
+            {ROLE_DETAILS[metier.id] && (
               <div className="mb-6 bg-violet-50 p-6 rounded-xl border border-violet-100">
-                <h4 className="font-bold text-[#032b5f] mb-4 text-lg font-serif">Programme de la formation :</h4>
-                <ul className="space-y-4">
-                  {metier.sections.map((section, i) => (
-                    typeof section === 'string' ? (
-                      <li key={i} className="flex items-start">
-                        <ChevronRight className="w-5 h-5 text-[#7C3AED] mr-3 shrink-0 mt-0.5" />
-                        <span className="text-gray-700 font-medium">{section}</span>
-                      </li>
-                    ) : (
-                      <li key={i} className="bg-white p-5 rounded-xl shadow-sm border border-violet-100 flex flex-col">
-                        <div className="font-bold text-[#032b5f] mb-3 text-base md:text-lg flex items-start">
-                          <ChevronRight className="w-5 h-5 text-[#B08D2F] mr-2 shrink-0 mt-0.5" />
-                          {section.name}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-3 md:ml-7">
-                          <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-md text-xs md:text-sm font-bold border border-amber-200">
-                            ⏳ Durée : {section.duration}
-                          </span>
-                          <span className="bg-violet-100 text-[#7C3AED] px-3 py-1 rounded-md text-xs md:text-sm font-bold border border-violet-200">
-                            📅 {section.days}
-                          </span>
-                          <span className="text-gray-500 text-xs md:text-sm font-medium bg-gray-50 px-3 py-1 rounded-md border border-gray-200">
-                            ⚙️ Org. : {section.organization}
-                          </span>
-                        </div>
-                      </li>
-                    )
+                <h4 className="font-bold text-[#032b5f] mb-3 text-lg font-serif">Le Rôle</h4>
+                <p className="text-gray-700 leading-relaxed text-justify mb-6">{ROLE_DETAILS[metier.id].role}</p>
+                <h4 className="font-bold text-[#032b5f] mb-4 text-lg font-serif">Ce que vous ferez concrètement chaque jour</h4>
+                <ul className="space-y-3">
+                  {ROLE_DETAILS[metier.id].fonctions.map((fonction, i) => (
+                    <li key={i} className="flex items-start bg-white p-4 rounded-xl shadow-sm border border-violet-100">
+                      <ChevronRight className="w-5 h-5 text-[#7C3AED] mr-3 shrink-0 mt-0.5" />
+                      <span className="text-gray-700 font-medium text-justify">{fonction}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
-            <p className="text-gray-700 text-lg leading-relaxed">
-              En intégrant cette formation spécialisée chez VOOMNET FORMATION, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe pour être immédiatement opérationnel(le).
+            <p className="text-gray-700 text-lg leading-relaxed text-justify">
+              En intégrant cette formation spécialisée chez VOOMNET FORMATION, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe, avec un objectif clair : être immédiatement opérationnel(le) dès la sortie de la formation.
             </p>
           </section>
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Les compétences que vous allez développer
+              </h2>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {METIER_EXTRA[metier.id].competences.map((competence, i) => (
+                  <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
+                    <Sparkles className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium text-justify">{competence}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="bg-[#032b5f] text-white p-8 md:p-10 rounded-2xl shadow-xl relative overflow-hidden">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
@@ -1557,11 +1988,40 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               ].map((avantage, idx) => (
                 <li key={idx} className="flex items-start">
                   <CheckCircle2 className="w-6 h-6 text-[#C9A44C] mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-100 text-lg">{avantage}</span>
+                  <span className="text-gray-100 text-lg text-justify">{avantage}</span>
                 </li>
               ))}
             </ul>
           </section>
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <Users className="w-7 h-7 text-[#7C3AED] mr-3" />
+                À qui s'adresse cette formation ?
+              </h2>
+              <p className="text-gray-700 text-lg leading-relaxed text-justify">
+                {METIER_EXTRA[metier.id].publicVise}
+              </p>
+            </section>
+          )}
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <Globe2 className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Vos perspectives après la formation
+              </h2>
+              <ul className="space-y-3">
+                {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
+                  <li key={i} className="flex items-start">
+                    <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 text-lg text-justify">{perspective}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         <div className="lg:col-span-1">
@@ -1585,6 +2045,18 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                   <div className="text-sm font-bold text-[#032b5f]">Public cible</div>
                   <div className="text-gray-600 text-sm">Étudiants, Professionnels, Demandeurs d'emploi</div>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-6 border-t border-gray-100">
+              <div className="text-sm font-bold text-[#032b5f] mb-3">Modalités de paiement</div>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="w-9 h-9 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] font-black text-sm flex items-center justify-center shrink-0">70%</span>
+                <span className="text-gray-600 text-sm">avant le début de la formation</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-[#C9A44C]/15 text-[#032b5f] font-black text-sm flex items-center justify-center shrink-0">30%</span>
+                <span className="text-gray-600 text-sm">avant le début du stage</span>
               </div>
             </div>
 
@@ -1625,10 +2097,10 @@ const About = ({ setCurrentPage }) => (
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Notre Vision & Mission</h2>
-          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+          <p className="text-gray-600 text-lg leading-relaxed text-justify mb-6">
             Chez <strong>VOOMNET FORMATION</strong>, notre mission est de structurer et d'élever les standards de l'insertion professionnelle dans le secteur de l'Hôtellerie et de la Restauration en Afrique et à l'international.
           </p>
-          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+          <p className="text-gray-600 text-lg leading-relaxed text-justify mb-6">
             Nous croyons fermement que la théorie rigoureuse doit s'accompagner d'une pratique de terrain irréprochable au sein des plus grands établissements.
           </p>
           <div className="flex items-center gap-4 text-[#032b5f] font-bold">
@@ -1947,345 +2419,6 @@ const MeilleuresEcoles = ({ setCurrentPage }) => {
       </div>
 
       <RelatedLinks title="Besoin d'aller plus loin ?" setCurrentPage={setCurrentPage} links={CORE_LINKS} />
-    </div>
-  );
-};
-
-const PLACEMENT_METIERS = [
-  {
-    icon: <BedDouble className="w-6 h-6" />,
-    title: 'Hôtellerie & Hébergement',
-    subtitle: "L'art de recevoir",
-    postes: ['Réceptionniste (Jour / Audit de Nuit)', 'Concierge', "Gouvernant(e) d'étage / Manager d'hébergement", 'Femme / Valet de chambre'],
-  },
-  {
-    icon: <GlassWater className="w-6 h-6" />,
-    title: 'Restauration & Service',
-    subtitle: "L'élégance en salle",
-    postes: ["Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid (Mixologues)'],
-  },
-  {
-    icon: <ChefHat className="w-6 h-6" />,
-    title: 'Cuisine & Gastronomie',
-    subtitle: 'La maîtrise des saveurs',
-    postes: ['Chef cuisinier', 'Chef de partie', 'Commis de cuisine', 'Pâtissier'],
-  },
-  {
-    icon: <Sparkles className="w-6 h-6" />,
-    title: 'Événements & Cérémonies',
-      subtitle: 'Les Extras Voomnet Formation',
-    postes: ['Personnel extra haute qualification', 'Maître d\u2019hôtel & Serveurs événementiels', 'Hôtes(ses) d\u2019accueil VIP', 'Barman événementiel', 'Renfort cuisine (Traiteur, cocktail, buffet)'],
-  },
-];
-
-const PLACEMENT_ETAPES = [
-  { title: 'Exprimez votre vision', desc: "Contactez-nous (poste, ville, exigences particulières). C'est le point de départ de notre mission." },
-    { title: "Découvrez l'excellence", desc: 'Voomnet Formation vous présente une sélection affinée de candidats déjà évalués sur leurs compétences clés.' },
-  { title: 'Faites votre choix', desc: 'Vous rencontrez les profils, vous décidez. Nous nous occupons du reste.' },
-];
-
-const PLACEMENT_FAQS = [
-  { question: 'Qui est Voomnet Formation ?', answer: "Nous sommes la référence en Côte d'Ivoire pour la formation et le placement de personnel hautement qualifié, dédié exclusivement aux métiers de l'hôtellerie, de la restauration et de l'événementiel." },
-  { question: "Voomnet Formation intervient-il en dehors d'Abidjan ?", answer: "Absolument. Notre force est notre présence nationale. Nous plaçons du personnel partout en Côte d'Ivoire, là où se trouve l'activité touristique." },
-  { question: 'Quels métiers Voomnet Formation peut-il pourvoir ?', answer: "De la direction de l'hébergement aux brigades de cuisine, en passant par le service en salle haut de gamme. Si c'est un métier de l'hôtellerie-restauration, nous avons les talents." },
-  { question: 'Gérez-vous le personnel pour des événements ponctuels (les extras) ?', answer: "Oui, c'est l'une de nos grandes forces ! Nous fournissons des brigades complètes ou des renforts ciblés pour des cérémonies exceptionnelles (mariages, séminaires, galas)." },
-    { question: 'Comment recruter notre futur talent via Voomnet Formation ?', answer: "C'est très simple : contactez-nous avec vos critères. Nous activons notre réseau et vous présentons des candidats présélectionnés pour vos entretiens." },
-];
-
-const PLACEMENT_POSTES = [
-  'Réceptionniste', "Gouvernante / Gouvernant d'étage", 'Femme de chambre / Valet de chambre', 'Concierge', 'Réceptionniste de nuit', "Manager / Superviseur d'hébergement",
-  "Maître d'hôtel", 'Chef de rang', 'Serveur / Serveuse', 'Barman / Barmaid',
-  'Chef cuisinier', 'Chef de partie', 'Commis de cuisine', 'Pâtissier',
-  "Hôtesse d'accueil", 'Personnel extra événementiel', 'Autre (préciser dans le message)',
-];
-
-const PlacementPersonnel = ({ setCurrentPage }) => {
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState(null);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-    const get = (k) => String(fd.get(k) ?? '').trim();
-
-    const payload = {
-      nom_complet: get('nom_complet').slice(0, 150),
-      telephone: get('telephone').slice(0, 30),
-      email: get('email').slice(0, 255) || null,
-      ville: get('ville').slice(0, 120),
-      poste_recherche: get('poste_recherche'),
-      experience: get('experience') || null,
-      disponibilite: get('disponibilite') || null,
-      langues: get('langues').slice(0, 150) || null,
-      message: get('message').slice(0, 1000) || null,
-    };
-
-    if (!payload.nom_complet || !payload.telephone || !payload.ville || !payload.poste_recherche) {
-      setFeedback({ type: 'error', text: 'Merci de remplir tous les champs obligatoires.' });
-      return;
-    }
-
-    setSubmitting(true);
-    setFeedback(null);
-
-    try {
-      const res = await fetch('https://formspree.io/f/contact@voomnetformation.ci', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Candidature placement — ${payload.nom_complet} (${payload.poste_recherche})`,
-          ...payload,
-        }),
-      });
-      setSubmitting(false);
-      if (!res.ok) throw new Error('send failed');
-      form.reset();
-      setFeedback({ type: 'success', text: 'Votre candidature a bien été envoyée. Notre équipe vous contactera dès qu\u2019une opportunité correspond à votre profil.' });
-    } catch (err) {
-      console.log('[v0] Placement form submit failed:', err);
-      setSubmitting(false);
-      setFeedback({ type: 'error', text: "L'envoi a échoué. Merci de réessayer ou de nous contacter par WhatsApp." });
-    }
-  };
-
-  const inputClass = 'w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none transition-all text-[#032b5f]';
-
-  return (
-    <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <span className="inline-flex items-center gap-2 bg-white/10 border border-[#C9A44C]/40 text-[#C9A44C] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5">
-          <Briefcase className="w-4 h-4" /> Placement de personnel
-        </span>
-        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
-          Placement de personnel qualifié en hôtellerie, restauration &amp; événements
-        </h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          Abidjan &amp; toute la Côte d'Ivoire — Dotez votre établissement des meilleurs talents, formés, opérationnels et prêts à faire la différence.
-        </p>
-        <div className="mt-8">
-          <button
-            onClick={() => setCurrentPage('contact')}
-            className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-7 py-3.5 rounded-xl font-bold hover:bg-white transition-colors"
-          >
-            <CalendarDays className="w-4 h-4" />
-            Vérifier les disponibilités
-          </button>
-        </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 mb-14 shadow-sm space-y-4">
-          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-            Avez-vous déjà manqué de personnel qualifié lors d'un pic d'activité ? Vous savez à quel point un recrutement précipité peut impacter l'expérience de vos clients.
-          </p>
-          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-            <span className="font-semibold text-[#032b5f]">Voomnet Formation n'est pas qu'un simple cabinet de placement.</span> Nous sommes votre partenaire stratégique pour garantir l'excellence de votre service. Nous mettons à disposition des hôtels, restaurants, traiteurs et organisateurs d'événements, un personnel d'élite, rigoureusement formé à nos standards exigeants. Que ce soit pour un besoin permanent ou un renfort ponctuel lors d'une cérémonie prestigieuse, nous avons la perle rare, partout en Côte d'Ivoire.
-          </p>
-          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-            Ne laissez plus le hasard dicter la qualité de votre service. Découvrez pourquoi les leaders du secteur nous font confiance.
-          </p>
-        </div>
-
-        <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8 text-balance" style={{ fontFamily: "'Butler', serif" }}>Pourquoi Voomnet Formation est le choix évident pour votre établissement ?</h2>
-          <div className="grid md:grid-cols-2 gap-5">
-            {[
-              { t: 'Des Talents "Prêts à l\'Emploi"', d: "Fini les longues périodes de formation en interne ! Nos candidats sont issus de nos propres programmes professionnels. Ils maîtrisent les codes, les gestes et l'exigence de l'hôtellerie-restauration avant même leur premier jour chez vous." },
-              { t: 'Une Réactivité Nationale', d: "Une urgence à Assinie ? Un besoin structurel à Yamoussoukro ou un événement au Plateau ? Notre réseau couvre l'intégralité du territoire ivoirien. Nous sommes là où vous avez besoin de nous." },
-              { t: "L'Expertise à 360°", d: "De l'accueil chaleureux d'un réceptionniste à la précision d'un chef de partie, en passant par l'efficacité discrète d'une gouvernante, nous couvrons absolument tous les métiers de votre secteur." },
-              { t: 'Un Partenaire Unique, Zéro Tracas', d: "Libérez-vous des contraintes chronophages du recrutement. Un seul interlocuteur Voomnet Formation comprend votre besoin, filtre les profils et vous présente uniquement l'excellence." },
-            ].map((item) => (
-              <div key={item.t} className="flex items-start gap-3 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                <CheckCircle2 className="w-6 h-6 text-[#7C3AED] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-[#032b5f] mb-1">{item.t}</p>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>L'Arsenal de Talents Voomnet Formation</h2>
-          <p className="text-gray-600 mb-8 leading-relaxed">Prêts à être déployés. Vous ne trouvez pas le profil exact ci-dessous ? Contactez-nous, notre vivier est vaste et constamment mis à jour !</p>
-          <div className="grid md:grid-cols-2 gap-6">
-            {PLACEMENT_METIERS.map((cat) => (
-              <div key={cat.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center shrink-0">{cat.icon}</span>
-                  <div>
-                    <h3 className="text-lg font-extrabold text-[#032b5f] leading-tight" style={{ fontFamily: "'Butler', serif" }}>{cat.title}</h3>
-                    <p className="text-xs font-semibold text-[#C9A44C] uppercase tracking-wide">{cat.subtitle}</p>
-                  </div>
-                </div>
-                <ul className="space-y-2">
-                  {cat.postes.map((poste) => (
-                    <li key={poste} className="flex items-start gap-2 text-sm text-gray-600">
-                      <ChevronRight className="w-4 h-4 text-[#C9A44C] shrink-0 mt-0.5" />
-                      {poste}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-gray-500 leading-relaxed mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <span className="font-semibold text-[#032b5f]">Événements &amp; Cérémonies :</span> mariages, galas, séminaires, inaugurations... Sécurisez la réussite de vos événements avec notre « Task Force » dédiée, en brigades complètes ou en renforts ciblés.
-          </p>
-        </div>
-
-        <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Comment fonctionne le placement</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {PLACEMENT_ETAPES.map((etape, i) => (
-              <div key={etape.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-                <span className="w-10 h-10 rounded-full bg-[#032b5f] text-[#C9A44C] flex items-center justify-center font-bold mb-4">{i + 1}</span>
-                <p className="font-bold text-[#032b5f] mb-2">{etape.title}</p>
-                <p className="text-sm text-gray-600 leading-relaxed">{etape.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-16 bg-[#032b5f] text-white rounded-2xl p-8">
-          <div className="flex items-center gap-3 mb-4">
-            <MapPin className="w-6 h-6 text-[#C9A44C]" />
-            <h2 className="text-xl md:text-2xl font-extrabold" style={{ fontFamily: "'Butler', serif" }}>Zones couvertes</h2>
-          </div>
-          <p className="text-gray-200 leading-relaxed">
-            Voomnet Formation intervient à Abidjan (Cocody, Plateau, Marcory, Zone 4, Riviera...) et partout en Côte d'Ivoire : Grand-Bassam, Assinie, Yamoussoukro, Bouaké, San-Pédro et l'ensemble des zones à forte activité hôtelière et touristique.
-          </p>
-        </div>
-
-        <div className="mb-16 rounded-2xl p-8 md:p-10 bg-gradient-to-br from-[#7C3AED] to-[#032b5f] text-white text-center">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-balance" style={{ fontFamily: "'Butler', serif" }}>
-            Ne laissez pas passer les meilleurs talents !
-          </h2>
-          <p className="text-gray-200 mb-6 max-w-2xl mx-auto leading-relaxed">
-            La haute saison approche ? Un événement crucial se prépare ? Les meilleurs profils sont très sollicités. Demandez-nous dès maintenant si le profil dont vous rêvez est disponible !
-          </p>
-          <button
-            onClick={() => setCurrentPage('contact')}
-            className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-7 py-3.5 rounded-xl font-bold hover:bg-white transition-colors"
-          >
-            <CalendarDays className="w-4 h-4" />
-            Vérifier les disponibilités
-          </button>
-        </div>
-
-        {/* Formulaire candidat (chercheurs d'emploi) */}
-        <div id="candidature" className="bg-white border-2 border-[#C9A44C]/30 rounded-2xl p-6 md:p-10 shadow-lg mb-16">
-          <div className="flex items-center gap-3 mb-2">
-            <UtensilsCrossed className="w-7 h-7 text-[#7C3AED]" />
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Vous êtes un Talent de l'Hôtellerie-Restauration ?</h2>
-          </div>
-          <p className="text-gray-600 mb-8 leading-relaxed">
-                            Propulsez votre carrière avec Voomnet Formation ! Vous avez le sens du service et l'exigence du travail bien fait ? Déposez votre profil dans notre vivier d'excellence. Nous vous contacterons dès qu'une opportunité à la hauteur de vos ambitions se présente, partout en Côte d'Ivoire.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid md:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="nom_complet" className="block text-sm font-bold text-[#032b5f] mb-1.5">Nom & prénoms <span className="text-[#7C3AED]">*</span></label>
-                <input id="nom_complet" name="nom_complet" type="text" required maxLength={150} className={inputClass} placeholder="Ex. Koffi Aya Marie" />
-              </div>
-              <div>
-                <label htmlFor="telephone" className="block text-sm font-bold text-[#032b5f] mb-1.5">Téléphone / WhatsApp <span className="text-[#7C3AED]">*</span></label>
-                <input id="telephone" name="telephone" type="tel" required maxLength={30} className={inputClass} placeholder="+225 ..." />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-bold text-[#032b5f] mb-1.5">Email</label>
-                <input id="email" name="email" type="email" maxLength={255} className={inputClass} placeholder="votre@email.com" />
-              </div>
-              <div>
-                <label htmlFor="ville" className="block text-sm font-bold text-[#032b5f] mb-1.5">Ville / zone <span className="text-[#7C3AED]">*</span></label>
-                <input id="ville" name="ville" type="text" required maxLength={120} className={inputClass} placeholder="Ex. Abidjan, Cocody" />
-              </div>
-              <div>
-                <label htmlFor="poste_recherche" className="block text-sm font-bold text-[#032b5f] mb-1.5">Poste recherché <span className="text-[#7C3AED]">*</span></label>
-                <select id="poste_recherche" name="poste_recherche" required defaultValue="" className={inputClass}>
-                  <option value="" disabled>Sélectionnez un poste</option>
-                  {PLACEMENT_POSTES.map((p) => <option key={p} value={p}>{p}</option>)}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="experience" className="block text-sm font-bold text-[#032b5f] mb-1.5">Expérience</label>
-                <select id="experience" name="experience" defaultValue="" className={inputClass}>
-                  <option value="">Sélectionnez</option>
-                  <option value="Débutant">Débutant</option>
-                  <option value="Moins de 1 an">Moins de 1 an</option>
-                  <option value="1 à 3 ans">1 à 3 ans</option>
-                  <option value="3 à 5 ans">3 à 5 ans</option>
-                  <option value="Plus de 5 ans">Plus de 5 ans</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="disponibilite" className="block text-sm font-bold text-[#032b5f] mb-1.5">Disponibilité</label>
-                <select id="disponibilite" name="disponibilite" defaultValue="" className={inputClass}>
-                  <option value="">Sélectionnez</option>
-                  <option value="Immédiate">Immédiate</option>
-                  <option value="Sous 1 semaine">Sous 1 semaine</option>
-                  <option value="Sous 1 mois">Sous 1 mois</option>
-                  <option value="Événementiel ponctuel">Événementiel ponctuel</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="langues" className="block text-sm font-bold text-[#032b5f] mb-1.5">Langues parlées</label>
-                <input id="langues" name="langues" type="text" maxLength={150} className={inputClass} placeholder="Ex. Français, Anglais" />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-bold text-[#032b5f] mb-1.5">Présentation / message</label>
-              <textarea id="message" name="message" rows={4} maxLength={1000} className={inputClass} placeholder="Parlez-nous de votre parcours et de vos disponibilités..." />
-            </div>
-
-            {feedback && (
-              <div className={`rounded-xl px-4 py-3 text-sm font-medium ${feedback.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
-                {feedback.text}
-              </div>
-            )}
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 bg-[#032b5f] text-white px-8 py-3.5 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors disabled:opacity-60 w-full sm:w-auto"
-              >
-                <Send className="w-4 h-4" />
-                {submitting ? 'Envoi en cours...' : 'Envoyer ma candidature'}
-              </button>
-              <a
-                href="https://wa.me/2250501690202"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#128C7E] px-6 py-3.5 rounded-xl font-bold hover:bg-[#25D366]/10 transition-colors w-full sm:w-auto"
-              >
-                <WhatsAppIcon className="w-5 h-5" /> Postuler via WhatsApp
-              </a>
-            </div>
-          </form>
-        </div>
-
-        <div className="mb-4">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>Questions fréquentes</h2>
-          <div className="space-y-4">
-            {PLACEMENT_FAQS.map((faq) => (
-              <div key={faq.question} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <p className="font-bold text-[#032b5f] text-base md:text-lg mb-2 flex items-start gap-3">
-                  <HelpCircle className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" />
-                  {faq.question}
-                </p>
-                <p className="text-gray-600 leading-relaxed pl-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <RelatedLinks title="Explorer aussi" setCurrentPage={setCurrentPage} links={CORE_LINKS} />
     </div>
   );
 };
@@ -2905,7 +3038,6 @@ function SiteContent() {
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
       case 'guide-ecoles': return <MeilleuresEcoles setCurrentPage={setCurrentPage} />;
-      case 'placement': return <PlacementPersonnel setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
   };
@@ -2929,7 +3061,7 @@ function SiteContent() {
         setIsMenuOpen={setIsMenuOpen}
       />
       
-      <main className="flex-grow pt-[104px] lg:pt-[120px]">
+      <main className="flex-grow pt-[116px] lg:pt-[136px]">
         {renderPage()}
       </main>
       
