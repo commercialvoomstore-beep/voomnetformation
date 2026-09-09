@@ -515,6 +515,279 @@ const ROLE_DETAILS = {
   'directeur-hotel': DIRECTEUR_HOTEL_ROLE,
 };
 
+/**
+ * Contenu enrichi affiché sur chaque page métier : compétences développées,
+ * public visé et perspectives de carrière, indexé par id (avec alias).
+ */
+const GOUVERNANTE_EXTRA = {
+  competences: [
+    "Leadership et gestion d'équipe — encadrer, motiver et évaluer le personnel d'étage",
+    "Organisation et planification — anticiper les besoins et optimiser les ressources humaines",
+    "Gestion budgétaire — piloter des stocks et un budget housekeeping",
+    "Rigueur et sens du détail — appliquer des standards de qualité exigeants et constants",
+    "Communication et diplomatie — interagir avec la direction, la réception et une clientèle exigeante",
+    "Culture de l'hôtellerie de luxe — maîtriser les codes et standards internationaux du secteur",
+  ],
+  publicVise: "Ce parcours s'adresse aux professionnels de l'hôtellerie (valets, femmes de chambre, réceptionnistes) souhaitant évoluer vers l'encadrement, aux personnes en reconversion attirées par un secteur en croissance constante, ainsi qu'aux jeunes diplômés visant un métier de management opérationnel à forte employabilité. Sens de l'organisation, exigence, leadership naturel et goût prononcé pour le service et le détail sont les qualités recherchées.",
+  perspectives: [
+    "Gouvernante Générale dans des hôtels 4 et 5 étoiles, resorts et établissements de luxe",
+    "Évolution vers des postes de Direction Hébergement",
+    "Opportunités dans les chaînes hôtelières internationales présentes en Afrique",
+    "Un métier recherché : les établissements haut de gamme peinent à trouver des profils formés aux standards internationaux",
+  ],
+};
+const VALET_EXTRA = {
+  competences: [
+    "Techniques professionnelles de nettoyage et de remise en état des chambres",
+    "Sens du détail et exigence constante sur la présentation des suites",
+    "Organisation du temps et gestion des priorités sur un secteur de chambres",
+    "Discrétion et respect de l'intimité des clients",
+    "Application rigoureuse des normes d'hygiène et de sécurité",
+  ],
+  publicVise: "Cette formation s'adresse à toute personne souhaitant intégrer rapidement le secteur de l'hébergement hôtelier : débutants motivés, personnes en reconversion ou professionnels souhaitant structurer leur pratique. Minutie, discrétion, endurance physique et goût du travail bien fait sont les qualités attendues.",
+  perspectives: [
+    "Valet ou Femme de chambre dans des hôtels 4 et 5 étoiles",
+    "Évolution vers les postes de Chef d'Étage ou Gouvernante Générale",
+    "Intégration dans des resorts, palaces et résidences de standing",
+    "Un premier métier stable et recherché partout en Côte d'Ivoire",
+  ],
+};
+const EQUIPIER_ETAGE_EXTRA = {
+  competences: [
+    "Maîtrise des protocoles de désinfection et d'hygiène sanitaire",
+    "Utilisation sécurisée des équipements et produits professionnels",
+    "Organisation méthodique de grands espaces à forte fréquentation",
+    "Vigilance et réactivité face aux incidents et besoins de maintenance",
+    "Respect strict des consignes de sécurité au travail",
+  ],
+  publicVise: "Ce métier convient aux personnes rigoureuses, endurantes et soucieuses de l'hygiène publique, qu'elles débutent dans le secteur ou souhaitent s'y réorienter. Aucune expérience préalable n'est exigée : seuls le sérieux et la motivation comptent.",
+  perspectives: [
+    "Équipier d'étage ou Agent sanitaire en hôtellerie, résidences ou grands complexes",
+    "Évolution vers les postes de Valet / Femme de chambre puis Chef d'Étage",
+    "Débouchés dans les grands établissements et complexes touristiques",
+    "Une porte d'entrée solide vers l'ensemble des métiers de l'hébergement",
+  ],
+};
+const CHEF_ETAGE_EXTRA = {
+  competences: [
+    "Encadrement et coordination d'équipes pluridisciplinaires",
+    "Contrôle qualité rigoureux et exigence de standing constante",
+    "Gestion des stocks, du linge et des approvisionnements",
+    "Traitement diplomate des réclamations clients",
+    "Reporting structuré auprès de la direction hébergement",
+  ],
+  publicVise: "Cette formation s'adresse aux professionnels de l'étage souhaitant accéder à un premier poste d'encadrement, ainsi qu'aux profils organisés et rigoureux en reconversion vers le management hôtelier opérationnel.",
+  perspectives: [
+    "Chef d'Étage dans des hôtels 4 et 5 étoiles",
+    "Évolution vers Gouvernante Générale puis Direction Hébergement",
+    "Postes à responsabilité dans les chaînes hôtelières internationales",
+    "Un tremplin naturel vers le management de l'hébergement",
+  ],
+};
+const SERVEUR_EXTRA = {
+  competences: [
+    "Techniques du service à table selon les règles de l'art",
+    "Sens de l'accueil et anticipation des besoins des clients",
+    "Gestion de la caisse, de la facturation et des encaissements",
+    "Communication et gestion élégante des réclamations",
+    "Culture du service 5 étoiles et esprit d'équipe en salle",
+  ],
+  publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
+  perspectives: [
+    "Serveur ou Hôtesse d'accueil dans la restauration haut de gamme",
+    "Évolution vers Chef de rang puis Maître d'hôtel",
+    "Intégration dans les hôtels, restaurants gastronomiques et palaces",
+    "Un métier ouvrant sur de nombreuses opportunités à l'international",
+  ],
+};
+const MAITRE_HOTEL_EXTRA = {
+  competences: [
+    "Management d'équipe et animation des briefings de service",
+    "Organisation du plan de salle et des réservations",
+    "Diplomatie et gestion des situations délicates avec la clientèle VIP",
+    "Exigence sur les standards de service et le contrôle qualité",
+    "Vision globale de l'expérience client en salle",
+  ],
+  publicVise: "Cette formation s'adresse aux serveurs expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils dotés d'un leadership naturel et d'un goût affirmé pour le service haut de gamme et le relationnel client.",
+  perspectives: [
+    "Maître d'Hôtel dans des restaurants gastronomiques et hôtels de luxe",
+    "Évolution vers Chef de Service ou Directeur de Restauration",
+    "Opportunités dans les palaces et grandes chaînes internationales",
+    "Un poste clé, très recherché dans la restauration haut de gamme",
+  ],
+};
+const COMMIS_CUISINE_EXTRA = {
+  competences: [
+    "Hygiène alimentaire et application stricte de la méthode HACCP",
+    "Techniques de découpe, cuissons et préparations de base",
+    "Rapidité d'exécution et résistance au rythme intense du service",
+    "Rigueur dans la mise en place et le rangement du poste",
+    "Esprit d'équipe et respect de la hiérarchie de brigade",
+  ],
+  publicVise: "Ce métier s'adresse aux passionnés de cuisine, débutants ou en reconversion, prêts à s'investir dans un parcours exigeant. Rigueur, rapidité, résistance physique et goût du travail en brigade sont indispensables.",
+  perspectives: [
+    "Commis de cuisine dans des restaurants, hôtels et palaces",
+    "Évolution vers Chef de partie puis Chef de cuisine",
+    "Intégration dans les brigades de la haute gastronomie africaine et internationale",
+    "Un tremplin vers une carrière culinaire durable et reconnue",
+  ],
+};
+const BAR_MIXOLOGY_EXTRA = {
+  competences: [
+    "Techniques de préparation des cocktails et des boissons chaudes/froides",
+    "Créativité et élaboration de cartes de cocktails signature",
+    "Application des règles du service responsable de l'alcool",
+    "Gestion des stocks, approvisionnements et caisse du bar",
+    "Sens du relationnel et fidélisation de la clientèle",
+  ],
+  publicVise: "Cette formation s'adresse aux personnes créatives, sociables et rigoureuses souhaitant exercer un métier technique et valorisant au contact direct de la clientèle, dans les bars d'hôtels, restaurants ou établissements de nuit.",
+  perspectives: [
+    "Barman ou spécialiste en Mixologie dans hôtels, bars et restaurants",
+    "Évolution vers Responsable Bar ou Chef Barman",
+    "Participation à des compétitions de mixologie et réseaux professionnels",
+    "Un métier créatif en forte demande dans l'hôtellerie de loisirs",
+  ],
+};
+const RESPONSABLE_BAR_EXTRA = {
+  competences: [
+    "Management d'équipe et planification des services",
+    "Création de cartes et pilotage de l'offre boissons",
+    "Gestion commerciale, marges et maîtrise des coûts",
+    "Développement des ventes et fidélisation de la clientèle",
+    "Supervision de la qualité de service et de l'ambiance du lieu",
+  ],
+  publicVise: "Ce parcours s'adresse aux professionnels du bar ou de la restauration souhaitant évoluer vers un poste de management, ainsi qu'aux profils entrepreneuriaux intéressés par la gestion commerciale d'un espace bar.",
+  perspectives: [
+    "Responsable Bar dans des hôtels, restaurants et établissements de nuit",
+    "Évolution vers la Direction de la Restauration ou l'ouverture d'un établissement",
+    "Opportunités dans les chaînes hôtelières et groupes de restauration",
+    "Un poste stratégique à la croisée du management et de la créativité",
+  ],
+};
+const RECEPTIONNISTE_EXTRA = {
+  competences: [
+    "Maîtrise des logiciels hôteliers (PMS) et des procédures de check-in/check-out",
+    "Gestion multicanal des réservations et de la facturation",
+    "Accueil international et communication en plusieurs langues",
+    "Coordination avec les autres services de l'hôtel",
+    "Gestion sereine des demandes spéciales et des imprévus",
+  ],
+  publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser.",
+  perspectives: [
+    "Réceptionniste dans des hôtels, resorts et établissements de standing",
+    "Évolution vers Chef de Réception puis Direction Hébergement",
+    "Opportunités dans les chaînes hôtelières internationales",
+    "Un métier polyvalent, porte d'entrée vers de nombreuses carrières hôtelières",
+  ],
+};
+const AUDIT_NUIT_EXTRA = {
+  competences: [
+    "Clôture comptable et contrôle rigoureux des transactions",
+    "Vigilance et gestion des situations d'urgence nocturnes",
+    "Rédaction de rapports de nuit clairs et complets",
+    "Autonomie et sang-froid dans la prise de décision",
+    "Sens des responsabilités et de la sécurité",
+  ],
+  publicVise: "Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
+  perspectives: [
+    "Agent d'Audit de Nuit dans des hôtels de toutes catégories",
+    "Évolution vers Réceptionniste senior puis Chef de Réception",
+    "Opportunités dans les établissements ouverts 24h/24",
+    "Un métier recherché pour sa fiabilité et son autonomie",
+  ],
+};
+const CONCIERGE_EXTRA = {
+  competences: [
+    "Constitution et entretien d'un réseau de partenaires de qualité",
+    "Anticipation des besoins d'une clientèle exigeante",
+    "Créativité dans la personnalisation des services proposés",
+    "Réactivité et gestion élégante des imprévus",
+    "Excellente culture générale et connaissance de la destination",
+  ],
+  publicVise: "Ce métier s'adresse aux personnes curieuses, cultivées et sociables, disposant d'un excellent sens du service et d'un vaste réseau relationnel, ou souhaitant le développer activement.",
+  perspectives: [
+    "Concierge dans des hôtels de luxe, palaces et résidences haut de gamme",
+    "Évolution vers Responsable Client ou Chef Concierge",
+    "Intégration aux réseaux internationaux de conciergerie",
+    "Un métier prestigieux au cœur de l'expérience client",
+  ],
+};
+const CHEF_RECEPTION_EXTRA = {
+  competences: [
+    "Leadership et management de l'équipe d'accueil",
+    "Maîtrise avancée des PMS et du revenue management",
+    "Gestion des situations complexes et des réclamations",
+    "Coordination inter-services et vision globale de l'hôtel",
+    "Sens de l'organisation et de la performance commerciale",
+  ],
+  publicVise: "Cette formation s'adresse aux réceptionnistes expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils organisés et orientés résultats désireux de piloter un service accueil.",
+  perspectives: [
+    "Chef de Réception dans des hôtels 4 et 5 étoiles",
+    "Évolution vers Direction Hébergement puis Direction d'Hôtel",
+    "Opportunités dans les chaînes hôtelières internationales",
+    "Un poste stratégique à la jonction du commercial et de l'opérationnel",
+  ],
+};
+const ANGLAIS_EXTRA = {
+  competences: [
+    "Communication fluide à l'oral et à l'écrit en anglais professionnel",
+    "Vocabulaire spécialisé de l'hôtellerie, de la restauration et du tourisme",
+    "Rédaction de courriels et documents professionnels en anglais",
+    "Gestion de situations réelles avec une clientèle anglophone",
+    "Confiance et aisance face à des interlocuteurs internationaux",
+  ],
+  publicVise: "Ce programme s'adresse à tous les professionnels et futurs professionnels de l'hôtellerie, quel que soit leur niveau de départ, souhaitant évoluer avec aisance face à une clientèle internationale.",
+  perspectives: [
+    "Meilleure employabilité dans tous les métiers de l'hôtellerie",
+    "Accès facilité aux établissements internationaux et de luxe",
+    "Préparation aux certifications d'anglais professionnel reconnues",
+    "Un atout décisif pour évoluer vers des postes à responsabilité",
+  ],
+};
+const DIRECTEUR_HOTEL_EXTRA = {
+  competences: [
+    "Pilotage stratégique, financier et commercial d'un établissement",
+    "Leadership et management d'équipes multidisciplinaires",
+    "Maîtrise du revenue management et de la rentabilité",
+    "Vision globale de la qualité de service et de l'image de marque",
+    "Représentation de l'établissement auprès des partenaires et investisseurs",
+  ],
+  publicVise: "Cette formation de haut niveau s'adresse aux cadres expérimentés de l'hôtellerie souhaitant accéder à la direction générale, ainsi qu'aux profils à fort potentiel de leadership visant une carrière de dirigeant.",
+  perspectives: [
+    "Directeur ou Directrice d'hôtels 4 et 5 étoiles, resorts et palaces",
+    "Postes de direction au sein de groupes hôteliers internationaux",
+    "Évolution vers des fonctions de direction régionale ou de groupe",
+    "Un sommet de carrière accessible aux profils les plus déterminés",
+  ],
+};
+
+const METIER_EXTRA = {
+  gouvernante: GOUVERNANTE_EXTRA,
+  'gouvernant-generale': GOUVERNANTE_EXTRA,
+  'valet-femme-chambre': VALET_EXTRA,
+  'femme-de-chambre-valet': VALET_EXTRA,
+  'equipier-etage': EQUIPIER_ETAGE_EXTRA,
+  'chef-detage': CHEF_ETAGE_EXTRA,
+  'serveur-hotesse': SERVEUR_EXTRA,
+  'serveur-hote-accueil': SERVEUR_EXTRA,
+  'maitre-hotel': MAITRE_HOTEL_EXTRA,
+  'maitre-dhotel-chef-service': MAITRE_HOTEL_EXTRA,
+  'commis-cuisine': COMMIS_CUISINE_EXTRA,
+  'commis-cuisine-metier': COMMIS_CUISINE_EXTRA,
+  'bar-mixology': BAR_MIXOLOGY_EXTRA,
+  'barman-mixologie': BAR_MIXOLOGY_EXTRA,
+  'responsable-bar-restaurant': RESPONSABLE_BAR_EXTRA,
+  receptionniste: RECEPTIONNISTE_EXTRA,
+  'receptionniste-metier': RECEPTIONNISTE_EXTRA,
+  'audit-nuit': AUDIT_NUIT_EXTRA,
+  'night-auditor': AUDIT_NUIT_EXTRA,
+  concierge: CONCIERGE_EXTRA,
+  'concierge-metier': CONCIERGE_EXTRA,
+  'chef-de-reception': CHEF_RECEPTION_EXTRA,
+  'anglais-tourisme-hotellerie': ANGLAIS_EXTRA,
+  'directeur-hotel': DIRECTEUR_HOTEL_EXTRA,
+};
+
 const HeroSlider = ({ setCurrentPage }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -611,7 +884,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center whitespace-nowrap uppercase text-[10px] lg:text-[11px] xl:text-[13px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.2em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center whitespace-nowrap uppercase text-[10px] lg:text-[11px] xl:text-[12px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#032b5f] after:scale-x-100'
         : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
@@ -647,9 +920,9 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-6">
           <div className="flex justify-between flex-nowrap h-[80px] lg:h-[96px]">
-            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-10 shrink-0" onClick={() => setCurrentPage('home')}>
+            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
@@ -668,8 +941,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center h-full min-w-0 flex-1 xl:flex-initial">
-             <div className="flex items-center gap-1 xl:gap-4 2xl:gap-7 h-full min-w-0 overflow-x-auto no-scrollbar">
+            <div className="hidden lg:flex items-center h-full min-w-0 flex-1">
+             <div className="flex items-center gap-1 xl:gap-2.5 2xl:gap-4 h-full min-w-0 overflow-x-auto overflow-y-visible no-scrollbar">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -774,11 +1047,11 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </button>
              </div>
 
-               <div className="flex items-center h-full ml-0.5 xl:ml-4 gap-0.5 xl:gap-3 pl-1 xl:pl-5 border-l border-[#032b5f]/10 shrink-0">
+               <div className="flex items-center h-full ml-0.5 xl:ml-3 gap-0.5 xl:gap-2 pl-1 xl:pl-4 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2 xl:px-7 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.16em] whitespace-nowrap"
+                   className="bg-[#032b5f] text-white px-2 xl:px-5 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.1em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
@@ -1576,7 +1849,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h1>
-        <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed">{pole.longDescription}</p>
+            <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed text-justify">{pole.longDescription}</p>
       </div>
     </div>
 
@@ -1659,30 +1932,47 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
           <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
             <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
               <BookOpen className="w-7 h-7 text-[#7C3AED] mr-3" />
-              Description du Métier & Objectifs
+              Le Métier : bien plus qu'un poste
             </h2>
-            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+            <p className="text-gray-700 text-lg leading-relaxed text-justify mb-6">
               {metier.longDesc}
             </p>
             {ROLE_DETAILS[metier.id] && (
               <div className="mb-6 bg-violet-50 p-6 rounded-xl border border-violet-100">
                 <h4 className="font-bold text-[#032b5f] mb-3 text-lg font-serif">Le Rôle</h4>
-                <p className="text-gray-700 leading-relaxed mb-6">{ROLE_DETAILS[metier.id].role}</p>
-                <h4 className="font-bold text-[#032b5f] mb-4 text-lg font-serif">Fonctions & Responsabilités</h4>
+                <p className="text-gray-700 leading-relaxed text-justify mb-6">{ROLE_DETAILS[metier.id].role}</p>
+                <h4 className="font-bold text-[#032b5f] mb-4 text-lg font-serif">Ce que vous ferez concrètement chaque jour</h4>
                 <ul className="space-y-3">
                   {ROLE_DETAILS[metier.id].fonctions.map((fonction, i) => (
                     <li key={i} className="flex items-start bg-white p-4 rounded-xl shadow-sm border border-violet-100">
                       <ChevronRight className="w-5 h-5 text-[#7C3AED] mr-3 shrink-0 mt-0.5" />
-                      <span className="text-gray-700 font-medium">{fonction}</span>
+                      <span className="text-gray-700 font-medium text-justify">{fonction}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-            <p className="text-gray-700 text-lg leading-relaxed">
-              En intégrant cette formation spécialisée chez VOOMNET FORMATION, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe pour être immédiatement opérationnel(le).
+            <p className="text-gray-700 text-lg leading-relaxed text-justify">
+              En intégrant cette formation spécialisée chez VOOMNET FORMATION, vous serez plongé(e) dans les standards réels de l'hôtellerie de luxe, avec un objectif clair : être immédiatement opérationnel(le) dès la sortie de la formation.
             </p>
           </section>
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Les compétences que vous allez développer
+              </h2>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {METIER_EXTRA[metier.id].competences.map((competence, i) => (
+                  <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
+                    <Sparkles className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium text-justify">{competence}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="bg-[#032b5f] text-white p-8 md:p-10 rounded-2xl shadow-xl relative overflow-hidden">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center" style={{ fontFamily: "'Butler', serif" }}>
@@ -1698,11 +1988,40 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               ].map((avantage, idx) => (
                 <li key={idx} className="flex items-start">
                   <CheckCircle2 className="w-6 h-6 text-[#C9A44C] mr-3 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-100 text-lg">{avantage}</span>
+                  <span className="text-gray-100 text-lg text-justify">{avantage}</span>
                 </li>
               ))}
             </ul>
           </section>
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <Users className="w-7 h-7 text-[#7C3AED] mr-3" />
+                À qui s'adresse cette formation ?
+              </h2>
+              <p className="text-gray-700 text-lg leading-relaxed text-justify">
+                {METIER_EXTRA[metier.id].publicVise}
+              </p>
+            </section>
+          )}
+
+          {METIER_EXTRA[metier.id] && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <Globe2 className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Vos perspectives après la formation
+              </h2>
+              <ul className="space-y-3">
+                {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
+                  <li key={i} className="flex items-start">
+                    <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 text-lg text-justify">{perspective}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         <div className="lg:col-span-1">
@@ -1778,10 +2097,10 @@ const About = ({ setCurrentPage }) => (
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Notre Vision & Mission</h2>
-          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+          <p className="text-gray-600 text-lg leading-relaxed text-justify mb-6">
             Chez <strong>VOOMNET FORMATION</strong>, notre mission est de structurer et d'élever les standards de l'insertion professionnelle dans le secteur de l'Hôtellerie et de la Restauration en Afrique et à l'international.
           </p>
-          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+          <p className="text-gray-600 text-lg leading-relaxed text-justify mb-6">
             Nous croyons fermement que la théorie rigoureuse doit s'accompagner d'une pratique de terrain irréprochable au sein des plus grands établissements.
           </p>
           <div className="flex items-center gap-4 text-[#032b5f] font-bold">
