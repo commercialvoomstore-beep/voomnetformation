@@ -1934,14 +1934,14 @@ const PLACEMENT_METIERS = [
   {
     icon: <Sparkles className="w-6 h-6" />,
     title: 'Événements & Cérémonies',
-    subtitle: 'Les Extras Voomnet',
+      subtitle: 'Les Extras Voomnet Formation',
     postes: ['Personnel extra haute qualification', 'Maître d\u2019hôtel & Serveurs événementiels', 'Hôtes(ses) d\u2019accueil VIP', 'Barman événementiel', 'Renfort cuisine (Traiteur, cocktail, buffet)'],
   },
 ];
 
 const PLACEMENT_ETAPES = [
   { title: 'Exprimez votre vision', desc: "Contactez-nous (poste, ville, exigences particulières). C'est le point de départ de notre mission." },
-  { title: "Découvrez l'excellence", desc: 'Voomnet vous présente une sélection affinée de candidats déjà évalués sur leurs compétences clés.' },
+    { title: "Découvrez l'excellence", desc: 'Voomnet Formation vous présente une sélection affinée de candidats déjà évalués sur leurs compétences clés.' },
   { title: 'Faites votre choix', desc: 'Vous rencontrez les profils, vous décidez. Nous nous occupons du reste.' },
 ];
 
@@ -1950,7 +1950,7 @@ const PLACEMENT_FAQS = [
   { question: "Voomnet Formation intervient-il en dehors d'Abidjan ?", answer: "Absolument. Notre force est notre présence nationale. Nous plaçons du personnel partout en Côte d'Ivoire, là où se trouve l'activité touristique." },
   { question: 'Quels métiers Voomnet Formation peut-il pourvoir ?', answer: "De la direction de l'hébergement aux brigades de cuisine, en passant par le service en salle haut de gamme. Si c'est un métier de l'hôtellerie-restauration, nous avons les talents." },
   { question: 'Gérez-vous le personnel pour des événements ponctuels (les extras) ?', answer: "Oui, c'est l'une de nos grandes forces ! Nous fournissons des brigades complètes ou des renforts ciblés pour des cérémonies exceptionnelles (mariages, séminaires, galas)." },
-  { question: 'Comment recruter notre futur talent via Voomnet ?', answer: "C'est très simple : contactez-nous avec vos critères. Nous activons notre réseau et vous présentons des candidats présélectionnés pour vos entretiens." },
+    { question: 'Comment recruter notre futur talent via Voomnet Formation ?', answer: "C'est très simple : contactez-nous avec vos critères. Nous activons notre réseau et vous présentons des candidats présélectionnés pour vos entretiens." },
 ];
 
 const PLACEMENT_POSTES = [
@@ -2056,7 +2056,7 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
               { t: 'Des Talents "Prêts à l\'Emploi"', d: "Fini les longues périodes de formation en interne ! Nos candidats sont issus de nos propres programmes professionnels. Ils maîtrisent les codes, les gestes et l'exigence de l'hôtellerie-restauration avant même leur premier jour chez vous." },
               { t: 'Une Réactivité Nationale', d: "Une urgence à Assinie ? Un besoin structurel à Yamoussoukro ou un événement au Plateau ? Notre réseau couvre l'intégralité du territoire ivoirien. Nous sommes là où vous avez besoin de nous." },
               { t: "L'Expertise à 360°", d: "De l'accueil chaleureux d'un réceptionniste à la précision d'un chef de partie, en passant par l'efficacité discrète d'une gouvernante, nous couvrons absolument tous les métiers de votre secteur." },
-              { t: 'Un Partenaire Unique, Zéro Tracas', d: "Libérez-vous des contraintes chronophages du recrutement. Un seul interlocuteur Voomnet comprend votre besoin, filtre les profils et vous présente uniquement l'excellence." },
+              { t: 'Un Partenaire Unique, Zéro Tracas', d: "Libérez-vous des contraintes chronophages du recrutement. Un seul interlocuteur Voomnet Formation comprend votre besoin, filtre les profils et vous présente uniquement l'excellence." },
             ].map((item) => (
               <div key={item.t} className="flex items-start gap-3 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <CheckCircle2 className="w-6 h-6 text-[#7C3AED] shrink-0 mt-0.5" />
@@ -2070,7 +2070,7 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
         </div>
 
         <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>L'Arsenal de Talents Voomnet</h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>L'Arsenal de Talents Voomnet Formation</h2>
           <p className="text-gray-600 mb-8 leading-relaxed">Prêts à être déployés. Vous ne trouvez pas le profil exact ci-dessous ? Contactez-nous, notre vivier est vaste et constamment mis à jour !</p>
           <div className="grid md:grid-cols-2 gap-6">
             {PLACEMENT_METIERS.map((cat) => (
@@ -2144,7 +2144,7 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
             <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Vous êtes un Talent de l'Hôtellerie-Restauration ?</h2>
           </div>
           <p className="text-gray-600 mb-8 leading-relaxed">
-            Propulsez votre carrière avec Voomnet ! Vous avez le sens du service et l'exigence du travail bien fait ? Déposez votre profil dans notre vivier d'excellence. Nous vous contacterons dès qu'une opportunité à la hauteur de vos ambitions se présente, partout en Côte d'Ivoire.
+                            Propulsez votre carrière avec Voomnet Formation ! Vous avez le sens du service et l'exigence du travail bien fait ? Déposez votre profil dans notre vivier d'excellence. Nous vous contacterons dès qu'une opportunité à la hauteur de vos ambitions se présente, partout en Côte d'Ivoire.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
