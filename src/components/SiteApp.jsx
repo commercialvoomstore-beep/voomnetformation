@@ -2066,7 +2066,7 @@ const PlacementPersonnel = ({ setCurrentPage }) => {
           <Briefcase className="w-4 h-4" /> Placement de personnel
         </span>
         <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
-          L'Excellence Hôtelière et Événementielle, Clé en Main
+          Placement de personnel qualifié en hôtellerie, restauration &amp; événements
         </h1>
         <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
         <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
