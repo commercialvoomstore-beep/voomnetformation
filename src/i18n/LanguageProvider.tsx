@@ -235,7 +235,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           loading="lazy"
           className="h-3 w-4 min-[380px]:h-3.5 min-[380px]:w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
         />
-        <span className="uppercase">{current.code}</span>
+        <span className="hidden min-[380px]:inline lg:hidden xl:inline uppercase">{current.code}</span>
         <span className="hidden xl:inline">{current.label}</span>
       </button>
       {open && (
