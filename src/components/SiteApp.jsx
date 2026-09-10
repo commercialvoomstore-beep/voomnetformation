@@ -1882,7 +1882,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>
-        Formations & Métiers de ce Pôle
+        Formations & Métiers
       </h2>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
