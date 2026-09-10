@@ -6,6 +6,22 @@ import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import testimonialMariamImg from "@/assets/testimonial-mariam.png";
 import testimonialKouameImg from "@/assets/testimonial-kouame.png";
 import testimonialAwaImg from "@/assets/testimonial-awa.png";
+import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
+import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
+import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
+import poleLanguesImg from "@/assets/formations/pole-langues.jpg";
+import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
+import roleEquipierEtageImg from "@/assets/formations/role-equipier-etage.jpg";
+import roleServeurHotesseImg from "@/assets/formations/role-serveur-hotesse.jpg";
+import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
+import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
+import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
+import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
+import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
+import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
+import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
+import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
+import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -114,14 +130,14 @@ const FORMATIONS = [
     icon: <BedDouble className="w-8 h-8" />,
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
-    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleHebergementImg,
     roles: [
       {
         id: 'gouvernante',
         title: 'Gouvernante générale',
         shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
         longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
-        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: poleHebergementImg,
         sections: [
           "Section 1 — Organisation et supervision du service d'étage",
           "Section 2 — Contrôle qualité et inspection",
@@ -133,7 +149,7 @@ const FORMATIONS = [
         title: 'Valet / Femme de chambre',
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
-        image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleValetFemmeChambreImg,
         sections: [
           "Section 1 — Techniques de nettoyage et remise en état",
           "Section 2 — Normes d'hygiène, sécurité et protocoles",
@@ -145,7 +161,7 @@ const FORMATIONS = [
         title: 'Équipiers d\'étage / Agent sanitaire',
         shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
         longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
-        image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleEquipierEtageImg,
         sections: [
           "Section 1 — Entretien des parties communes et circulation",
           "Section 2 — Hygiène sanitaire et gestion des déchets",
@@ -157,7 +173,7 @@ const FORMATIONS = [
         title: 'Chef d\'Étage',
         shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
         longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
-        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: poleHebergementImg,
         sections: [
           "Section 1 — Organisation et supervision des étages",
           "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
@@ -172,14 +188,14 @@ const FORMATIONS = [
     icon: <ChefHat className="w-8 h-8" />,
     description: 'Maîtrisez l\'art culinaire, le service en salle, l\'accueil client et l\'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.',
     longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.',
-    image: 'https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg',
+    image: poleRestaurationImg,
     roles: [
       {
         id: 'serveur-hotesse',
         title: 'Serveur / Hôtesse d\'accueil',
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
-        image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleServeurHotesseImg,
         sections: [
           "Section 1 — Accueil, réservations et placement",
           "Section 2 — Service à table et prise de commande",
@@ -191,7 +207,7 @@ const FORMATIONS = [
         title: 'Maître d\'hôtel',
         shortDesc: 'Superviseur de l\'accueil et du service en salle, garant de l\'expérience client.',
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
-        image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleMaitreHotelImg,
         sections: [
           "Section 1 — Organisation et supervision du service en salle",
           "Section 2 — Relation client et gestion des réclamations",
@@ -203,7 +219,7 @@ const FORMATIONS = [
         title: 'Commis de cuisine',
         shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
-        image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleCommisCuisineImg,
         sections: [
           "Section 1 — Hygiène, HACCP et sécurité au poste",
           "Section 2 — Mise en place et assistance au chef de partie",
@@ -215,7 +231,7 @@ const FORMATIONS = [
         title: 'Bar / Mixology',
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleBarMixologyImg,
         sections: [
           "Section 1 — Service et présentation des mets et boissons au bar",
           "Section 2 — Service à table des mets et boissons",
@@ -228,7 +244,7 @@ const FORMATIONS = [
         title: 'Responsable Bar',
         shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleBarMixologyImg,
         sections: [
           "Section 1 — Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
@@ -243,14 +259,14 @@ const FORMATIONS = [
     icon: <Building2 className="w-8 h-8" />,
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d\'exception.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la gestion des requêtes VIP, en passant par la réservation multicanal, la conciergerie, la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleReceptionImg,
     roles: [
       {
         id: 'receptionniste',
         title: 'Réceptionniste et Agent d\'accueil',
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
-        image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleReceptionnisteImg,
         sections: [
           "Section 1 — Accueil, check-in/check-out et planning des chambres",
           "Section 2 — Gestion des réservations et des canaux de distribution",
@@ -262,7 +278,7 @@ const FORMATIONS = [
         title: 'Audit de Nuit',
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
         longDesc: 'L\'agent d\'audit de nuit assure la cl��������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
-        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleAuditNuitImg,
         sections: [
           "Section 1 — Clôture journalière et contrôle des transactions",
           "Section 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
@@ -274,7 +290,7 @@ const FORMATIONS = [
         title: 'Concierge et Responsable Client',
         shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
         longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
-        image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleConciergeImg,
         sections: [
           "Section 1 — Service de conciergerie et recommandations",
           "Section 2 — Gestion des bagages et services voiturier/transport",
@@ -286,7 +302,7 @@ const FORMATIONS = [
         title: 'Chef de Réception',
         shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
         longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-        image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleConciergeImg,
         sections: [
           "Section 1 — Management de l'équipe d'accueil",
           "Section 2 — Maîtrise des PMS, réservations et revenue management",
@@ -301,14 +317,14 @@ const FORMATIONS = [
     icon: <Globe2 className="w-8 h-8" />,
     description: 'Maîtrisez l\'anglais hôtelier et professionnel indispensable pour évoluer dans l\'hôtellerie internationale et la restauration de luxe.',
     longDescription: 'Dans l\'hôtellerie de luxe et les standards internationaux, l\'anglais est la clé absolue de la carrière. Ce pôle propose des programmes sur mesure pour tous les niveaux, du renforcement des bases à la spécialisation dans le vocabulaire du tourisme, de l\'hospitalité, de la restauration et de la gestion hôtelière. Nos cours combinent grammaire, conversation, simulations professionnelles et préparation aux certifications reconnues pour vous donner confiance et fluidité face à une clientèle internationale.',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleLanguesImg,
     roles: [
       {
         id: 'anglais-tourisme-hotellerie',
         title: 'Anglais Professionnel du Tourisme et de l\'Hôtellerie',
         shortDesc: 'Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.',
         longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois sections progressives : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
-        image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleAnglaisTourismeImg,
         sections: [
           {
             name: "Section prérequis 1 — Bases de la langue anglaise/débutant",
@@ -798,14 +814,14 @@ const HeroSlider = ({ setCurrentPage }) => {
       title2: "de l'hospitalité",
       title3: "et de la restauration",
       subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
-      image: "https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg"
+      image: heroSlide1Img
     },
     {
       title1: "Apprendre en classe,",
       title2: "Pratiquer en hôtel,",
       title3: "Réussir en entreprise",
       subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide.",
-      image: "https://i.pinimg.com/1200x/f9/3a/c5/f93ac500c40ce5d24fb3bc389ebe1776.jpg"
+      image: heroSlide2Img
     }
   ];
 
