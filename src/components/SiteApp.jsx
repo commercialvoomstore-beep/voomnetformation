@@ -1853,19 +1853,6 @@ const Tarifs = ({ setCurrentPage }) => {
             </button>
           ))}
         </div>
-
-        <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-          <h2 className="text-2xl font-extrabold text-[#032b5f] mb-3" style={{ fontFamily: "'Butler', serif" }}>Facilités de paiement</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-6">
-            Un paiement en deux fois est proposé pour chaque formation : <strong className="text-[#032b5f]">70% avant le début de la formation</strong> et <strong className="text-[#032b5f]">30% avant le début du stage</strong>. Contactez notre service admissions pour construire votre plan de financement.
-          </p>
-          <button
-            onClick={() => setCurrentPage('contact')}
-            className="inline-flex items-center gap-2 bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-colors uppercase text-sm tracking-wider shadow-lg"
-          >
-            <Send className="w-4 h-4" /> Demander un devis
-          </button>
-        </div>
       </div>
 
       <RelatedLinks
