@@ -539,12 +539,12 @@ const ROLE_DETAILS = {
  */
 const GOUVERNANTE_EXTRA = {
   competences: [
-    "Leadership et gestion d'équipe — encadrer, motiver et évaluer le personnel d'étage",
-    "Organisation et planification — anticiper les besoins et optimiser les ressources humaines",
-    "Gestion budgétaire — piloter des stocks et un budget housekeeping",
-    "Rigueur et sens du détail — appliquer des standards de qualité exigeants et constants",
-    "Communication et diplomatie — interagir avec la direction, la réception et une clientèle exigeante",
-    "Culture de l'hôtellerie de luxe — maîtriser les codes et standards internationaux du secteur",
+    "Sens du leadership inspirant capable de fédérer une équipe autour d'objectifs de qualité",
+    "Esprit d'analyse pour identifier les axes d'amélioration continue du service",
+    "Maîtrise des outils de gestion hôtelière (logiciels de housekeeping, reporting)",
+    "Capacité à former et transmettre les bons gestes aux nouvelles recrues",
+    "Aisance relationnelle avec une clientèle internationale exigeante",
+    "Gestion du stress et prise de décision rapide en période de forte activité",
   ],
   publicVise: "Ce parcours s'adresse aux professionnels de l'hôtellerie (valets, femmes de chambre, réceptionnistes) souhaitant évoluer vers l'encadrement, aux personnes en reconversion attirées par un secteur en croissance constante, ainsi qu'aux jeunes diplômés visant un métier de management opérationnel à forte employabilité. Sens de l'organisation, exigence, leadership naturel et goût prononcé pour le service et le détail sont les qualités recherchées.",
   perspectives: [
@@ -556,11 +556,11 @@ const GOUVERNANTE_EXTRA = {
 };
 const VALET_EXTRA = {
   competences: [
-    "Techniques professionnelles de nettoyage et de remise en état des chambres",
-    "Sens du détail et exigence constante sur la présentation des suites",
-    "Organisation du temps et gestion des priorités sur un secteur de chambres",
-    "Discrétion et respect de l'intimité des clients",
-    "Application rigoureuse des normes d'hygiène et de sécurité",
+    "Endurance physique et rythme de travail soutenu sur l'ensemble d'une journée",
+    "Sens esthétique pour une présentation impeccable des espaces",
+    "Autonomie et fiabilité dans l'exécution des tâches sans supervision constante",
+    "Capacité d'adaptation aux exigences spécifiques de chaque établissement",
+    "Ponctualité et rigueur dans le respect des plannings de nettoyage",
   ],
   publicVise: "Cette formation s'adresse à toute personne souhaitant intégrer rapidement le secteur de l'hébergement hôtelier : débutants motivés, personnes en reconversion ou professionnels souhaitant structurer leur pratique. Minutie, discrétion, endurance physique et goût du travail bien fait sont les qualités attendues.",
   perspectives: [
@@ -572,11 +572,11 @@ const VALET_EXTRA = {
 };
 const EQUIPIER_ETAGE_EXTRA = {
   competences: [
-    "Maîtrise des protocoles de désinfection et d'hygiène sanitaire",
-    "Utilisation sécurisée des équipements et produits professionnels",
-    "Organisation méthodique de grands espaces à forte fréquentation",
-    "Vigilance et réactivité face aux incidents et besoins de maintenance",
-    "Respect strict des consignes de sécurité au travail",
+    "Résistance physique adaptée à un travail actif sur de grands espaces",
+    "Esprit d'équipe et entraide au sein du service technique et hébergement",
+    "Sens des responsabilités face à la sécurité des lieux publics",
+    "Capacité d'apprentissage rapide des nouveaux protocoles et équipements",
+    "Ponctualité et assiduité, qualités clés pour démarrer une carrière hôtelière",
   ],
   publicVise: "Ce métier convient aux personnes rigoureuses, endurantes et soucieuses de l'hygiène publique, qu'elles débutent dans le secteur ou souhaitent s'y réorienter. Aucune expérience préalable n'est exigée : seuls le sérieux et la motivation comptent.",
   perspectives: [
@@ -588,11 +588,11 @@ const EQUIPIER_ETAGE_EXTRA = {
 };
 const CHEF_ETAGE_EXTRA = {
   competences: [
-    "Encadrement et coordination d'équipes pluridisciplinaires",
-    "Contrôle qualité rigoureux et exigence de standing constante",
-    "Gestion des stocks, du linge et des approvisionnements",
-    "Traitement diplomate des réclamations clients",
-    "Reporting structuré auprès de la direction hébergement",
+    "Capacité à motiver et fédérer une équipe autour des standards de l'établissement",
+    "Sens de l'anticipation pour prévenir les dysfonctionnements avant qu'ils n'affectent le client",
+    "Aptitude à former les nouveaux collaborateurs aux méthodes de travail",
+    "Réactivité et sang-froid face aux imprévus opérationnels",
+    "Vision globale du fonctionnement de l'hébergement au sein de l'hôtel",
   ],
   publicVise: "Cette formation s'adresse aux professionnels de l'étage souhaitant accéder à un premier poste d'encadrement, ainsi qu'aux profils organisés et rigoureux en reconversion vers le management hôtelier opérationnel.",
   perspectives: [
@@ -604,11 +604,11 @@ const CHEF_ETAGE_EXTRA = {
 };
 const SERVEUR_EXTRA = {
   competences: [
-    "Techniques du service à table selon les règles de l'art",
-    "Sens de l'accueil et anticipation des besoins des clients",
-    "Gestion de la caisse, de la facturation et des encaissements",
-    "Communication et gestion élégante des réclamations",
-    "Culture du service 5 étoiles et esprit d'équipe en salle",
+    "Mémorisation rapide des commandes, des menus et des préférences clients",
+    "Élégance de la présentation et du maintien en salle",
+    "Résistance au rythme intense du service et au travail debout prolongé",
+    "Esprit d'équipe avec la cuisine et les autres postes de salle",
+    "Capacité à créer une expérience chaleureuse et personnalisée",
   ],
   publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
   perspectives: [
@@ -620,11 +620,11 @@ const SERVEUR_EXTRA = {
 };
 const MAITRE_HOTEL_EXTRA = {
   competences: [
-    "Management d'équipe et animation des briefings de service",
-    "Organisation du plan de salle et des réservations",
-    "Diplomatie et gestion des situations délicates avec la clientèle VIP",
-    "Exigence sur les standards de service et le contrôle qualité",
-    "Vision globale de l'expérience client en salle",
+    "Charisme et autorité naturelle pour diriger une équipe en service",
+    "Sens aigu du protocole et des codes de la restauration haut de gamme",
+    "Capacité à anticiper les besoins d'une clientèle exigeante avant même la demande",
+    "Aisance dans plusieurs langues pour une clientèle internationale",
+    "Esprit commercial pour valoriser la carte et fidéliser les clients",
   ],
   publicVise: "Cette formation s'adresse aux serveurs expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils dotés d'un leadership naturel et d'un goût affirmé pour le service haut de gamme et le relationnel client.",
   perspectives: [
@@ -636,11 +636,11 @@ const MAITRE_HOTEL_EXTRA = {
 };
 const COMMIS_CUISINE_EXTRA = {
   competences: [
-    "Hygiène alimentaire et application stricte de la méthode HACCP",
-    "Techniques de découpe, cuissons et préparations de base",
-    "Rapidité d'exécution et résistance au rythme intense du service",
-    "Rigueur dans la mise en place et le rangement du poste",
-    "Esprit d'équipe et respect de la hiérarchie de brigade",
+    "Rapidité d'exécution sous pression pendant les coups de feu",
+    "Curiosité culinaire et envie d'apprendre auprès des chefs de partie",
+    "Endurance physique et capacité à rester concentré sur de longs services",
+    "Esprit de brigade — discipline, respect de la hiérarchie et entraide",
+    "Créativité naissante dans la présentation des assiettes",
   ],
   publicVise: "Ce métier s'adresse aux passionnés de cuisine, débutants ou en reconversion, prêts à s'investir dans un parcours exigeant. Rigueur, rapidité, résistance physique et goût du travail en brigade sont indispensables.",
   perspectives: [
@@ -652,11 +652,11 @@ const COMMIS_CUISINE_EXTRA = {
 };
 const BAR_MIXOLOGY_EXTRA = {
   competences: [
-    "Techniques de préparation des cocktails et des boissons chaudes/froides",
-    "Créativité et élaboration de cartes de cocktails signature",
-    "Application des règles du service responsable de l'alcool",
-    "Gestion des stocks, approvisionnements et caisse du bar",
-    "Sens du relationnel et fidélisation de la clientèle",
+    "Créativité et sens esthétique dans la présentation des cocktails",
+    "Aisance relationnelle pour créer une ambiance conviviale au bar",
+    "Rapidité gestuelle et précision des dosages sous forte affluence",
+    "Culture des spiritueux et des tendances internationales de la mixologie",
+    "Sens des responsabilités dans le service de l'alcool",
   ],
   publicVise: "Cette formation s'adresse aux personnes créatives, sociables et rigoureuses souhaitant exercer un métier technique et valorisant au contact direct de la clientèle, dans les bars d'hôtels, restaurants ou établissements de nuit.",
   perspectives: [
@@ -668,11 +668,11 @@ const BAR_MIXOLOGY_EXTRA = {
 };
 const RESPONSABLE_BAR_EXTRA = {
   competences: [
-    "Management d'équipe et planification des services",
-    "Création de cartes et pilotage de l'offre boissons",
-    "Gestion commerciale, marges et maîtrise des coûts",
-    "Développement des ventes et fidélisation de la clientèle",
-    "Supervision de la qualité de service et de l'ambiance du lieu",
+    "Esprit entrepreneurial et sens des affaires appliqué à la restauration",
+    "Capacité à repérer les tendances et à innover sur l'offre boissons",
+    "Leadership motivant pour une équipe souvent jeune et créative",
+    "Rigueur analytique dans le suivi des indicateurs de performance",
+    "Sens du contact pour fidéliser une clientèle régulière",
   ],
   publicVise: "Ce parcours s'adresse aux professionnels du bar ou de la restauration souhaitant évoluer vers un poste de management, ainsi qu'aux profils entrepreneuriaux intéressés par la gestion commerciale d'un espace bar.",
   perspectives: [
@@ -684,11 +684,11 @@ const RESPONSABLE_BAR_EXTRA = {
 };
 const RECEPTIONNISTE_EXTRA = {
   competences: [
-    "Maîtrise des logiciels hôteliers (PMS) et des procédures de check-in/check-out",
-    "Gestion multicanal des réservations et de la facturation",
-    "Accueil international et communication en plusieurs langues",
-    "Coordination avec les autres services de l'hôtel",
-    "Gestion sereine des demandes spéciales et des imprévus",
+    "Polyvalence pour gérer plusieurs tâches simultanément sans perdre en qualité",
+    "Sens de l'écoute et de l'empathie face à des demandes variées",
+    "Maîtrise des outils numériques et adaptation rapide aux nouveaux logiciels",
+    "Patience et courtoisie même dans les situations tendues",
+    "Esprit d'initiative pour résoudre les problèmes sans attendre de consignes",
   ],
   publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser.",
   perspectives: [
@@ -700,11 +700,11 @@ const RECEPTIONNISTE_EXTRA = {
 };
 const AUDIT_NUIT_EXTRA = {
   competences: [
-    "Clôture comptable et contrôle rigoureux des transactions",
-    "Vigilance et gestion des situations d'urgence nocturnes",
-    "Rédaction de rapports de nuit clairs et complets",
-    "Autonomie et sang-froid dans la prise de décision",
-    "Sens des responsabilités et de la sécurité",
+    "Sens de l'organisation pour travailler seul(e) avec efficacité et méthode",
+    "Discrétion et calme à toute épreuve, même en situation délicate",
+    "Rigueur mathématique et attention aux détails dans les chiffres",
+    "Capacité à rester vigilant et opérationnel durant les heures nocturnes",
+    "Esprit de synthèse pour transmettre une information claire à l'équipe du matin",
   ],
   publicVise: "Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
   perspectives: [
@@ -716,11 +716,11 @@ const AUDIT_NUIT_EXTRA = {
 };
 const CONCIERGE_EXTRA = {
   competences: [
-    "Constitution et entretien d'un réseau de partenaires de qualité",
-    "Anticipation des besoins d'une clientèle exigeante",
-    "Créativité dans la personnalisation des services proposés",
-    "Réactivité et gestion élégante des imprévus",
-    "Excellente culture générale et connaissance de la destination",
+    "Excellente culture générale et connaissance fine de la destination",
+    "Sens du service sur-mesure et souci du détail personnalisé",
+    "Diplomatie et discrétion absolue avec une clientèle privilégiée",
+    "Créativité pour transformer chaque demande en expérience mémorable",
+    "Aisance relationnelle et multilinguisme pour une clientèle internationale",
   ],
   publicVise: "Ce métier s'adresse aux personnes curieuses, cultivées et sociables, disposant d'un excellent sens du service et d'un vaste réseau relationnel, ou souhaitant le développer activement.",
   perspectives: [
@@ -732,11 +732,11 @@ const CONCIERGE_EXTRA = {
 };
 const CHEF_RECEPTION_EXTRA = {
   competences: [
-    "Leadership et management de l'équipe d'accueil",
-    "Maîtrise avancée des PMS et du revenue management",
-    "Gestion des situations complexes et des réclamations",
-    "Coordination inter-services et vision globale de l'hôtel",
-    "Sens de l'organisation et de la performance commerciale",
+    "Vision commerciale et sens de la performance orientée résultats",
+    "Aptitude à former et faire progresser une équipe d'accueil",
+    "Sang-froid et diplomatie dans la gestion des situations sensibles",
+    "Esprit d'analyse pour optimiser le taux d'occupation et les tarifs",
+    "Sens de la coordination transversale entre les services de l'hôtel",
   ],
   publicVise: "Cette formation s'adresse aux réceptionnistes expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils organisés et orientés résultats désireux de piloter un service accueil.",
   perspectives: [
@@ -748,11 +748,11 @@ const CHEF_RECEPTION_EXTRA = {
 };
 const ANGLAIS_EXTRA = {
   competences: [
-    "Communication fluide à l'oral et à l'écrit en anglais professionnel",
-    "Vocabulaire spécialisé de l'hôtellerie, de la restauration et du tourisme",
-    "Rédaction de courriels et documents professionnels en anglais",
-    "Gestion de situations réelles avec une clientèle anglophone",
-    "Confiance et aisance face à des interlocuteurs internationaux",
+    "Confiance à l'oral, même face à des interlocuteurs natifs exigeants",
+    "Capacité d'écoute active pour comprendre différents accents et contextes",
+    "Aisance à improviser une réponse professionnelle en toute situation",
+    "Autonomie dans l'apprentissage continu d'une langue vivante",
+    "Ouverture culturelle et adaptabilité face à une clientèle internationale",
   ],
   publicVise: "Ce programme s'adresse à tous les professionnels et futurs professionnels de l'hôtellerie, quel que soit leur niveau de départ, souhaitant évoluer avec aisance face à une clientèle internationale.",
   perspectives: [
@@ -764,11 +764,11 @@ const ANGLAIS_EXTRA = {
 };
 const DIRECTEUR_HOTEL_EXTRA = {
   competences: [
-    "Pilotage stratégique, financier et commercial d'un établissement",
-    "Leadership et management d'équipes multidisciplinaires",
-    "Maîtrise du revenue management et de la rentabilité",
-    "Vision globale de la qualité de service et de l'image de marque",
-    "Représentation de l'établissement auprès des partenaires et investisseurs",
+    "Vision stratégique et capacité à fixer un cap clair pour l'établissement",
+    "Leadership inspirant capable de fédérer des équipes multiculturelles",
+    "Sens aigu des chiffres et de la rentabilité d'un centre de profit",
+    "Diplomatie et posture de représentation face aux partenaires et investisseurs",
+    "Capacité à incarner et transmettre une culture d'excellence à tous les niveaux",
   ],
   publicVise: "Cette formation de haut niveau s'adresse aux cadres expérimentés de l'hôtellerie souhaitant accéder à la direction générale, ainsi qu'aux profils à fort potentiel de leadership visant une carrière de dirigeant.",
   perspectives: [
