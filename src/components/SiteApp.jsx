@@ -1978,9 +1978,18 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               <BookOpen className="w-7 h-7 text-[#7C3AED] mr-3" />
               Le Métier : bien plus qu'un poste
             </h2>
-            <p className="text-gray-700 text-lg leading-relaxed text-justify mb-6">
-              {metier.longDesc}
-            </p>
+            <div className="md:flex md:gap-8 mb-6">
+              <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
+                <img
+                  src={metier.image}
+                  alt={metier.title}
+                  className="w-full h-56 md:h-full rounded-2xl object-cover shadow-md"
+                />
+              </div>
+              <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5">
+                {metier.longDesc}
+              </p>
+            </div>
             {ROLE_DETAILS[metier.id] && (
               <div className="mb-6 bg-violet-50 p-6 rounded-xl border border-violet-100">
                 <h4 className="font-bold text-[#032b5f] mb-3 text-lg font-serif">Le Rôle</h4>
@@ -2007,6 +2016,13 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Les compétences que vous allez développer
               </h2>
+              <div className="mb-6 rounded-2xl overflow-hidden shadow-md">
+                <img
+                  src={excellenceManagementImg}
+                  alt="Compétences professionnelles en hôtellerie"
+                  className="w-full h-48 md:h-64 object-cover"
+                />
+              </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {METIER_EXTRA[metier.id].competences.map((competence, i) => (
                   <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
@@ -2044,9 +2060,18 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Users className="w-7 h-7 text-[#7C3AED] mr-3" />
                 À qui s'adresse cette formation ?
               </h2>
-              <p className="text-gray-700 text-lg leading-relaxed text-justify">
-                {METIER_EXTRA[metier.id].publicVise}
-              </p>
+              <div className="md:flex md:gap-8 md:items-center">
+                <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5 md:order-1">
+                  {METIER_EXTRA[metier.id].publicVise}
+                </p>
+                <div className="md:w-2/5 mt-6 md:mt-0 md:order-2 shrink-0">
+                  <img
+                    src={pole.image}
+                    alt={pole.title}
+                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
+                  />
+                </div>
+              </div>
             </section>
           )}
 
@@ -2056,14 +2081,23 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Globe2 className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Vos perspectives après la formation
               </h2>
-              <ul className="space-y-3">
-                {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
-                  <li key={i} className="flex items-start">
-                    <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-lg text-justify">{perspective}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="md:flex md:gap-8">
+                <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
+                  <img
+                    src={heroSlide1Img}
+                    alt="Perspectives de carrière en hôtellerie"
+                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
+                  />
+                </div>
+                <ul className="space-y-3 md:w-3/5">
+                  {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
+                    <li key={i} className="flex items-start">
+                      <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                      <span className="text-gray-700 text-lg text-justify">{perspective}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           )}
         </div>
