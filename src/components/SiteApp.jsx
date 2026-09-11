@@ -22,6 +22,7 @@ import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
 import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
 import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
+import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -1204,7 +1205,7 @@ const Home = ({ setCurrentPage }) => (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg" 
+                src={poleRestaurationImg} 
                 alt="Gastronomie et Cuisine" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1241,7 +1242,7 @@ const Home = ({ setCurrentPage }) => (
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/f9/3a/c5/f93ac500c40ce5d24fb3bc389ebe1776.jpg" 
+                src={heroSlide2Img} 
                 alt="Service Hôtelier" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1252,7 +1253,7 @@ const Home = ({ setCurrentPage }) => (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/37/14/2c/37142cf514329a7d18e203f4489e3364.jpg" 
+                src={excellenceManagementImg} 
                 alt="Management et Administration" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
