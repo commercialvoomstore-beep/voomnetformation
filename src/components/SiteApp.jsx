@@ -6,6 +6,23 @@ import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import testimonialMariamImg from "@/assets/testimonial-mariam.png";
 import testimonialKouameImg from "@/assets/testimonial-kouame.png";
 import testimonialAwaImg from "@/assets/testimonial-awa.png";
+import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
+import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
+import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
+import poleLanguesImg from "@/assets/formations/pole-langues.jpg";
+import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
+import roleEquipierEtageImg from "@/assets/formations/role-equipier-etage.jpg";
+import roleServeurHotesseImg from "@/assets/formations/role-serveur-hotesse.jpg";
+import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
+import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
+import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
+import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
+import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
+import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
+import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
+import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
+import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
+import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -97,7 +114,8 @@ import {
   GraduationCap,
   FileText,
   Send,
-  UserPlus
+  UserPlus,
+  CreditCard
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className }) => (
@@ -113,14 +131,14 @@ const FORMATIONS = [
     icon: <BedDouble className="w-8 h-8" />,
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
-    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleHebergementImg,
     roles: [
       {
         id: 'gouvernante',
         title: 'Gouvernante générale',
         shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
         longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
-        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: poleHebergementImg,
         sections: [
           "Section 1 — Organisation et supervision du service d'étage",
           "Section 2 — Contrôle qualité et inspection",
@@ -132,7 +150,7 @@ const FORMATIONS = [
         title: 'Valet / Femme de chambre',
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
-        image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleValetFemmeChambreImg,
         sections: [
           "Section 1 — Techniques de nettoyage et remise en état",
           "Section 2 — Normes d'hygiène, sécurité et protocoles",
@@ -144,7 +162,7 @@ const FORMATIONS = [
         title: 'Équipiers d\'étage / Agent sanitaire',
         shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
         longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
-        image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleEquipierEtageImg,
         sections: [
           "Section 1 — Entretien des parties communes et circulation",
           "Section 2 — Hygiène sanitaire et gestion des déchets",
@@ -156,7 +174,7 @@ const FORMATIONS = [
         title: 'Chef d\'Étage',
         shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
         longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
-        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: poleHebergementImg,
         sections: [
           "Section 1 — Organisation et supervision des étages",
           "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
@@ -171,14 +189,14 @@ const FORMATIONS = [
     icon: <ChefHat className="w-8 h-8" />,
     description: 'Maîtrisez l\'art culinaire, le service en salle, l\'accueil client et l\'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.',
     longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.',
-    image: 'https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg',
+    image: poleRestaurationImg,
     roles: [
       {
         id: 'serveur-hotesse',
         title: 'Serveur / Hôtesse d\'accueil',
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
-        image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleServeurHotesseImg,
         sections: [
           "Section 1 — Accueil, réservations et placement",
           "Section 2 — Service à table et prise de commande",
@@ -190,7 +208,7 @@ const FORMATIONS = [
         title: 'Maître d\'hôtel',
         shortDesc: 'Superviseur de l\'accueil et du service en salle, garant de l\'expérience client.',
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
-        image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleMaitreHotelImg,
         sections: [
           "Section 1 — Organisation et supervision du service en salle",
           "Section 2 — Relation client et gestion des réclamations",
@@ -202,7 +220,7 @@ const FORMATIONS = [
         title: 'Commis de cuisine',
         shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
-        image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleCommisCuisineImg,
         sections: [
           "Section 1 — Hygiène, HACCP et sécurité au poste",
           "Section 2 — Mise en place et assistance au chef de partie",
@@ -214,7 +232,7 @@ const FORMATIONS = [
         title: 'Bar / Mixology',
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleBarMixologyImg,
         sections: [
           "Section 1 — Service et présentation des mets et boissons au bar",
           "Section 2 — Service à table des mets et boissons",
@@ -227,7 +245,7 @@ const FORMATIONS = [
         title: 'Responsable Bar',
         shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleBarMixologyImg,
         sections: [
           "Section 1 — Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
@@ -242,14 +260,14 @@ const FORMATIONS = [
     icon: <Building2 className="w-8 h-8" />,
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d\'exception.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la gestion des requêtes VIP, en passant par la réservation multicanal, la conciergerie, la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleReceptionImg,
     roles: [
       {
         id: 'receptionniste',
         title: 'Réceptionniste et Agent d\'accueil',
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
-        image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleReceptionnisteImg,
         sections: [
           "Section 1 — Accueil, check-in/check-out et planning des chambres",
           "Section 2 — Gestion des réservations et des canaux de distribution",
@@ -261,7 +279,7 @@ const FORMATIONS = [
         title: 'Audit de Nuit',
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
         longDesc: 'L\'agent d\'audit de nuit assure la cl��������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
-        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleAuditNuitImg,
         sections: [
           "Section 1 — Clôture journalière et contrôle des transactions",
           "Section 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
@@ -273,7 +291,7 @@ const FORMATIONS = [
         title: 'Concierge et Responsable Client',
         shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
         longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
-        image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleConciergeImg,
         sections: [
           "Section 1 — Service de conciergerie et recommandations",
           "Section 2 — Gestion des bagages et services voiturier/transport",
@@ -285,7 +303,7 @@ const FORMATIONS = [
         title: 'Chef de Réception',
         shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
         longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-        image: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleConciergeImg,
         sections: [
           "Section 1 — Management de l'équipe d'accueil",
           "Section 2 — Maîtrise des PMS, réservations et revenue management",
@@ -300,14 +318,14 @@ const FORMATIONS = [
     icon: <Globe2 className="w-8 h-8" />,
     description: 'Maîtrisez l\'anglais hôtelier et professionnel indispensable pour évoluer dans l\'hôtellerie internationale et la restauration de luxe.',
     longDescription: 'Dans l\'hôtellerie de luxe et les standards internationaux, l\'anglais est la clé absolue de la carrière. Ce pôle propose des programmes sur mesure pour tous les niveaux, du renforcement des bases à la spécialisation dans le vocabulaire du tourisme, de l\'hospitalité, de la restauration et de la gestion hôtelière. Nos cours combinent grammaire, conversation, simulations professionnelles et préparation aux certifications reconnues pour vous donner confiance et fluidité face à une clientèle internationale.',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80',
+    image: poleLanguesImg,
     roles: [
       {
         id: 'anglais-tourisme-hotellerie',
         title: 'Anglais Professionnel du Tourisme et de l\'Hôtellerie',
         shortDesc: 'Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.',
         longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois sections progressives : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
-        image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+        image: roleAnglaisTourismeImg,
         sections: [
           {
             name: "Section prérequis 1 — Bases de la langue anglaise/débutant",
@@ -521,12 +539,12 @@ const ROLE_DETAILS = {
  */
 const GOUVERNANTE_EXTRA = {
   competences: [
-    "Leadership et gestion d'équipe — encadrer, motiver et évaluer le personnel d'étage",
-    "Organisation et planification — anticiper les besoins et optimiser les ressources humaines",
-    "Gestion budgétaire — piloter des stocks et un budget housekeeping",
-    "Rigueur et sens du détail — appliquer des standards de qualité exigeants et constants",
-    "Communication et diplomatie — interagir avec la direction, la réception et une clientèle exigeante",
-    "Culture de l'hôtellerie de luxe — maîtriser les codes et standards internationaux du secteur",
+    "Sens du leadership inspirant capable de fédérer une équipe autour d'objectifs de qualité",
+    "Esprit d'analyse pour identifier les axes d'amélioration continue du service",
+    "Maîtrise des outils de gestion hôtelière (logiciels de housekeeping, reporting)",
+    "Capacité à former et transmettre les bons gestes aux nouvelles recrues",
+    "Aisance relationnelle avec une clientèle internationale exigeante",
+    "Gestion du stress et prise de décision rapide en période de forte activité",
   ],
   publicVise: "Ce parcours s'adresse aux professionnels de l'hôtellerie (valets, femmes de chambre, réceptionnistes) souhaitant évoluer vers l'encadrement, aux personnes en reconversion attirées par un secteur en croissance constante, ainsi qu'aux jeunes diplômés visant un métier de management opérationnel à forte employabilité. Sens de l'organisation, exigence, leadership naturel et goût prononcé pour le service et le détail sont les qualités recherchées.",
   perspectives: [
@@ -538,11 +556,11 @@ const GOUVERNANTE_EXTRA = {
 };
 const VALET_EXTRA = {
   competences: [
-    "Techniques professionnelles de nettoyage et de remise en état des chambres",
-    "Sens du détail et exigence constante sur la présentation des suites",
-    "Organisation du temps et gestion des priorités sur un secteur de chambres",
-    "Discrétion et respect de l'intimité des clients",
-    "Application rigoureuse des normes d'hygiène et de sécurité",
+    "Endurance physique et rythme de travail soutenu sur l'ensemble d'une journée",
+    "Sens esthétique pour une présentation impeccable des espaces",
+    "Autonomie et fiabilité dans l'exécution des tâches sans supervision constante",
+    "Capacité d'adaptation aux exigences spécifiques de chaque établissement",
+    "Ponctualité et rigueur dans le respect des plannings de nettoyage",
   ],
   publicVise: "Cette formation s'adresse à toute personne souhaitant intégrer rapidement le secteur de l'hébergement hôtelier : débutants motivés, personnes en reconversion ou professionnels souhaitant structurer leur pratique. Minutie, discrétion, endurance physique et goût du travail bien fait sont les qualités attendues.",
   perspectives: [
@@ -554,11 +572,11 @@ const VALET_EXTRA = {
 };
 const EQUIPIER_ETAGE_EXTRA = {
   competences: [
-    "Maîtrise des protocoles de désinfection et d'hygiène sanitaire",
-    "Utilisation sécurisée des équipements et produits professionnels",
-    "Organisation méthodique de grands espaces à forte fréquentation",
-    "Vigilance et réactivité face aux incidents et besoins de maintenance",
-    "Respect strict des consignes de sécurité au travail",
+    "Résistance physique adaptée à un travail actif sur de grands espaces",
+    "Esprit d'équipe et entraide au sein du service technique et hébergement",
+    "Sens des responsabilités face à la sécurité des lieux publics",
+    "Capacité d'apprentissage rapide des nouveaux protocoles et équipements",
+    "Ponctualité et assiduité, qualités clés pour démarrer une carrière hôtelière",
   ],
   publicVise: "Ce métier convient aux personnes rigoureuses, endurantes et soucieuses de l'hygiène publique, qu'elles débutent dans le secteur ou souhaitent s'y réorienter. Aucune expérience préalable n'est exigée : seuls le sérieux et la motivation comptent.",
   perspectives: [
@@ -570,11 +588,11 @@ const EQUIPIER_ETAGE_EXTRA = {
 };
 const CHEF_ETAGE_EXTRA = {
   competences: [
-    "Encadrement et coordination d'équipes pluridisciplinaires",
-    "Contrôle qualité rigoureux et exigence de standing constante",
-    "Gestion des stocks, du linge et des approvisionnements",
-    "Traitement diplomate des réclamations clients",
-    "Reporting structuré auprès de la direction hébergement",
+    "Capacité à motiver et fédérer une équipe autour des standards de l'établissement",
+    "Sens de l'anticipation pour prévenir les dysfonctionnements avant qu'ils n'affectent le client",
+    "Aptitude à former les nouveaux collaborateurs aux méthodes de travail",
+    "Réactivité et sang-froid face aux imprévus opérationnels",
+    "Vision globale du fonctionnement de l'hébergement au sein de l'hôtel",
   ],
   publicVise: "Cette formation s'adresse aux professionnels de l'étage souhaitant accéder à un premier poste d'encadrement, ainsi qu'aux profils organisés et rigoureux en reconversion vers le management hôtelier opérationnel.",
   perspectives: [
@@ -586,11 +604,11 @@ const CHEF_ETAGE_EXTRA = {
 };
 const SERVEUR_EXTRA = {
   competences: [
-    "Techniques du service à table selon les règles de l'art",
-    "Sens de l'accueil et anticipation des besoins des clients",
-    "Gestion de la caisse, de la facturation et des encaissements",
-    "Communication et gestion élégante des réclamations",
-    "Culture du service 5 étoiles et esprit d'équipe en salle",
+    "Mémorisation rapide des commandes, des menus et des préférences clients",
+    "Élégance de la présentation et du maintien en salle",
+    "Résistance au rythme intense du service et au travail debout prolongé",
+    "Esprit d'équipe avec la cuisine et les autres postes de salle",
+    "Capacité à créer une expérience chaleureuse et personnalisée",
   ],
   publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
   perspectives: [
@@ -602,11 +620,11 @@ const SERVEUR_EXTRA = {
 };
 const MAITRE_HOTEL_EXTRA = {
   competences: [
-    "Management d'équipe et animation des briefings de service",
-    "Organisation du plan de salle et des réservations",
-    "Diplomatie et gestion des situations délicates avec la clientèle VIP",
-    "Exigence sur les standards de service et le contrôle qualité",
-    "Vision globale de l'expérience client en salle",
+    "Charisme et autorité naturelle pour diriger une équipe en service",
+    "Sens aigu du protocole et des codes de la restauration haut de gamme",
+    "Capacité à anticiper les besoins d'une clientèle exigeante avant même la demande",
+    "Aisance dans plusieurs langues pour une clientèle internationale",
+    "Esprit commercial pour valoriser la carte et fidéliser les clients",
   ],
   publicVise: "Cette formation s'adresse aux serveurs expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils dotés d'un leadership naturel et d'un goût affirmé pour le service haut de gamme et le relationnel client.",
   perspectives: [
@@ -618,11 +636,11 @@ const MAITRE_HOTEL_EXTRA = {
 };
 const COMMIS_CUISINE_EXTRA = {
   competences: [
-    "Hygiène alimentaire et application stricte de la méthode HACCP",
-    "Techniques de découpe, cuissons et préparations de base",
-    "Rapidité d'exécution et résistance au rythme intense du service",
-    "Rigueur dans la mise en place et le rangement du poste",
-    "Esprit d'équipe et respect de la hiérarchie de brigade",
+    "Rapidité d'exécution sous pression pendant les coups de feu",
+    "Curiosité culinaire et envie d'apprendre auprès des chefs de partie",
+    "Endurance physique et capacité à rester concentré sur de longs services",
+    "Esprit de brigade — discipline, respect de la hiérarchie et entraide",
+    "Créativité naissante dans la présentation des assiettes",
   ],
   publicVise: "Ce métier s'adresse aux passionnés de cuisine, débutants ou en reconversion, prêts à s'investir dans un parcours exigeant. Rigueur, rapidité, résistance physique et goût du travail en brigade sont indispensables.",
   perspectives: [
@@ -634,11 +652,11 @@ const COMMIS_CUISINE_EXTRA = {
 };
 const BAR_MIXOLOGY_EXTRA = {
   competences: [
-    "Techniques de préparation des cocktails et des boissons chaudes/froides",
-    "Créativité et élaboration de cartes de cocktails signature",
-    "Application des règles du service responsable de l'alcool",
-    "Gestion des stocks, approvisionnements et caisse du bar",
-    "Sens du relationnel et fidélisation de la clientèle",
+    "Créativité et sens esthétique dans la présentation des cocktails",
+    "Aisance relationnelle pour créer une ambiance conviviale au bar",
+    "Rapidité gestuelle et précision des dosages sous forte affluence",
+    "Culture des spiritueux et des tendances internationales de la mixologie",
+    "Sens des responsabilités dans le service de l'alcool",
   ],
   publicVise: "Cette formation s'adresse aux personnes créatives, sociables et rigoureuses souhaitant exercer un métier technique et valorisant au contact direct de la clientèle, dans les bars d'hôtels, restaurants ou établissements de nuit.",
   perspectives: [
@@ -650,11 +668,11 @@ const BAR_MIXOLOGY_EXTRA = {
 };
 const RESPONSABLE_BAR_EXTRA = {
   competences: [
-    "Management d'équipe et planification des services",
-    "Création de cartes et pilotage de l'offre boissons",
-    "Gestion commerciale, marges et maîtrise des coûts",
-    "Développement des ventes et fidélisation de la clientèle",
-    "Supervision de la qualité de service et de l'ambiance du lieu",
+    "Esprit entrepreneurial et sens des affaires appliqué à la restauration",
+    "Capacité à repérer les tendances et à innover sur l'offre boissons",
+    "Leadership motivant pour une équipe souvent jeune et créative",
+    "Rigueur analytique dans le suivi des indicateurs de performance",
+    "Sens du contact pour fidéliser une clientèle régulière",
   ],
   publicVise: "Ce parcours s'adresse aux professionnels du bar ou de la restauration souhaitant évoluer vers un poste de management, ainsi qu'aux profils entrepreneuriaux intéressés par la gestion commerciale d'un espace bar.",
   perspectives: [
@@ -666,11 +684,11 @@ const RESPONSABLE_BAR_EXTRA = {
 };
 const RECEPTIONNISTE_EXTRA = {
   competences: [
-    "Maîtrise des logiciels hôteliers (PMS) et des procédures de check-in/check-out",
-    "Gestion multicanal des réservations et de la facturation",
-    "Accueil international et communication en plusieurs langues",
-    "Coordination avec les autres services de l'hôtel",
-    "Gestion sereine des demandes spéciales et des imprévus",
+    "Polyvalence pour gérer plusieurs tâches simultanément sans perdre en qualité",
+    "Sens de l'écoute et de l'empathie face à des demandes variées",
+    "Maîtrise des outils numériques et adaptation rapide aux nouveaux logiciels",
+    "Patience et courtoisie même dans les situations tendues",
+    "Esprit d'initiative pour résoudre les problèmes sans attendre de consignes",
   ],
   publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser.",
   perspectives: [
@@ -682,11 +700,11 @@ const RECEPTIONNISTE_EXTRA = {
 };
 const AUDIT_NUIT_EXTRA = {
   competences: [
-    "Clôture comptable et contrôle rigoureux des transactions",
-    "Vigilance et gestion des situations d'urgence nocturnes",
-    "Rédaction de rapports de nuit clairs et complets",
-    "Autonomie et sang-froid dans la prise de décision",
-    "Sens des responsabilités et de la sécurité",
+    "Sens de l'organisation pour travailler seul(e) avec efficacité et méthode",
+    "Discrétion et calme à toute épreuve, même en situation délicate",
+    "Rigueur mathématique et attention aux détails dans les chiffres",
+    "Capacité à rester vigilant et opérationnel durant les heures nocturnes",
+    "Esprit de synthèse pour transmettre une information claire à l'équipe du matin",
   ],
   publicVise: "Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
   perspectives: [
@@ -698,11 +716,11 @@ const AUDIT_NUIT_EXTRA = {
 };
 const CONCIERGE_EXTRA = {
   competences: [
-    "Constitution et entretien d'un réseau de partenaires de qualité",
-    "Anticipation des besoins d'une clientèle exigeante",
-    "Créativité dans la personnalisation des services proposés",
-    "Réactivité et gestion élégante des imprévus",
-    "Excellente culture générale et connaissance de la destination",
+    "Excellente culture générale et connaissance fine de la destination",
+    "Sens du service sur-mesure et souci du détail personnalisé",
+    "Diplomatie et discrétion absolue avec une clientèle privilégiée",
+    "Créativité pour transformer chaque demande en expérience mémorable",
+    "Aisance relationnelle et multilinguisme pour une clientèle internationale",
   ],
   publicVise: "Ce métier s'adresse aux personnes curieuses, cultivées et sociables, disposant d'un excellent sens du service et d'un vaste réseau relationnel, ou souhaitant le développer activement.",
   perspectives: [
@@ -714,11 +732,11 @@ const CONCIERGE_EXTRA = {
 };
 const CHEF_RECEPTION_EXTRA = {
   competences: [
-    "Leadership et management de l'équipe d'accueil",
-    "Maîtrise avancée des PMS et du revenue management",
-    "Gestion des situations complexes et des réclamations",
-    "Coordination inter-services et vision globale de l'hôtel",
-    "Sens de l'organisation et de la performance commerciale",
+    "Vision commerciale et sens de la performance orientée résultats",
+    "Aptitude à former et faire progresser une équipe d'accueil",
+    "Sang-froid et diplomatie dans la gestion des situations sensibles",
+    "Esprit d'analyse pour optimiser le taux d'occupation et les tarifs",
+    "Sens de la coordination transversale entre les services de l'hôtel",
   ],
   publicVise: "Cette formation s'adresse aux réceptionnistes expérimentés souhaitant évoluer vers l'encadrement, ainsi qu'aux profils organisés et orientés résultats désireux de piloter un service accueil.",
   perspectives: [
@@ -730,11 +748,11 @@ const CHEF_RECEPTION_EXTRA = {
 };
 const ANGLAIS_EXTRA = {
   competences: [
-    "Communication fluide à l'oral et à l'écrit en anglais professionnel",
-    "Vocabulaire spécialisé de l'hôtellerie, de la restauration et du tourisme",
-    "Rédaction de courriels et documents professionnels en anglais",
-    "Gestion de situations réelles avec une clientèle anglophone",
-    "Confiance et aisance face à des interlocuteurs internationaux",
+    "Confiance à l'oral, même face à des interlocuteurs natifs exigeants",
+    "Capacité d'écoute active pour comprendre différents accents et contextes",
+    "Aisance à improviser une réponse professionnelle en toute situation",
+    "Autonomie dans l'apprentissage continu d'une langue vivante",
+    "Ouverture culturelle et adaptabilité face à une clientèle internationale",
   ],
   publicVise: "Ce programme s'adresse à tous les professionnels et futurs professionnels de l'hôtellerie, quel que soit leur niveau de départ, souhaitant évoluer avec aisance face à une clientèle internationale.",
   perspectives: [
@@ -746,11 +764,11 @@ const ANGLAIS_EXTRA = {
 };
 const DIRECTEUR_HOTEL_EXTRA = {
   competences: [
-    "Pilotage stratégique, financier et commercial d'un établissement",
-    "Leadership et management d'équipes multidisciplinaires",
-    "Maîtrise du revenue management et de la rentabilité",
-    "Vision globale de la qualité de service et de l'image de marque",
-    "Représentation de l'établissement auprès des partenaires et investisseurs",
+    "Vision stratégique et capacité à fixer un cap clair pour l'établissement",
+    "Leadership inspirant capable de fédérer des équipes multiculturelles",
+    "Sens aigu des chiffres et de la rentabilité d'un centre de profit",
+    "Diplomatie et posture de représentation face aux partenaires et investisseurs",
+    "Capacité à incarner et transmettre une culture d'excellence à tous les niveaux",
   ],
   publicVise: "Cette formation de haut niveau s'adresse aux cadres expérimentés de l'hôtellerie souhaitant accéder à la direction générale, ainsi qu'aux profils à fort potentiel de leadership visant une carrière de dirigeant.",
   perspectives: [
@@ -797,14 +815,14 @@ const HeroSlider = ({ setCurrentPage }) => {
       title2: "de l'hospitalité",
       title3: "et de la restauration",
       subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
-      image: "https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg"
+      image: heroSlide1Img
     },
     {
       title1: "Apprendre en classe,",
       title2: "Pratiquer en hôtel,",
       title3: "Réussir en entreprise",
       subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide.",
-      image: "https://i.pinimg.com/1200x/f9/3a/c5/f93ac500c40ce5d24fb3bc389ebe1776.jpg"
+      image: heroSlide2Img
     }
   ];
 
@@ -1187,7 +1205,7 @@ const Home = ({ setCurrentPage }) => (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/d1/d9/1f/d1d91fe9498174f3f92911e8367d57a4.jpg" 
+                src={poleRestaurationImg} 
                 alt="Gastronomie et Cuisine" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1224,7 +1242,7 @@ const Home = ({ setCurrentPage }) => (
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/f9/3a/c5/f93ac500c40ce5d24fb3bc389ebe1776.jpg" 
+                src={heroSlide2Img} 
                 alt="Service Hôtelier" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1235,7 +1253,7 @@ const Home = ({ setCurrentPage }) => (
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
               <img 
-                src="https://i.pinimg.com/1200x/37/14/2c/37142cf514329a7d18e203f4489e3364.jpg" 
+                src={excellenceManagementImg} 
                 alt="Management et Administration" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
               />
@@ -1370,6 +1388,46 @@ const Home = ({ setCurrentPage }) => (
             <div className="text-4xl md:text-6xl font-black text-[#C9A44C] mb-2">6</div>
             <div className="font-bold text-xs md:text-sm text-gray-300 uppercase tracking-wider">Mois de stage garantis</div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Modalités de paiement */}
+    <div className="py-24 bg-[#FBFAF7]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Financement</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Modalités de paiement</h2>
+          <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
+          <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed text-justify sm:text-center">
+            Un paiement en deux fois est proposé pour chaque formation, afin d'accompagner sereinement votre projet professionnel.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-8">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
+            <div className="w-16 h-16 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center mb-5">
+              <CreditCard className="w-8 h-8" />
+            </div>
+            <div className="text-5xl font-black text-[#7C3AED] mb-3">70%</div>
+            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début de la formation</div>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
+            <div className="w-16 h-16 rounded-full bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center mb-5">
+              <CreditCard className="w-8 h-8" />
+            </div>
+            <div className="text-5xl font-black text-[#032b5f] mb-3">30%</div>
+            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début du stage</div>
+          </div>
+        </div>
+
+        <div className="mt-10 text-center">
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="inline-flex items-center gap-2 bg-[#032b5f] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors uppercase text-sm tracking-wider shadow-lg"
+          >
+            <Send className="w-4 h-4" /> Construire mon plan de financement
+          </button>
         </div>
       </div>
     </div>
@@ -1812,19 +1870,6 @@ const Tarifs = ({ setCurrentPage }) => {
             </button>
           ))}
         </div>
-
-        <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-          <h2 className="text-2xl font-extrabold text-[#032b5f] mb-3" style={{ fontFamily: "'Butler', serif" }}>Facilités de paiement</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-6">
-            Un paiement en deux fois est proposé pour chaque formation : <strong className="text-[#032b5f]">70% avant le début de la formation</strong> et <strong className="text-[#032b5f]">30% avant le début du stage</strong>. Contactez notre service admissions pour construire votre plan de financement.
-          </p>
-          <button
-            onClick={() => setCurrentPage('contact')}
-            className="inline-flex items-center gap-2 bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-colors uppercase text-sm tracking-wider shadow-lg"
-          >
-            <Send className="w-4 h-4" /> Demander un devis
-          </button>
-        </div>
       </div>
 
       <RelatedLinks
@@ -1849,13 +1894,12 @@ const PolePage = ({ pole, setCurrentPage }) => (
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h1>
-            <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed text-justify">{pole.longDescription}</p>
       </div>
     </div>
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <h2 className="text-2xl md:text-4xl font-extrabold text-[#032b5f] mb-8" style={{ fontFamily: "'Butler', serif" }}>
-        Formations & Métiers de ce Pôle
+        Formations & Métiers
       </h2>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -1934,9 +1978,18 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               <BookOpen className="w-7 h-7 text-[#7C3AED] mr-3" />
               Le Métier : bien plus qu'un poste
             </h2>
-            <p className="text-gray-700 text-lg leading-relaxed text-justify mb-6">
-              {metier.longDesc}
-            </p>
+            <div className="md:flex md:gap-8 mb-6">
+              <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
+                <img
+                  src={metier.image}
+                  alt={metier.title}
+                  className="w-full h-56 md:h-full rounded-2xl object-cover shadow-md"
+                />
+              </div>
+              <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5">
+                {metier.longDesc}
+              </p>
+            </div>
             {ROLE_DETAILS[metier.id] && (
               <div className="mb-6 bg-violet-50 p-6 rounded-xl border border-violet-100">
                 <h4 className="font-bold text-[#032b5f] mb-3 text-lg font-serif">Le Rôle</h4>
@@ -1963,6 +2016,13 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Les compétences que vous allez développer
               </h2>
+              <div className="mb-6 rounded-2xl overflow-hidden shadow-md">
+                <img
+                  src={excellenceManagementImg}
+                  alt="Compétences professionnelles en hôtellerie"
+                  className="w-full h-48 md:h-64 object-cover"
+                />
+              </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {METIER_EXTRA[metier.id].competences.map((competence, i) => (
                   <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
@@ -2000,9 +2060,18 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Users className="w-7 h-7 text-[#7C3AED] mr-3" />
                 À qui s'adresse cette formation ?
               </h2>
-              <p className="text-gray-700 text-lg leading-relaxed text-justify">
-                {METIER_EXTRA[metier.id].publicVise}
-              </p>
+              <div className="md:flex md:gap-8 md:items-center">
+                <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5 md:order-1">
+                  {METIER_EXTRA[metier.id].publicVise}
+                </p>
+                <div className="md:w-2/5 mt-6 md:mt-0 md:order-2 shrink-0">
+                  <img
+                    src={pole.image}
+                    alt={pole.title}
+                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
+                  />
+                </div>
+              </div>
             </section>
           )}
 
@@ -2012,14 +2081,23 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Globe2 className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Vos perspectives après la formation
               </h2>
-              <ul className="space-y-3">
-                {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
-                  <li key={i} className="flex items-start">
-                    <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-lg text-justify">{perspective}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="md:flex md:gap-8">
+                <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
+                  <img
+                    src={heroSlide1Img}
+                    alt="Perspectives de carrière en hôtellerie"
+                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
+                  />
+                </div>
+                <ul className="space-y-3 md:w-3/5">
+                  {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
+                    <li key={i} className="flex items-start">
+                      <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                      <span className="text-gray-700 text-lg text-justify">{perspective}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           )}
         </div>
