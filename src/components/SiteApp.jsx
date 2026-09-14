@@ -1587,7 +1587,7 @@ const Formations = ({ setCurrentPage }) => (
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
+        Choisissez votre voie parmi nos 4 pôles spécialisés pour b��tir une carrière d'exception.
       </p>
     </div>
 
@@ -2016,13 +2016,6 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Les compétences que vous allez développer
               </h2>
-              <div className="mb-6 rounded-2xl overflow-hidden shadow-md">
-                <img
-                  src={excellenceManagementImg}
-                  alt="Compétences professionnelles en hôtellerie"
-                  className="w-full h-48 md:h-64 object-cover"
-                />
-              </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {METIER_EXTRA[metier.id].competences.map((competence, i) => (
                   <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
