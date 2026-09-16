@@ -23,6 +23,9 @@ import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jp
 import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
+import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
+import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
+import roleChefDeRangImg from "@/assets/formations/role-chef-de-rang.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -250,6 +253,45 @@ const FORMATIONS = [
           "Section 1 — Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
+        ]
+      },
+      {
+        id: 'directeur-restaurant',
+        title: 'Directeur de Restaurant',
+        shortDesc: 'Le stratège qui pilote la performance globale et l\'image d\'un restaurant.',
+        longDesc: 'Le Directeur de Restaurant est le garant de la rentabilité, de la qualité de service et de l\'image de marque de l\'établissement. Cette formation prépare à la gestion globale d\'un restaurant : pilotage financier, management des équipes de salle et de cuisine, relation clientèle, marketing et développement commercial, dans le respect des standards de la restauration haut de gamme.',
+        image: roleDirecteurRestaurantImg,
+        price: 699000,
+        sections: [
+          "Section 1 — Stratégie commerciale, gestion financière et rentabilité",
+          "Section 2 — Management des équipes de salle et de cuisine",
+          "Section 3 — Expérience client, image de marque et développement"
+        ]
+      },
+      {
+        id: 'chef-cuisine',
+        title: 'Chef de Cuisine',
+        shortDesc: 'Le créateur culinaire qui dirige la brigade et façonne l\'identité gastronomique.',
+        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularité de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
+        image: roleChefCuisineImg,
+        price: 599000,
+        sections: [
+          "Section 1 — Création de la carte et techniques culinaires avancées",
+          "Section 2 — Management de la brigade et organisation du service",
+          "Section 3 — Gestion des coûts, approvisionnements et hygiène HACCP"
+        ]
+      },
+      {
+        id: 'chef-de-rang',
+        title: 'Chef de Rang',
+        shortDesc: 'Le professionnel de salle qui orchestre le service d\'un rang de tables avec élégance.',
+        longDesc: 'Le Chef de Rang assure le service complet d\'un rang de tables, de l\'accueil du client à l\'encaissement, en passant par le conseil sur la carte et le service à l\'assiette ou au guéridon. Cette formation développe la technique de service, la connaissance des mets et des vins, ainsi que le sens du relationnel indispensable à la restauration haut de gamme.',
+        image: roleChefDeRangImg,
+        price: 499000,
+        sections: [
+          "Section 1 — Accueil, conseil client et prise de commande",
+          "Section 2 — Techniques de service à l'assiette et au guéridon",
+          "Section 3 — Accord mets-vins et gestion de l'encaissement"
         ]
       }
     ]
@@ -505,6 +547,36 @@ const DIRECTEUR_HOTEL_ROLE = {
     "Représenter l'établissement auprès des partenaires et investisseurs",
   ],
 };
+const DIRECTEUR_RESTAURANT_ROLE = {
+  role: "Le directeur de restaurant pilote la performance globale de l'établissement : rentabilité, image de marque et excellence de l'expérience client, en salle comme en cuisine.",
+  fonctions: [
+    "Définir et piloter la stratégie commerciale et financière du restaurant",
+    "Manager les équipes de salle et de cuisine dans leur ensemble",
+    "Garantir la qualité de service et la satisfaction client",
+    "Piloter les achats, les coûts matières et la rentabilité",
+    "Développer la clientèle, l'image de marque et les partenariats",
+  ],
+};
+const CHEF_CUISINE_ROLE = {
+  role: "Le chef de cuisine dirige la brigade et façonne l'identité gastronomique du restaurant, entre créativité culinaire, exigence technique et gestion opérationnelle.",
+  fonctions: [
+    "Créer et faire évoluer la carte et les menus",
+    "Diriger, former et coordonner l'ensemble de la brigade",
+    "Garantir la qualité, la régularité et la présentation des plats",
+    "Gérer les achats, les coûts matières et les stocks",
+    "Veiller au strict respect des normes d'hygiène et de sécurité alimentaire",
+  ],
+};
+const CHEF_DE_RANG_ROLE = {
+  role: "Le chef de rang orchestre le service complet d'un rang de tables, de l'accueil du client jusqu'à l'encaissement, avec technicité et élégance.",
+  fonctions: [
+    "Accueillir les clients et présenter la carte avec conseil personnalisé",
+    "Prendre les commandes et coordonner leur transmission en cuisine",
+    "Assurer le service à l'assiette ou au guéridon selon les standards de la maison",
+    "Proposer des accords mets-vins adaptés aux attentes du client",
+    "Gérer l'addition, l'encaissement et le suivi de la satisfaction client",
+  ],
+};
 
 const ROLE_DETAILS = {
   gouvernante: GOUVERNANTE_ROLE,
@@ -531,6 +603,9 @@ const ROLE_DETAILS = {
   'chef-de-reception': CHEF_RECEPTION_ROLE,
   'anglais-tourisme-hotellerie': ANGLAIS_ROLE,
   'directeur-hotel': DIRECTEUR_HOTEL_ROLE,
+  'directeur-restaurant': DIRECTEUR_RESTAURANT_ROLE,
+  'chef-cuisine': CHEF_CUISINE_ROLE,
+  'chef-de-rang': CHEF_DE_RANG_ROLE,
 };
 
 /**
@@ -779,6 +854,55 @@ const DIRECTEUR_HOTEL_EXTRA = {
   ],
 };
 
+const DIRECTEUR_RESTAURANT_EXTRA = {
+  competences: [
+    "Vision stratégique et sens des affaires appliqué à la restauration",
+    "Leadership capable de fédérer des équipes de salle et de cuisine",
+    "Sens aigu des chiffres, des coûts matières et de la rentabilité",
+    "Diplomatie et posture de représentation face aux partenaires et investisseurs",
+    "Capacité à incarner et transmettre une culture d'excellence à tous les niveaux",
+  ],
+  publicVise: "Cette formation de haut niveau s'adresse aux professionnels expérimentés de la restauration souhaitant accéder à la direction générale, ainsi qu'aux profils entrepreneuriaux visant l'ouverture ou la gestion d'un établissement.",
+  perspectives: [
+    "Directeur ou Directrice de restaurants indépendants ou de chaînes",
+    "Postes de direction au sein de groupes de restauration",
+    "Évolution vers la direction de plusieurs établissements ou d'un groupe",
+    "Un sommet de carrière accessible aux profils les plus déterminés",
+  ],
+};
+const CHEF_CUISINE_EXTRA = {
+  competences: [
+    "Créativité culinaire et capacité à développer une identité de cuisine propre",
+    "Leadership et exigence pour diriger une brigade au quotidien",
+    "Rigueur dans la gestion des coûts matières et des approvisionnements",
+    "Sens aigu de l'hygiène et de la sécurité alimentaire (HACCP)",
+    "Résistance au stress et à la cadence intense des services",
+  ],
+  publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilité créative.",
+  perspectives: [
+    "Chef de Cuisine dans des restaurants, hôtels et palaces",
+    "Évolution vers Chef Exécutif ou Directeur de la Restauration",
+    "Intégration dans les brigades de la haute gastronomie africaine et internationale",
+    "Un métier de prestige au cœur de l'identité culinaire d'un établissement",
+  ],
+};
+const CHEF_DE_RANG_EXTRA = {
+  competences: [
+    "Excellente mémoire et sens du détail dans le suivi de plusieurs tables",
+    "Élégance du geste et du maintien tout au long du service",
+    "Connaissance fine des mets, des vins et des accords mets-vins",
+    "Aisance commerciale pour conseiller et valoriser la carte",
+    "Résistance au rythme intense du service et sens de l'anticipation",
+  ],
+  publicVise: "Ce métier s'adresse aux serveurs expérimentés souhaitant se spécialiser et gagner en autonomie sur un rang de tables, ainsi qu'aux passionnés de restauration haut de gamme désireux de maîtriser l'art du service à la française.",
+  perspectives: [
+    "Chef de Rang dans des restaurants gastronomiques, hôtels et palaces",
+    "Évolution vers Maître d'Hôtel puis Directeur de Restaurant",
+    "Intégration dans les établissements étoilés et de haute restauration",
+    "Un métier valorisant, porte d'entrée vers l'encadrement en salle",
+  ],
+};
+
 const METIER_EXTRA = {
   gouvernante: GOUVERNANTE_EXTRA,
   'gouvernant-generale': GOUVERNANTE_EXTRA,
@@ -804,6 +928,9 @@ const METIER_EXTRA = {
   'chef-de-reception': CHEF_RECEPTION_EXTRA,
   'anglais-tourisme-hotellerie': ANGLAIS_EXTRA,
   'directeur-hotel': DIRECTEUR_HOTEL_EXTRA,
+  'directeur-restaurant': DIRECTEUR_RESTAURANT_EXTRA,
+  'chef-cuisine': CHEF_CUISINE_EXTRA,
+  'chef-de-rang': CHEF_DE_RANG_EXTRA,
 };
 
 const HeroSlider = ({ setCurrentPage }) => {
@@ -1587,7 +1714,7 @@ const Formations = ({ setCurrentPage }) => (
       <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
+        Choisissez votre voie parmi nos 4 pôles spécialisés pour b����tir une carrière d'exception.
       </p>
     </div>
 
@@ -2016,13 +2143,6 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Les compétences que vous allez développer
               </h2>
-              <div className="mb-6 rounded-2xl overflow-hidden shadow-md">
-                <img
-                  src={excellenceManagementImg}
-                  alt="Compétences professionnelles en hôtellerie"
-                  className="w-full h-48 md:h-64 object-cover"
-                />
-              </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {METIER_EXTRA[metier.id].competences.map((competence, i) => (
                   <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
@@ -2109,6 +2229,16 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             </h3>
             
             <div className="space-y-6">
+              {metier.price && (
+                <div className="flex items-start">
+                  <CreditCard className="w-6 h-6 text-[#7C3AED] mr-4 flex-shrink-0 mt-1" />
+                  <div>
+                    <div className="text-sm font-bold text-[#032b5f]">Tarif de la formation</div>
+                    <div className="text-[#7C3AED] font-black text-lg">{formatFcfa(metier.price)}</div>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-start">
                 <Clock className="w-6 h-6 text-[#7C3AED] mr-4 flex-shrink-0 mt-1" />
                 <div>
