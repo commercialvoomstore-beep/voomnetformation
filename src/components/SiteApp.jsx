@@ -1,5 +1,5 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
-import logoVoomnet from "@/assets/formations/logo-voomnet.jpg";
+import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
 import talentsPresenceImg from "@/assets/talents-presence.png";
 import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
