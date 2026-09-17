@@ -1,5 +1,5 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
-import logoVoomnet from "@/assets/logo-voomnet.png";
+import logoVoomnet from "@/assets/formations/logo-voomnet.jpg";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
 import talentsPresenceImg from "@/assets/talents-presence.png";
 import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 — Management des équipes bar et restaurant",
+          "Section 1 ��� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
