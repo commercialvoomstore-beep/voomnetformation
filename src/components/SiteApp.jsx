@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 ��� Management des équipes bar et restaurant",
+          "Section 1 ����� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -1056,9 +1056,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                  <span className="truncate">contact@voomnetformation.ci</span>
                </a>
              </div>
-             <span className="hidden xl:inline uppercase tracking-[0.28em] text-white/60 text-[10px]">
-               Institut d'Excellence — Hôtellerie &amp; Restauration
-             </span>
+
            </div>
          </div>
        </div>
@@ -1079,9 +1077,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                      <span className="text-[#032b5f]">Voomnet</span>
                      <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
                    </span>
-                  <span className="hidden xl:block mt-1 text-[9px] font-medium tracking-[0.28em] text-[#032b5f]/50 uppercase whitespace-nowrap" style={{ fontFamily: "'Jost', sans-serif" }}>
-                    Hôtellerie &amp; Restauration
-                  </span>
+
                 </span>
               </div>
             </div>
@@ -3088,7 +3084,7 @@ const Footer = ({ setCurrentPage }) => {
               <div className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Lundi — Vendredi</p>
+                  <p className="text-sm font-semibold text-white">Lundi �� Vendredi</p>
                   <p className="text-sm text-gray-400">08h00 — 17h00</p>
                 </div>
               </div>
