@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 — Management des équipes bar et restaurant",
+          "Section 1 ��� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
