@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 ����� Management des équipes bar et restaurant",
+          "Section 1 ������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -1070,15 +1070,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 <img
                   src={logoVoomnet}
                   alt="Logo VOOMNET Formation"
-                  className="h-9 min-[380px]:h-10 sm:h-11 lg:h-12 xl:h-14 w-auto object-contain flex-shrink-0"
+                  className="h-14 min-[380px]:h-16 sm:h-20 lg:h-24 xl:h-28 w-auto max-w-[min(78vw,420px)] object-contain object-left flex-shrink-0"
                 />
-                 <span className="ml-1.5 min-[380px]:ml-2 sm:ml-3 pl-1.5 min-[380px]:pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[13px] min-[380px]:text-[16px] sm:text-xl xl:text-2xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                   <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
-                     <span className="text-[#032b5f]">Voomnet</span>
-                     <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
-                   </span>
-
-                </span>
               </div>
             </div>
 
