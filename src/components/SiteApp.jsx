@@ -1,6 +1,7 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
+import marieAudreyTadeImg from "@/assets/marie-audrey-tade.png";
 import talentsPresenceImg from "@/assets/talents-presence.png";
 import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import testimonialMariamImg from "@/assets/testimonial-mariam.png";
@@ -1306,6 +1307,41 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 const Home = ({ setCurrentPage }) => (
   <div className="animate-fade-in">
     <HeroSlider setCurrentPage={setCurrentPage} />
+
+    <section className="bg-[#FBFAF7] py-20 sm:py-24" aria-labelledby="fondatrice-title">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
+          <div className="overflow-hidden rounded-3xl border border-[#C9A44C]/30 bg-white shadow-xl">
+            <img
+              src={marieAudreyTadeImg}
+              alt="Mme Marie-Audrey Tadé, consultante et formatrice en hôtellerie"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+          <div>
+            <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-3 block">Notre expertise</span>
+            <h2 id="fondatrice-title" className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-5" style={{ fontFamily: "'Butler', serif" }}>
+              Mme Marie-Audrey Tadé
+            </h2>
+            <p className="text-xl font-bold text-[#1f1a17] mb-5">
+              Consultante &amp; Formatrice en Hôtellerie, Management &amp; Excellence Opérationnelle
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+              Avec plus de 20 années d'expérience internationale en Australie et en Côte d'Ivoire, elle accompagne les établissements hôteliers, structures touristiques et entreprises de restauration dans l'amélioration de leur performance opérationnelle, la qualité de leurs services et le développement des compétences de leurs équipes.
+            </p>
+            <div className="border-l-4 border-[#C9A44C] pl-5">
+              <h3 className="text-lg font-bold text-[#032b5f] mb-3">Spécialisations</h3>
+              <ul className="space-y-2 text-gray-700 text-base md:text-lg">
+                <li>Formation professionnelle bilingue français-anglais : conception pédagogique et évaluation des compétences</li>
+                <li>Excellence opérationnelle : audit qualité, conformité HACCP et standards internationaux</li>
+                <li>Management : leadership d'équipe, supervision opérationnelle et gestion de service</li>
+                <li>Consultance stratégique : diagnostic opérationnel, recommandations et accompagnement du changement</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     {/* Galerie Visuelle Dynamique (Images entières avec descriptions) */}
     <div className="py-24 bg-white">
