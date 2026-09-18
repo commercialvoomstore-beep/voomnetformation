@@ -1,6 +1,7 @@
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
+import marieAudreyTadeImg from "@/assets/marie-audrey-tade.png";
 import talentsPresenceImg from "@/assets/talents-presence.png";
 import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import testimonialMariamImg from "@/assets/testimonial-mariam.png";
@@ -17,6 +18,9 @@ import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
 import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
 import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
 import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
+import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
+import roleChefEtageImg from "@/assets/formations/role-chef-etage.jpg";
+import roleChefDeReceptionImg from "@/assets/formations/role-chef-de-reception.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
 import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
 import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
@@ -24,6 +28,7 @@ import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
+import roleResponsableBarImg from "@/assets/formations/role-responsable-bar.jpg";
 import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import roleChefDeRangImg from "@/assets/formations/role-chef-de-rang.jpg";
 import React, { useEffect, useState } from 'react';
@@ -137,11 +142,11 @@ const FORMATIONS = [
     image: poleHebergementImg,
     roles: [
       {
-        id: 'gouvernante',
-        title: 'Gouvernante générale',
-        shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
-        longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
-        image: poleHebergementImg,
+id: 'gouvernante',
+  title: 'Gouvernante générale',
+  shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
+  longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
+  image: roleGouvernanteImg,
         sections: [
           "Section 1 — Organisation et supervision du service d'étage",
           "Section 2 — Contrôle qualité et inspection",
@@ -152,7 +157,7 @@ const FORMATIONS = [
         id: 'valet-femme-chambre',
         title: 'Valet / Femme de chambre',
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
-        longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
+        longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discr��tion face aux clients.',
         image: roleValetFemmeChambreImg,
         sections: [
           "Section 1 — Techniques de nettoyage et remise en état",
@@ -173,11 +178,11 @@ const FORMATIONS = [
         ]
       },
       {
-        id: 'chef-detage',
-        title: 'Chef d\'Étage',
-        shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
-        longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
-        image: poleHebergementImg,
+id: 'chef-detage',
+  title: 'Chef d\'Étage',
+  shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
+  longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
+  image: roleChefEtageImg,
         sections: [
           "Section 1 — Organisation et supervision des étages",
           "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
@@ -196,7 +201,7 @@ const FORMATIONS = [
     roles: [
       {
         id: 'serveur-hotesse',
-        title: 'Serveur / Hôtesse d\'accueil',
+        title: 'Serveur',
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: roleServeurHotesseImg,
@@ -232,7 +237,7 @@ const FORMATIONS = [
       },
       {
         id: 'bar-mixology',
-        title: 'Bar / Mixology',
+        title: 'Barman / Barmaid',
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
         image: roleBarMixologyImg,
@@ -248,9 +253,9 @@ const FORMATIONS = [
         title: 'Responsable Bar',
         shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
-        image: roleBarMixologyImg,
-        sections: [
-          "Section 1 ����� Management des équipes bar et restaurant",
+  image: roleResponsableBarImg,
+  sections: [
+  "Section 1 ������������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -272,7 +277,7 @@ const FORMATIONS = [
         id: 'chef-cuisine',
         title: 'Chef de Cuisine',
         shortDesc: 'Le créateur culinaire qui dirige la brigade et façonne l\'identité gastronomique.',
-        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularité de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
+        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularit�� de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
         image: roleChefCuisineImg,
         price: 599000,
         sections: [
@@ -306,7 +311,7 @@ const FORMATIONS = [
     roles: [
       {
         id: 'receptionniste',
-        title: 'Réceptionniste et Agent d\'accueil',
+        title: 'Réceptionniste',
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: roleReceptionnisteImg,
@@ -341,11 +346,11 @@ const FORMATIONS = [
         ]
       },
       {
-        id: 'chef-de-reception',
-        title: 'Chef de Réception',
-        shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
-        longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-        image: roleConciergeImg,
+id: 'chef-de-reception',
+  title: 'Chef de Réception',
+  shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
+  longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
+  image: roleChefDeReceptionImg,
         sections: [
           "Section 1 — Management de l'équipe d'accueil",
           "Section 2 — Maîtrise des PMS, réservations et revenue management",
@@ -478,7 +483,7 @@ const BAR_MIXOLOGY_ROLE = {
   ],
 };
 const RESPONSABLE_BAR_ROLE = {
-  role: "Le responsable bar pilote la performance commerciale et opérationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
+  role: "Le responsable bar pilote la performance commerciale et op������rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
   fonctions: [
     "Manager et planifier l'équipe de bar",
     "Concevoir les cartes de boissons et cocktails",
@@ -687,7 +692,7 @@ const SERVEUR_EXTRA = {
   ],
   publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
   perspectives: [
-    "Serveur ou Hôtesse d'accueil dans la restauration haut de gamme",
+    "Serveur dans la restauration haut de gamme",
     "Évolution vers Chef de rang puis Maître d'hôtel",
     "Intégration dans les hôtels, restaurants gastronomiques et palaces",
     "Un métier ouvrant sur de nombreuses opportunités à l'international",
@@ -878,10 +883,10 @@ const CHEF_CUISINE_EXTRA = {
     "Sens aigu de l'hygiène et de la sécurité alimentaire (HACCP)",
     "Résistance au stress et à la cadence intense des services",
   ],
-  publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilité créative.",
+  publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilit�� créative.",
   perspectives: [
     "Chef de Cuisine dans des restaurants, hôtels et palaces",
-    "Évolution vers Chef Exécutif ou Directeur de la Restauration",
+    "Évolution vers Chef Ex��cutif ou Directeur de la Restauration",
     "Intégration dans les brigades de la haute gastronomie africaine et internationale",
     "Un métier de prestige au cœur de l'identité culinaire d'un établissement",
   ],
@@ -1069,16 +1074,9 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
-                  alt="Logo VOOMNET Formation"
-                  className="h-9 min-[380px]:h-10 sm:h-11 lg:h-12 xl:h-14 w-auto object-contain flex-shrink-0"
+  alt="Logo de l'établissement"
+                  className="h-14 min-[380px]:h-16 sm:h-20 lg:h-24 xl:h-28 w-auto max-w-[min(78vw,420px)] object-contain object-left flex-shrink-0"
                 />
-                 <span className="ml-1.5 min-[380px]:ml-2 sm:ml-3 pl-1.5 min-[380px]:pl-2 sm:pl-3 border-l xl:border-l border-[#C9A44C]/60 text-[13px] min-[380px]:text-[16px] sm:text-xl xl:text-2xl font-semibold uppercase tracking-tight flex flex-col leading-tight min-w-0 whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                   <span className="flex flex-col sm:flex-row sm:items-center leading-tight whitespace-nowrap" data-no-translate>
-                     <span className="text-[#032b5f]">Voomnet</span>
-                     <span className="text-[#C9A44C] sm:ml-1.5">Formation</span>
-                   </span>
-
-                </span>
               </div>
             </div>
 
@@ -1314,6 +1312,41 @@ const Home = ({ setCurrentPage }) => (
   <div className="animate-fade-in">
     <HeroSlider setCurrentPage={setCurrentPage} />
 
+    <section className="bg-[#FBFAF7] py-20 sm:py-24" aria-labelledby="fondatrice-title">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
+          <div className="overflow-hidden rounded-3xl border border-[#C9A44C]/30 bg-white shadow-xl">
+            <img
+              src={marieAudreyTadeImg}
+              alt="Mme Marie-Audrey Tadé, consultante et formatrice en hôtellerie"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+          <div>
+            <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-3 block">Notre expertise</span>
+            <h2 id="fondatrice-title" className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-5" style={{ fontFamily: "'Butler', serif" }}>
+              Mme Marie-Audrey Tadé
+            </h2>
+            <p className="text-xl font-bold text-[#1f1a17] mb-5">
+              Consultante &amp; Formatrice en Hôtellerie, Management &amp; Excellence Opérationnelle
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+              Avec plus de 20 années d'expérience internationale en Australie et en Côte d'Ivoire, elle accompagne les établissements hôteliers, structures touristiques et entreprises de restauration dans l'amélioration de leur performance opérationnelle, la qualité de leurs services et le développement des compétences de leurs équipes.
+            </p>
+            <div className="border-l-4 border-[#C9A44C] pl-5">
+              <h3 className="text-lg font-bold text-[#032b5f] mb-3">Spécialisations</h3>
+              <ul className="space-y-2 text-gray-700 text-base md:text-lg">
+                <li>Formation professionnelle bilingue français-anglais : conception pédagogique et évaluation des compétences</li>
+                <li>Excellence opérationnelle : audit qualité, conformité HACCP et standards internationaux</li>
+                <li>Management : leadership d'équipe, supervision opérationnelle et gestion de service</li>
+                <li>Consultance stratégique : diagnostic opérationnel, recommandations et accompagnement du changement</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     {/* Galerie Visuelle Dynamique (Images entières avec descriptions) */}
     <div className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1459,7 +1492,7 @@ const Home = ({ setCurrentPage }) => (
           {[
             {
               question: "Quelles sont les formations proposées ?",
-              answer: "VOOMNET FORMATION propose des parcours certifiants en Hébergement, Restauration et Bar / Mixology, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
+              answer: "VOOMNET FORMATION propose des parcours certifiants en Hébergement, Restauration et Barman / Barmaid, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
             },
             {
               question: "Quels sont les prérequis pour s'inscrire ?",
@@ -1612,13 +1645,13 @@ const Home = ({ setCurrentPage }) => (
     {/* Aperçu des 4 Pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 flex flex-col items-center">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
@@ -1715,7 +1748,7 @@ const Formations = ({ setCurrentPage }) => (
     </div>
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
         {FORMATIONS.map(pole => (
           <div
             key={pole.id}
@@ -1754,7 +1787,7 @@ const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
     onClick={() => setCurrentPage(`metier-${metier.id}`)}
-    className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px]"
+    className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px] min-h-[380px] w-full"
   >
     <img
       src={metier.image}
@@ -2025,12 +2058,12 @@ const PolePage = ({ pole, setCurrentPage }) => (
         Formations & Métiers
       </h2>
       
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {pole.roles.map((metier) => (
-          <div
-            key={metier.id}
-            onClick={() => setCurrentPage(`metier-${metier.id}`)}
-            className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px]"
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 auto-rows-fr items-stretch justify-items-stretch">
+          {pole.roles.map((metier) => (
+            <div
+              key={metier.id}
+              onClick={() => setCurrentPage(`metier-${metier.id}`)}
+              className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/60 to-[#032b5f]/5 group-hover:from-[#032b5f]/95 transition-colors"></div>
@@ -3010,12 +3043,9 @@ const Footer = ({ setCurrentPage }) => {
             <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
               <img 
                 src={logoVoomnet} 
-                alt="Logo VOOMNET Formation" 
-                className="h-10 w-auto object-contain"
+                alt="Logo de l'établissement" 
+                className="h-14 w-auto max-w-[280px] object-contain"
               />
-              <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }} data-no-translate>
-                Voomnet <span className="text-[#7C3AED]">Formation</span>
-              </span>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed mb-6">
               Institut d'excellence dédié aux métiers de l'hôtellerie, de la restauration et du tourisme. Nous formons les professionnels de demain à travers une pédagogie exigeante, des certifications reconnues et un accompagnement vers l'emploi.
