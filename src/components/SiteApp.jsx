@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 ��������� Management des équipes bar et restaurant",
+          "Section 1 ����������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -881,7 +881,7 @@ const CHEF_CUISINE_EXTRA = {
   publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilité créative.",
   perspectives: [
     "Chef de Cuisine dans des restaurants, hôtels et palaces",
-    "Évolution vers Chef Exécutif ou Directeur de la Restauration",
+    "Évolution vers Chef Ex��cutif ou Directeur de la Restauration",
     "Intégration dans les brigades de la haute gastronomie africaine et internationale",
     "Un métier de prestige au cœur de l'identité culinaire d'un établissement",
   ],
@@ -1069,7 +1069,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
-                  alt="Logo VOOMNET Formation"
+  alt="Logo de l'établissement"
                   className="h-14 min-[380px]:h-16 sm:h-20 lg:h-24 xl:h-28 w-auto max-w-[min(78vw,420px)] object-contain object-left flex-shrink-0"
                 />
               </div>
