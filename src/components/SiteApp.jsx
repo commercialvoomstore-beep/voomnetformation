@@ -25,6 +25,7 @@ import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
+import roleResponsableBarImg from "@/assets/formations/role-responsable-bar.jpg";
 import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import roleChefDeRangImg from "@/assets/formations/role-chef-de-rang.jpg";
 import React, { useEffect, useState } from 'react';
@@ -249,9 +250,9 @@ const FORMATIONS = [
         title: 'Responsable Bar',
         shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
-        image: roleBarMixologyImg,
-        sections: [
-          "Section 1 ������������� Management des équipes bar et restaurant",
+  image: roleResponsableBarImg,
+  sections: [
+  "Section 1 ������������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
