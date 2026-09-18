@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 ������� Management des équipes bar et restaurant",
+          "Section 1 ��������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -272,7 +272,7 @@ const FORMATIONS = [
         id: 'chef-cuisine',
         title: 'Chef de Cuisine',
         shortDesc: 'Le créateur culinaire qui dirige la brigade et façonne l\'identité gastronomique.',
-        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularité de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
+        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularit�� de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
         image: roleChefCuisineImg,
         price: 599000,
         sections: [
@@ -1708,7 +1708,7 @@ const Formations = ({ setCurrentPage }) => (
     </div>
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
         {FORMATIONS.map(pole => (
           <div
             key={pole.id}
