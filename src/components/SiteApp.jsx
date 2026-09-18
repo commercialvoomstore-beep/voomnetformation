@@ -132,6 +132,19 @@ const WhatsAppIcon = ({ className }) => (
   </svg>
 );
 
+const FORMATION_PRICES = {
+  'directeur-hotel': 799000,
+  'directeur-restaurant': 699000,
+  'maitre-hotel': 499000,
+  gouvernante: 499000,
+  'bar-mixology': 399000,
+  'commis-cuisine': 399000,
+  'serveur-hotesse': 299000,
+  'valet-femme-chambre': 299000,
+  'audit-nuit': 299000,
+  receptionniste: 299000,
+};
+
 const FORMATIONS = [
   {
     id: 'hebergement',
@@ -142,8 +155,22 @@ const FORMATIONS = [
     image: poleHebergementImg,
     roles: [
       {
-id: 'gouvernante',
-  title: 'Gouvernante générale',
+        id: 'directeur-hotel',
+        title: 'Directeur d’Hôtel',
+        shortDesc: 'Le pilote stratégique de la performance et de l’excellence d’un établissement hôtelier.',
+        longDesc: 'Le Directeur d’Hôtel dirige l’ensemble de l’établissement, coordonne les services et garantit la satisfaction des clients, la performance financière et le respect des standards hôteliers.',
+        image: poleHebergementImg,
+        price: FORMATION_PRICES['directeur-hotel'],
+        sections: [
+          "Section 1 — Direction stratégique et pilotage de l’établissement",
+          "Section 2 — Management des équipes et qualité de service",
+          "Section 3 — Gestion financière, commerciale et expérience client"
+        ]
+      },
+      {
+        id: 'gouvernante',
+  title: 'Gouvernant / Gouvernante',
+  price: FORMATION_PRICES.gouvernante,
   shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
   longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
   image: roleGouvernanteImg,
@@ -155,7 +182,8 @@ id: 'gouvernante',
       },
       {
         id: 'valet-femme-chambre',
-        title: 'Valet / Femme de chambre',
+        title: 'Valet / Femme de Chambre',
+        price: FORMATION_PRICES['valet-femme-chambre'],
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
         longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discr��tion face aux clients.',
         image: roleValetFemmeChambreImg,
@@ -163,18 +191,6 @@ id: 'gouvernante',
           "Section 1 — Techniques de nettoyage et remise en état",
           "Section 2 — Normes d'hygiène, sécurité et protocoles",
           "Section 3 — Organisation du travail quotidien et relation client"
-        ]
-      },
-      {
-        id: 'equipier-etage',
-        title: 'Équipiers d\'étage / Agent sanitaire',
-        shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
-        longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
-        image: roleEquipierEtageImg,
-        sections: [
-          "Section 1 — Entretien des parties communes et circulation",
-          "Section 2 — Hygiène sanitaire et gestion des déchets",
-          "Section 3 — Sécurité, maintenance de premier niveau"
         ]
       },
       {
@@ -202,6 +218,7 @@ id: 'chef-detage',
       {
         id: 'serveur-hotesse',
         title: 'Serveur',
+        price: FORMATION_PRICES['serveur-hotesse'],
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: roleServeurHotesseImg,
@@ -213,7 +230,8 @@ id: 'chef-detage',
       },
       {
         id: 'maitre-hotel',
-        title: 'Maître d\'hôtel',
+        title: 'Maître d\'Hôtel',
+        price: FORMATION_PRICES['maitre-hotel'],
         shortDesc: 'Superviseur de l\'accueil et du service en salle, garant de l\'expérience client.',
         longDesc: 'Le maître d\'hôtel est le chef d\'orchestre du service en salle. Il accueille la clientèle VIP, coordonne les tables, supervise l\'équipe de salle, veille au respect des standards et résout les situations délicates avec diplomatie. Cette formation prépare aux responsabilités de direction de salle dans la restauration haut de gamme, avec un fort accent sur le management, le relationnel et l\'excellence opérationnelle.',
         image: roleMaitreHotelImg,
@@ -225,7 +243,8 @@ id: 'chef-detage',
       },
       {
         id: 'commis-cuisine',
-        title: 'Commis de cuisine',
+        title: 'Commis de Cuisine',
+        price: FORMATION_PRICES['commis-cuisine'],
         shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
         longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
         image: roleCommisCuisineImg,
@@ -238,6 +257,7 @@ id: 'chef-detage',
       {
         id: 'bar-mixology',
         title: 'Barman / Barmaid',
+        price: FORMATION_PRICES['bar-mixology'],
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
         image: roleBarMixologyImg,
@@ -262,9 +282,9 @@ id: 'chef-detage',
       },
       {
         id: 'directeur-restaurant',
-        title: 'Directeur de Restaurant',
+        title: 'Directeur de Restauration',
         shortDesc: 'Le stratège qui pilote la performance globale et l\'image d\'un restaurant.',
-        longDesc: 'Le Directeur de Restaurant est le garant de la rentabilité, de la qualité de service et de l\'image de marque de l\'établissement. Cette formation prépare à la gestion globale d\'un restaurant : pilotage financier, management des équipes de salle et de cuisine, relation clientèle, marketing et développement commercial, dans le respect des standards de la restauration haut de gamme.',
+        longDesc: 'Le Directeur de Restaurant est le garant de la rentabilité, de la qualité de service et de l\'image de marque de l\'établissement. Cette formation prépare à la gestion globale d\'un restaurant : pilotage financier, management des ��quipes de salle et de cuisine, relation clientèle, marketing et développement commercial, dans le respect des standards de la restauration haut de gamme.',
         image: roleDirecteurRestaurantImg,
         price: 699000,
         sections: [
@@ -273,32 +293,6 @@ id: 'chef-detage',
           "Section 3 — Expérience client, image de marque et développement"
         ]
       },
-      {
-        id: 'chef-cuisine',
-        title: 'Chef de Cuisine',
-        shortDesc: 'Le créateur culinaire qui dirige la brigade et façonne l\'identité gastronomique.',
-        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularit�� de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
-        image: roleChefCuisineImg,
-        price: 599000,
-        sections: [
-          "Section 1 — Création de la carte et techniques culinaires avancées",
-          "Section 2 — Management de la brigade et organisation du service",
-          "Section 3 — Gestion des coûts, approvisionnements et hygiène HACCP"
-        ]
-      },
-      {
-        id: 'chef-de-rang',
-        title: 'Chef de Rang',
-        shortDesc: 'Le professionnel de salle qui orchestre le service d\'un rang de tables avec élégance.',
-        longDesc: 'Le Chef de Rang assure le service complet d\'un rang de tables, de l\'accueil du client à l\'encaissement, en passant par le conseil sur la carte et le service à l\'assiette ou au guéridon. Cette formation développe la technique de service, la connaissance des mets et des vins, ainsi que le sens du relationnel indispensable à la restauration haut de gamme.',
-        image: roleChefDeRangImg,
-        price: 499000,
-        sections: [
-          "Section 1 — Accueil, conseil client et prise de commande",
-          "Section 2 — Techniques de service à l'assiette et au guéridon",
-          "Section 3 — Accord mets-vins et gestion de l'encaissement"
-        ]
-      }
     ]
   },
   {
@@ -312,6 +306,7 @@ id: 'chef-detage',
       {
         id: 'receptionniste',
         title: 'Réceptionniste',
+        price: FORMATION_PRICES.receptionniste,
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: roleReceptionnisteImg,
@@ -324,6 +319,7 @@ id: 'chef-detage',
       {
         id: 'audit-nuit',
         title: 'Audit de Nuit',
+        price: FORMATION_PRICES['audit-nuit'],
         shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
         longDesc: 'L\'agent d\'audit de nuit assure la cl��������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
         image: roleAuditNuitImg,
@@ -345,18 +341,7 @@ id: 'chef-detage',
           "Section 3 — Expérience client globale et demandes spéciales"
         ]
       },
-      {
-id: 'chef-de-reception',
-  title: 'Chef de Réception',
-  shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
-  longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-  image: roleChefDeReceptionImg,
-        sections: [
-          "Section 1 — Management de l'équipe d'accueil",
-          "Section 2 — Maîtrise des PMS, réservations et revenue management",
-          "Section 3 — Relation client, réclamations et service VIP"
-        ]
-      }
+
     ]
   },
   {
@@ -1112,7 +1097,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                       >
                         Tous les Pôles <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
                       </button>
-                      {FORMATIONS.map(pole => (
+                      {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
                         <button
                           key={pole.id}
                           onClick={() => { setCurrentPage(`pole-${pole.id}`); setShowDropdown(false); }}
@@ -1245,7 +1230,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               Toutes les Formations
             </button>
             <div className="pl-4 space-y-1 mt-1 border-l-2 border-[#C9A44C]/25 ml-4">
-              {FORMATIONS.map(pole => (
+              {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
                 <button
                   key={pole.id}
                   onClick={() => { setCurrentPage(`pole-${pole.id}`); setIsMenuOpen(false); }}
@@ -1652,7 +1637,7 @@ const Home = ({ setCurrentPage }) => (
         </div>
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
-          {FORMATIONS.map((pole) => (
+          {FORMATIONS.filter((pole) => pole.id !== 'langues').map((pole) => (
             <div
               key={pole.id}
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
@@ -1749,7 +1734,7 @@ const Formations = ({ setCurrentPage }) => (
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
-        {FORMATIONS.map(pole => (
+        {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
           <div
             key={pole.id}
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
@@ -1778,7 +1763,7 @@ const Formations = ({ setCurrentPage }) => (
     <RelatedLinks
       title="Accédez directement à nos pages"
       setCurrentPage={setCurrentPage}
-      links={[...FORMATIONS.map((p) => ({ page: `pole-${p.id}`, label: p.title, desc: p.description })), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
+      links={[...FORMATIONS.filter((pole) => pole.id !== 'langues').map((p) => ({ page: `pole-${p.id}`, label: p.title, desc: p.description })), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
     />
   </div>
 );
@@ -2059,7 +2044,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
       </h2>
       
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 auto-rows-fr items-stretch justify-items-stretch">
-          {pole.roles.map((metier) => (
+          {pole.roles.filter((role) => FORMATION_PRICES[role.id]).map((metier) => (
             <div
               key={metier.id}
               onClick={() => setCurrentPage(`metier-${metier.id}`)}
@@ -2912,7 +2897,7 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {FORMATIONS.map((pole) => (
+                    {FORMATIONS.filter((pole) => pole.id !== 'langues').map((pole) => (
                       <label key={pole.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={pole.id} required className="w-5 h-5 text-[#7C3AED]" />
                         <span className="ml-4 font-bold text-gray-700">{pole.title}</span>
@@ -3088,7 +3073,7 @@ const Footer = ({ setCurrentPage }) => {
           <div className="md:col-span-1 lg:col-span-2">
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Formations</h4>
             <ul className="space-y-3">
-              {FORMATIONS.map(formationLink)}
+              {FORMATIONS.filter((pole) => pole.id !== 'langues').map(formationLink)}
               {quickLink('Toutes les formations', 'formations')}
             </ul>
           </div>
