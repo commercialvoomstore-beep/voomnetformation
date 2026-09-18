@@ -80,13 +80,13 @@ export const METIER_SEO = {
     keywords: "formation barman Abidjan, cours de mixologie Côte d'Ivoire, technique de cocktails, gestion de bar de luxe",
   },
   receptionniste: {
-    title: "Réceptionniste et Agent d'accueil",
+    title: "Réceptionniste",
     pole: 'Pôle Réception / Réservation',
     shortDesc: "Premier et dernier sourire de l'hôtel, maître de l'accueil et de l'administratif.",
     price: 299000,
     seoTitle: "Formation Réceptionniste & agent d'Accueil à Abidjan",
     seoDescription:
-      "Formez-vous aux métiers de Réceptionniste et Agent d'accueil à Abidjan. Obtenez une certification internationale.",
+      "Formez-vous aux métiers de Réceptionniste à Abidjan. Obtenez une certification internationale.",
     keywords: "formation réceptionniste Abidjan, agent d'accueil hôtel Côte d'Ivoire, logiciel de réservation hôtelier, facturation check-in",
   },
   'audit-nuit': {

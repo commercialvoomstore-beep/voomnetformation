@@ -18,6 +18,9 @@ import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
 import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
 import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
 import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
+import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
+import roleChefEtageImg from "@/assets/formations/role-chef-etage.jpg";
+import roleChefDeReceptionImg from "@/assets/formations/role-chef-de-reception.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
 import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
 import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
@@ -139,11 +142,11 @@ const FORMATIONS = [
     image: poleHebergementImg,
     roles: [
       {
-        id: 'gouvernante',
-        title: 'Gouvernante générale',
-        shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
-        longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
-        image: poleHebergementImg,
+id: 'gouvernante',
+  title: 'Gouvernante générale',
+  shortDesc: 'Responsable suprême de la propreté, du standing et de l\'organisation des étages.',
+  longDesc: 'La gouvernante générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambres, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme en Afrique et à l\'international.',
+  image: roleGouvernanteImg,
         sections: [
           "Section 1 — Organisation et supervision du service d'étage",
           "Section 2 — Contrôle qualité et inspection",
@@ -175,11 +178,11 @@ const FORMATIONS = [
         ]
       },
       {
-        id: 'chef-detage',
-        title: 'Chef d\'Étage',
-        shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
-        longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
-        image: poleHebergementImg,
+id: 'chef-detage',
+  title: 'Chef d\'Étage',
+  shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
+  longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
+  image: roleChefEtageImg,
         sections: [
           "Section 1 — Organisation et supervision des étages",
           "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
@@ -308,7 +311,7 @@ const FORMATIONS = [
     roles: [
       {
         id: 'receptionniste',
-        title: 'Réceptionniste et Agent d\'accueil',
+        title: 'Réceptionniste',
         shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
         longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
         image: roleReceptionnisteImg,
@@ -343,11 +346,11 @@ const FORMATIONS = [
         ]
       },
       {
-        id: 'chef-de-reception',
-        title: 'Chef de Réception',
-        shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
-        longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-        image: roleConciergeImg,
+id: 'chef-de-reception',
+  title: 'Chef de Réception',
+  shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
+  longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
+  image: roleChefDeReceptionImg,
         sections: [
           "Section 1 — Management de l'équipe d'accueil",
           "Section 2 — Maîtrise des PMS, réservations et revenue management",
@@ -880,7 +883,7 @@ const CHEF_CUISINE_EXTRA = {
     "Sens aigu de l'hygiène et de la sécurité alimentaire (HACCP)",
     "Résistance au stress et à la cadence intense des services",
   ],
-  publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilité créative.",
+  publicVise: "Ce parcours s'adresse aux professionnels de cuisine expérimentés (chefs de partie, seconds) souhaitant accéder à la direction d'une brigade, ainsi qu'aux passionnés de gastronomie visant un poste à forte responsabilit�� créative.",
   perspectives: [
     "Chef de Cuisine dans des restaurants, hôtels et palaces",
     "Évolution vers Chef Ex��cutif ou Directeur de la Restauration",

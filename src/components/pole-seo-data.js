@@ -31,7 +31,7 @@ export const POLES_SEO = {
     title: 'Pôle Réception / Réservation',
     description:
       "Devenez l'ambassadeur de l'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d'exception.",
-    roles: ["Réceptionniste et Agent d'accueil", 'Audit de Nuit', 'Concierge et Responsable Client'],
+    roles: ["Réceptionniste", 'Audit de Nuit', 'Concierge et Responsable Client'],
     seoTitle: "Formation Réceptionniste & Conciergerie d'Hôtel | Voomnet Formation",
     seoDescription:
       "Devenez réceptionniste, agent d'accueil, auditeur de nuit ou concierge d'hôtel en Côte d'Ivoire. Maîtrisez la relation client et la facturation.",
