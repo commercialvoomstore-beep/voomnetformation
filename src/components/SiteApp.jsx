@@ -250,7 +250,7 @@ const FORMATIONS = [
         longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
         image: roleBarMixologyImg,
         sections: [
-          "Section 1 ����������� Management des équipes bar et restaurant",
+          "Section 1 ������������� Management des équipes bar et restaurant",
           "Section 2 — Création de cartes, mixologie et service des boissons",
           "Section 3 — Gestion commerciale, stocks et rentabilité"
         ]
@@ -1605,13 +1605,13 @@ const Home = ({ setCurrentPage }) => (
     {/* Aperçu des 4 Pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 flex flex-col items-center">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
