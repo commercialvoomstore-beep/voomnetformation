@@ -479,7 +479,7 @@ const BAR_MIXOLOGY_ROLE = {
   ],
 };
 const RESPONSABLE_BAR_ROLE = {
-  role: "Le responsable bar pilote la performance commerciale et opérationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
+  role: "Le responsable bar pilote la performance commerciale et op��rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
   fonctions: [
     "Manager et planifier l'équipe de bar",
     "Concevoir les cartes de boissons et cocktails",
@@ -3039,12 +3039,9 @@ const Footer = ({ setCurrentPage }) => {
             <div className="mb-6 flex items-center bg-white p-2.5 rounded-xl inline-flex shadow-md">
               <img 
                 src={logoVoomnet} 
-                alt="Logo VOOMNET Formation" 
-                className="h-10 w-auto object-contain"
+                alt="Logo de l'établissement" 
+                className="h-14 w-auto max-w-[280px] object-contain"
               />
-              <span className="ml-2 text-lg font-black uppercase text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }} data-no-translate>
-                Voomnet <span className="text-[#7C3AED]">Formation</span>
-              </span>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed mb-6">
               Institut d'excellence dédié aux métiers de l'hôtellerie, de la restauration et du tourisme. Nous formons les professionnels de demain à travers une pédagogie exigeante, des certifications reconnues et un accompagnement vers l'emploi.
