@@ -109,10 +109,10 @@ export const AGENT_MAITRISE_METIERS = [
   // Service en Salle
   {
     id: 'serveur-hote-accueil',
-    title: 'Serveur / Hôtesse d\'Accueil',
+    title: 'Serveur',
     category: 'agent-maitrise',
     shortDesc: 'Le visage souriant et efficace de l\'établissement, de l\'accueil au service à table.',
-    longDesc: 'Le Serveur et l\'Hôtesse d\'Accueil incarnent l\'image de l\'établissement dès l\'arrivée du client. Cette formation vous apprend à accueillir avec élégance, orienter et informer la clientèle, prendre et transmettre les commandes, servir à table selon les règles de l\'art et gérer la caisse. Vous maîtriserez les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
+    longDesc: 'Le Serveur incarne l\'image de l\'établissement dès l\'arrivée du client. Cette formation vous apprend à accueillir avec élégance, orienter et informer la clientèle, prendre et transmettre les commandes, servir à table selon les règles de l\'art et gérer la caisse. Vous maîtriserez les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
     image: 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Accueil, réservations et placement',
@@ -123,7 +123,7 @@ export const AGENT_MAITRISE_METIERS = [
   },
   {
     id: 'barman-mixologie',
-    title: 'Barman / Mixologie',
+    title: 'Barman / Barmaid',
     category: 'agent-maitrise',
     shortDesc: 'Le professionnel du bar qui allie technique de service et créativité des cocktails signatures.',
     longDesc: 'Le Barman et le spécialiste en Mixologie maîtrisent le service au comptoir, la préparation des boissons chaudes et froides, la création de cocktails originaux et le service responsable de l\'alcool. Cette formation allie techniques de service, connaissance des produits et des spiritueux, créativité, hygiène et relation client dans un environnement de bar professionnel.',

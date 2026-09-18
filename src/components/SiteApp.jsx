@@ -197,7 +197,7 @@ const FORMATIONS = [
     roles: [
       {
         id: 'serveur-hotesse',
-        title: 'Serveur / Hôtesse d\'accueil',
+        title: 'Serveur',
         shortDesc: 'Le visage souriant et efficace du service client, de l\'accueil au paiement.',
         longDesc: 'Le serveur et l\'hôtesse d\'accueil incarnent l\'image de l\'établissement. Cette formation vous apprend à accueillir avec élégance, prendre et transmettre les commandes, servir à table selon les règles de l\'art, gérer le port du plateau, le placement des clients et la caisse. Vous maîtriserez également les techniques de communication, la gestion des réclamations et les standards du service 5 étoiles.',
         image: roleServeurHotesseImg,
@@ -233,7 +233,7 @@ const FORMATIONS = [
       },
       {
         id: 'bar-mixology',
-        title: 'Bar / Mixology',
+        title: 'Barman / Barmaid',
         shortDesc: 'L\'art du service au bar, de la mixologie et du service responsable des boissons.',
         longDesc: 'Ce programme forme les professionnels du bar capables de servir les mets et boissons avec élégance, de maîtriser les techniques de service à table et au comptoir, d\'appliquer les règles du service responsable de l\'alcool, et de créer des cocktails signatures dans le respect des standards hôteliers internationaux.',
         image: roleBarMixologyImg,
@@ -688,7 +688,7 @@ const SERVEUR_EXTRA = {
   ],
   publicVise: "Ce métier s'adresse aux personnes dynamiques, souriantes et à l'aise avec le contact client, qu'elles débutent dans la restauration ou souhaitent professionnaliser une expérience déjà acquise. Résistance au rythme du service et sens de l'élégance sont des atouts majeurs.",
   perspectives: [
-    "Serveur ou Hôtesse d'accueil dans la restauration haut de gamme",
+    "Serveur dans la restauration haut de gamme",
     "Évolution vers Chef de rang puis Maître d'hôtel",
     "Intégration dans les hôtels, restaurants gastronomiques et palaces",
     "Un métier ouvrant sur de nombreuses opportunités à l'international",
@@ -1488,7 +1488,7 @@ const Home = ({ setCurrentPage }) => (
           {[
             {
               question: "Quelles sont les formations proposées ?",
-              answer: "VOOMNET FORMATION propose des parcours certifiants en Hébergement, Restauration et Bar / Mixology, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
+              answer: "VOOMNET FORMATION propose des parcours certifiants en Hébergement, Restauration et Barman / Barmaid, Réception & Réservation, ainsi qu'en Anglais professionnel du tourisme et de l'hôtellerie."
             },
             {
               question: "Quels sont les prérequis pour s'inscrire ?",
