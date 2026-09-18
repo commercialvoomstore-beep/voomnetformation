@@ -153,7 +153,7 @@ const FORMATIONS = [
         id: 'valet-femme-chambre',
         title: 'Valet / Femme de chambre',
         shortDesc: 'Les artisans de la propreté, du confort et de la mise en valeur des chambres.',
-        longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discrétion face aux clients.',
+        longDesc: 'Le valet et la femme de chambre sont les artisans invisibles de l\'excellence hôtelière. Cette formation vous enseigne les techniques rigoureuses de nettoyage, de remise en état et de mise en place des chambres et suites selon les standards internationaux. Vous maîtriserez l\'art du lit, le dressage de la salle de bain, le respect des protocoles d\'hygiène, ainsi que la gestion du temps et la discr��tion face aux clients.',
         image: roleValetFemmeChambreImg,
         sections: [
           "Section 1 — Techniques de nettoyage et remise en état",
@@ -479,7 +479,7 @@ const BAR_MIXOLOGY_ROLE = {
   ],
 };
 const RESPONSABLE_BAR_ROLE = {
-  role: "Le responsable bar pilote la performance commerciale et op����rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
+  role: "Le responsable bar pilote la performance commerciale et op������rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
   fonctions: [
     "Manager et planifier l'équipe de bar",
     "Concevoir les cartes de boissons et cocktails",
@@ -1783,7 +1783,7 @@ const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
     onClick={() => setCurrentPage(`metier-${metier.id}`)}
-    className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px]"
+    className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px] min-h-[380px] w-full"
   >
     <img
       src={metier.image}
@@ -2054,7 +2054,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
         Formations & Métiers
       </h2>
       
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr items-stretch">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr items-stretch justify-items-stretch">
           {pole.roles.map((metier) => (
             <div
               key={metier.id}
