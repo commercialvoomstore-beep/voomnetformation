@@ -209,7 +209,16 @@ export const AGENT_MAITRISE_METIERS = [
   },
 ];
 
-export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS];
+const RETIRED_METIER_IDS = new Set([
+  'chef-cuisine',
+  'chef-de-rang',
+  'chef-de-reception',
+  'equipier-etage',
+]);
+
+export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS].filter(
+  (metier) => !RETIRED_METIER_IDS.has(metier.id),
+);
 
 export function findMetierById(id) {
   return ALL_METIERS.find((m) => m.id === id);

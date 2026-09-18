@@ -166,18 +166,6 @@ id: 'gouvernante',
         ]
       },
       {
-        id: 'equipier-etage',
-        title: 'Équipiers d\'étage / Agent sanitaire',
-        shortDesc: 'Garant de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire.',
-        longDesc: 'Les équipiers d\'étage et agents sanitaires assurent l\'entretien impeccable des parties communes, des circulations et des espaces à forte fréquentation. Ils appliquent les protocoles de désinfection, utilisent les équipements lourds et veillent au respect des normes d\'hygiène et de sécurité. Cette formation vous donne les compétences techniques et l\'autonomie nécessaires pour travailler dans les grands établissements hôteliers et résidentiels.',
-        image: roleEquipierEtageImg,
-        sections: [
-          "Section 1 — Entretien des parties communes et circulation",
-          "Section 2 — Hygiène sanitaire et gestion des déchets",
-          "Section 3 — Sécurité, maintenance de premier niveau"
-        ]
-      },
-      {
 id: 'chef-detage',
   title: 'Chef d\'Étage',
   shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
@@ -273,32 +261,6 @@ id: 'chef-detage',
           "Section 3 — Expérience client, image de marque et développement"
         ]
       },
-      {
-        id: 'chef-cuisine',
-        title: 'Chef de Cuisine',
-        shortDesc: 'Le créateur culinaire qui dirige la brigade et façonne l\'identité gastronomique.',
-        longDesc: 'Le Chef de Cuisine conçoit la carte, dirige la brigade et garantit la qualité et la régularit�� de chaque plat servi. Cette formation prépare à la création de menus, au management d\'une brigade, à la gestion des coûts matières et des approvisionnements, ainsi qu\'au respect rigoureux des normes d\'hygiène, pour des cuisines de restaurants et d\'hôtels haut de gamme.',
-        image: roleChefCuisineImg,
-        price: 599000,
-        sections: [
-          "Section 1 — Création de la carte et techniques culinaires avancées",
-          "Section 2 — Management de la brigade et organisation du service",
-          "Section 3 — Gestion des coûts, approvisionnements et hygiène HACCP"
-        ]
-      },
-      {
-        id: 'chef-de-rang',
-        title: 'Chef de Rang',
-        shortDesc: 'Le professionnel de salle qui orchestre le service d\'un rang de tables avec élégance.',
-        longDesc: 'Le Chef de Rang assure le service complet d\'un rang de tables, de l\'accueil du client à l\'encaissement, en passant par le conseil sur la carte et le service à l\'assiette ou au guéridon. Cette formation développe la technique de service, la connaissance des mets et des vins, ainsi que le sens du relationnel indispensable à la restauration haut de gamme.',
-        image: roleChefDeRangImg,
-        price: 499000,
-        sections: [
-          "Section 1 — Accueil, conseil client et prise de commande",
-          "Section 2 — Techniques de service à l'assiette et au guéridon",
-          "Section 3 — Accord mets-vins et gestion de l'encaissement"
-        ]
-      }
     ]
   },
   {
@@ -345,18 +307,7 @@ id: 'chef-detage',
           "Section 3 — Expérience client globale et demandes spéciales"
         ]
       },
-      {
-id: 'chef-de-reception',
-  title: 'Chef de Réception',
-  shortDesc: 'Le manager de l\'accueil qui garantit la fluidité et l\'excellence du premier contact client.',
-  longDesc: 'Le Chef de Réception dirige l\'équipe de l\'accueil et veille à la qualité du service client dès l\'arrivée. Il supervise les check-in/check-out, la gestion des réservations, la facturation et la coordination avec les autres services. Cette formation développe votre leadership, votre maîtrise des PMS et votre capacité à gérer les situations complexes.',
-  image: roleChefDeReceptionImg,
-        sections: [
-          "Section 1 — Management de l'équipe d'accueil",
-          "Section 2 — Maîtrise des PMS, réservations et revenue management",
-          "Section 3 — Relation client, réclamations et service VIP"
-        ]
-      }
+
     ]
   },
   {
