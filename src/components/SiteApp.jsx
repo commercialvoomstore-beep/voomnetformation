@@ -479,7 +479,7 @@ const BAR_MIXOLOGY_ROLE = {
   ],
 };
 const RESPONSABLE_BAR_ROLE = {
-  role: "Le responsable bar pilote la performance commerciale et op��rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
+  role: "Le responsable bar pilote la performance commerciale et op����rationnelle de l'espace bar, entre management d'équipe, créativité et gestion rigoureuse.",
   fonctions: [
     "Manager et planifier l'équipe de bar",
     "Concevoir les cartes de boissons et cocktails",
@@ -2054,12 +2054,12 @@ const PolePage = ({ pole, setCurrentPage }) => (
         Formations & Métiers
       </h2>
       
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {pole.roles.map((metier) => (
-          <div
-            key={metier.id}
-            onClick={() => setCurrentPage(`metier-${metier.id}`)}
-            className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px]"
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr items-stretch">
+          {pole.roles.map((metier) => (
+            <div
+              key={metier.id}
+              onClick={() => setCurrentPage(`metier-${metier.id}`)}
+              className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f] via-[#032b5f]/60 to-[#032b5f]/5 group-hover:from-[#032b5f]/95 transition-colors"></div>
