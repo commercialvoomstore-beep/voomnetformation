@@ -892,7 +892,7 @@ const HeroSlider = ({ setCurrentPage }) => {
   }, [slides.length]);
 
   return (
-    <div className="relative text-white min-h-[calc(100svh-5rem)] sm:min-h-[82vh] lg:min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
+    <div className="relative text-white min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -900,24 +900,27 @@ const HeroSlider = ({ setCurrentPage }) => {
             currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
           }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5 z-10"></div>
-          <div
-            className="absolute inset-0 bg-center bg-contain bg-no-repeat z-0"
-            style={{ backgroundImage: `url('${slide.image}')` }}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
+          <div 
+            className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
+            style={{ 
+              backgroundImage: `url('${slide.image}')`,
+              transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
+            }}
           ></div>
         </div>
       ))}
 
-      <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20 mt-6 sm:mt-10">
-        <div className="max-w-[42rem] lg:max-w-3xl">
-          <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-8">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-4 mb-8">
             <span className="h-px w-12 bg-[#C9A44C]"></span>
-            <span className="min-w-0 text-[#C9A44C] text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.32em] lg:tracking-[0.42em] font-medium">
+            <span className="text-[#C9A44C] text-[11px] uppercase tracking-[0.42em] font-medium">
               Institut d'Excellence — Hôtellerie &amp; Restauration
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] mb-5 sm:mb-8 [text-shadow:0_2px_18px_rgb(0_0_0_/_0.45)]">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8">
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
             <span className="block italic text-[#C9A44C]">
@@ -925,7 +928,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             </span>
           </h1>
           
-          <p className="text-base sm:text-lg md:text-xl text-white/90 font-light mb-8 sm:mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-4 sm:pl-6 [text-shadow:0_1px_10px_rgb(0_0_0_/_0.55)]">
+          <p className="text-lg md:text-xl text-white/80 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6">
             {slides[currentSlide].subtitle}
           </p>
           
@@ -1266,7 +1269,7 @@ const Home = ({ setCurrentPage }) => (
             <img
               src={marieAudreyTadeImg}
               alt="Mme Marie-Audrey Tadé, consultante et formatrice en hôtellerie"
-              className="w-full h-auto object-contain"
+              className="w-full h-auto object-cover"
             />
           </div>
           <div>
@@ -1545,14 +1548,11 @@ const Home = ({ setCurrentPage }) => (
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px] bg-slate-100">
-            <img src={talentsPresenceImg} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-sm opacity-25 scale-105" />
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
             <img
               src={talentsPresenceImg}
               alt="Nos talents diplômés présentés aux établissements partenaires"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-700"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -1564,14 +1564,11 @@ const Home = ({ setCurrentPage }) => (
             </div>
           </div>
 
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px] bg-slate-100">
-            <img src={recruitmentEmployersImg} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-sm opacity-25 scale-105" />
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
             <img
               src={recruitmentEmployersImg}
               alt="Recrutement et mise en relation avec nos employeurs partenaires"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-700"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -1611,9 +1608,8 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img src={pole.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-105 blur-sm opacity-30" />
-              <img src={pole.image} alt={pole.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
+              <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
                 {pole.icon}
@@ -1709,9 +1705,8 @@ const Formations = ({ setCurrentPage }) => (
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            <img src={pole.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-105 blur-sm opacity-30" />
-            <img src={pole.image} alt={pole.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
+            <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
               {pole.icon}
@@ -1748,10 +1743,9 @@ const renderMetierCard = (metier, setCurrentPage) => (
       src={metier.image}
       alt={metier.title}
       loading="lazy"
-      decoding="async"
-      className="absolute inset-0 w-full h-full object-contain bg-slate-100 group-hover:scale-[1.015] transition-transform duration-700"
+      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
     />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
+    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
     <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
       {formatFcfa(metier.price)}
@@ -1966,13 +1960,11 @@ const Tarifs = ({ setCurrentPage }) => {
               onClick={() => setCurrentPage(`metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
-              <div className="p-4 pb-0">
-                <div className="h-52 rounded-xl overflow-hidden relative bg-slate-100 flex items-center justify-center">
-                  <img src={role.image} alt={role.title} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-500" />
-                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-                    {pole.title}
-                  </span>
-                </div>
+              <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
+                <img src={role.image} alt={role.title} loading="lazy" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+                  {pole.title}
+                </span>
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
@@ -2002,10 +1994,7 @@ const Tarifs = ({ setCurrentPage }) => {
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
-      <div
-        className="absolute inset-0 bg-center bg-contain bg-no-repeat opacity-50"
-        style={{ backgroundImage: `url('${pole.image}')` }}
-      ></div>
+      <div className="absolute inset-0 bg-cover bg-center opacity-50" style={{ backgroundImage: `url('${pole.image}')` }}></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2029,7 +2018,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
               onClick={() => setCurrentPage(`metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
-            <img src={metier.image} alt={metier.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain bg-slate-100 group-hover:scale-[1.015] transition-transform duration-700" />
+            <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute bottom-0 left-0 right-0 p-7 pr-16">
@@ -2058,7 +2047,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
     <div className="relative bg-[#032b5f] text-white min-h-[50vh] md:min-h-[60vh] flex flex-col justify-center">
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
       <div 
-        className="absolute inset-0 bg-contain bg-center bg-no-repeat z-0"
+        className="absolute inset-0 bg-cover bg-center z-0"
         style={{ backgroundImage: `url('${metier.image}')` }}
       ></div>
 
@@ -2103,9 +2092,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <img
                   src={metier.image}
                   alt={metier.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-56 md:h-full rounded-2xl object-contain bg-slate-100 shadow-md"
+                  className="w-full h-56 md:h-full rounded-2xl object-cover shadow-md"
                 />
               </div>
               <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5">
@@ -2328,7 +2315,7 @@ const About = ({ setCurrentPage }) => (
           </div>
         </div>
         <div>
-          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" loading="lazy" decoding="async" className="rounded-2xl shadow-2xl w-full h-auto object-contain" />
+          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
         </div>
       </div>
     </div>
