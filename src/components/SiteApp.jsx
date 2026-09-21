@@ -1097,7 +1097,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                       >
                         Tous les Pôles <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
                       </button>
-                      {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
+                      {FORMATIONS.map(pole => (
                         <button
                           key={pole.id}
                           onClick={() => { setCurrentPage(`pole-${pole.id}`); setShowDropdown(false); }}
@@ -1230,7 +1230,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               Toutes les Formations
             </button>
             <div className="pl-4 space-y-1 mt-1 border-l-2 border-[#C9A44C]/25 ml-4">
-              {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
+              {FORMATIONS.map(pole => (
                 <button
                   key={pole.id}
                   onClick={() => { setCurrentPage(`pole-${pole.id}`); setIsMenuOpen(false); }}
@@ -1637,7 +1637,7 @@ const Home = ({ setCurrentPage }) => (
         </div>
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
-          {FORMATIONS.filter((pole) => pole.id !== 'langues').map((pole) => (
+          {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
@@ -1734,7 +1734,7 @@ const Formations = ({ setCurrentPage }) => (
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
-        {FORMATIONS.filter((pole) => pole.id !== 'langues').map(pole => (
+        {FORMATIONS.map(pole => (
           <div
             key={pole.id}
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
@@ -1763,7 +1763,7 @@ const Formations = ({ setCurrentPage }) => (
     <RelatedLinks
       title="Accédez directement à nos pages"
       setCurrentPage={setCurrentPage}
-      links={[...FORMATIONS.filter((pole) => pole.id !== 'langues').map((p) => ({ page: `pole-${p.id}`, label: p.title, desc: p.description })), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
+      links={[...FORMATIONS.map((p) => ({ page: `pole-${p.id}`, label: p.title, desc: p.description })), ...CORE_LINKS.filter((l) => l.page !== 'formations')]}
     />
   </div>
 );
@@ -2044,7 +2044,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
       </h2>
       
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 auto-rows-fr items-stretch justify-items-stretch">
-          {pole.roles.filter((role) => FORMATION_PRICES[role.id]).map((metier) => (
+          {pole.roles.map((metier) => (
             <div
               key={metier.id}
               onClick={() => setCurrentPage(`metier-${metier.id}`)}
@@ -2897,7 +2897,7 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {FORMATIONS.filter((pole) => pole.id !== 'langues').map((pole) => (
+                    {FORMATIONS.map((pole) => (
                       <label key={pole.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={pole.id} required className="w-5 h-5 text-[#7C3AED]" />
                         <span className="ml-4 font-bold text-gray-700">{pole.title}</span>
@@ -3073,7 +3073,7 @@ const Footer = ({ setCurrentPage }) => {
           <div className="md:col-span-1 lg:col-span-2">
             <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Formations</h4>
             <ul className="space-y-3">
-              {FORMATIONS.filter((pole) => pole.id !== 'langues').map(formationLink)}
+              {FORMATIONS.map(formationLink)}
               {quickLink('Toutes les formations', 'formations')}
             </ul>
           </div>
