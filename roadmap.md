@@ -5,3 +5,4 @@
 - [x] Ajouter le pôle Langues & Communication et son parcours d'anglais en trois niveaux.
 - [x] Adapter l'image principale aux écritures uniquement sur la page d'accueil.
 - [x] Afficher l'image entière du pôle Réception / Réservation sur tous les appareils.
+- [x] Agrandir et afficher sans découpe les images de chaque page de formation.
