@@ -9,6 +9,7 @@ import testimonialMariamImg from "@/assets/testimonial-mariam.png";
 import testimonialKouameImg from "@/assets/testimonial-kouame.png";
 import testimonialAwaImg from "@/assets/testimonial-awa.png";
 import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
+import directeurHotelImg from "@/assets/formations/directeur-hotel.jpg";
 import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
 import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
 import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
@@ -153,7 +154,7 @@ const FORMATIONS = [
         title: 'Directeur d’Hôtel',
         shortDesc: 'Le pilote stratégique de la performance et de l’excellence d’un établissement hôtelier.',
         longDesc: 'Le Directeur d’Hôtel dirige l’ensemble de l’établissement, coordonne les services et garantit la satisfaction des clients, la performance financière et le respect des standards hôteliers.',
-        image: poleHebergementImg,
+        image: directeurHotelImg,
         price: FORMATION_PRICES['directeur-hotel'],
         sections: [
           "Section 1 — Direction stratégique et pilotage de l’établissement",
@@ -2145,18 +2146,9 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Users className="w-7 h-7 text-[#7C3AED] mr-3" />
                 À qui s'adresse cette formation ?
               </h2>
-              <div className="md:flex md:gap-8 md:items-center">
-                <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5 md:order-1">
-                  {METIER_EXTRA[metier.id].publicVise}
-                </p>
-                <div className="md:w-2/5 mt-6 md:mt-0 md:order-2 shrink-0">
-                  <img
-                    src={pole.image}
-                    alt={pole.title}
-                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
-                  />
-                </div>
-              </div>
+              <p className="text-gray-700 text-lg leading-relaxed text-justify">
+                {METIER_EXTRA[metier.id].publicVise}
+              </p>
             </section>
           )}
 
@@ -2166,23 +2158,14 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <Globe2 className="w-7 h-7 text-[#7C3AED] mr-3" />
                 Vos perspectives après la formation
               </h2>
-              <div className="md:flex md:gap-8">
-                <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
-                  <img
-                    src={heroSlide1Img}
-                    alt="Perspectives de carrière en hôtellerie"
-                    className="w-full h-48 md:h-full rounded-2xl object-cover shadow-md"
-                  />
-                </div>
-                <ul className="space-y-3 md:w-3/5">
-                  {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
-                    <li key={i} className="flex items-start">
-                      <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
-                      <span className="text-gray-700 text-lg text-justify">{perspective}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-3">
+                {METIER_EXTRA[metier.id].perspectives.map((perspective, i) => (
+                  <li key={i} className="flex items-start">
+                    <ChevronRight className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 text-lg text-justify">{perspective}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
         </div>
