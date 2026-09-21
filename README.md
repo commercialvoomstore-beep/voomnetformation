@@ -168,7 +168,7 @@ Le catalogue est défini dans `src/components/metiers-data.js` et exposé via `M
 | Barman / Barmaid | 399 000 FCFA |
 | Réceptionniste | 299 000 FCFA |
 | Audit de Nuit | 299 000 FCFA |
-| Cuisine | 399 000 FCFA |
+| Cuisine | 499 000 FCFA |
 
 ### Métiers retirés du catalogue
 

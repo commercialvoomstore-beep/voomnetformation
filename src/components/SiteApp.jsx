@@ -131,7 +131,7 @@ const FORMATION_PRICES = {
   gouvernante: 499000,
   'bar-mixology': 399000,
   'commis-cuisine': 399000,
-  cuisinier: 399000,
+  cuisinier: 499000,
   'serveur-hotesse': 299000,
   'valet-femme-chambre': 299000,
   'audit-nuit': 299000,
