@@ -900,9 +900,9 @@ const HeroSlider = ({ setCurrentPage }) => {
             currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
           }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5 z-10"></div>
           <div 
-            className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
+            className="absolute inset-0 bg-cover bg-[position:58%_center] md:bg-[position:65%_center] z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
             style={{ 
               backgroundImage: `url('${slide.image}')`,
               transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
@@ -920,7 +920,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8 [text-shadow:0_2px_18px_rgb(0_0_0_/_0.45)]">
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
             <span className="block italic text-[#C9A44C]">
@@ -928,7 +928,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-white/80 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6">
+          <p className="text-lg md:text-xl text-white/90 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6 [text-shadow:0_1px_10px_rgb(0_0_0_/_0.55)]">
             {slides[currentSlide].subtitle}
           </p>
           
