@@ -113,7 +113,7 @@ export const AGENT_MAITRISE_METIERS = [
     longDesc: 'La formation Cuisine développe la préparation, les techniques de cuisson, le dressage, l’organisation du poste et le respect des normes d’hygiène alimentaire.',
     image: roleChefCuisineImg,
     sections: ['Techniques culinaires et mise en place', 'Cuissons, sauces et dressage', 'Hygiène alimentaire et organisation du poste'],
-    price: 399000,
+    price: 499000,
   },
 ];
 

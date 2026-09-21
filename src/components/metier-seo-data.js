@@ -71,7 +71,7 @@ export const METIER_SEO = {
     title: 'Cuisine',
     pole: 'Pôle Restauration',
     shortDesc: "Porte d'entrée vers les grandes brigades culinaires et la haute gastronomie.",
-    price: 399000,
+    price: 499000,
     seoTitle: 'Formation Cuisine Professionnelle Abidjan | Voomnet Formation',
     seoDescription:
       "Formez-vous à la cuisine professionnelle à Abidjan. Maîtrisez les préparations, les cuissons, le dressage, l'hygiène et l'organisation du poste.",
