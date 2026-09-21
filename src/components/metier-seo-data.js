@@ -107,4 +107,13 @@ export const METIER_SEO = {
       "Devenez agent d'audit de nuit en hôtellerie à Abidjan. Formation pratique : comptabilité nocturne, clôture des caisses et sécurité des clients.",
     keywords: "formation night auditor Abidjan, audit de nuit hôtellerie Côte d'Ivoire, comptabilité nocturne hôtel, sécurité clients hôtel",
   },
+  'anglais-tourisme-hotellerie': {
+    title: "Anglais Professionnel du Tourisme et de l'Hôtellerie",
+    pole: 'Pôle Langues & Communication',
+    shortDesc: "Anglais métier progressif, du niveau débutant à la communication professionnelle avec une clientèle internationale.",
+    seoTitle: "Anglais Tourisme & Hôtellerie à Abidjan | Voomnet Formation",
+    seoDescription:
+      "Apprenez l'anglais professionnel du tourisme et de l'hôtellerie à Abidjan : niveaux débutant, intermédiaire et professionnel.",
+    keywords: "anglais tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, formation anglais professionnel tourisme",
+  },
 };

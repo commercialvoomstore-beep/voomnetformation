@@ -14,6 +14,7 @@ ${buildUrl("/formations", "daily", "0.9")}
 ${buildUrl("/formations/hebergement", "weekly", "0.8")}
 ${buildUrl("/formations/restauration", "weekly", "0.8")}
 ${buildUrl("/formations/reception", "weekly", "0.8")}
+${buildUrl("/formations/langues-communication", "weekly", "0.8")}
 ${buildUrl("/metiers", "daily", "0.9")}
 ${buildUrl("/metiers/management", "weekly", "0.8")}
 ${buildUrl("/metiers/agents-maitrise", "weekly", "0.8")}
@@ -27,6 +28,7 @@ ${buildUrl("/metier/cuisinier", "weekly", "0.7")}
 ${buildUrl("/metier/bar-mixology", "weekly", "0.7")}
 ${buildUrl("/metier/receptionniste", "weekly", "0.7")}
 ${buildUrl("/metier/audit-nuit", "weekly", "0.7")}
+${buildUrl("/metier/anglais-tourisme-hotellerie", "weekly", "0.7")}
 ${buildUrl("/tarifs", "weekly", "0.8")}
 ${buildUrl("/a-propos", "weekly", "0.8")}
 ${buildUrl("/faq", "weekly", "0.7")}
