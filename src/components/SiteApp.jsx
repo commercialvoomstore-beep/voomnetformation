@@ -902,10 +902,10 @@ const HeroSlider = ({ setCurrentPage }) => {
         >
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5 z-10"></div>
           <div 
-            className="absolute inset-0 bg-cover bg-[position:62%_center] sm:bg-[position:60%_center] lg:bg-[position:65%_center] z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
+            className="absolute inset-0 bg-cover bg-[position:62%_center] sm:bg-[position:60%_center] lg:bg-[position:65%_center] z-0 transition-transform duration-[10000ms] ease-linear"
             style={{ 
               backgroundImage: `url('${slide.image}')`,
-              transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
+              transform: currentSlide === index ? 'scale(1.02)' : 'scale(1)' 
             }}
           ></div>
         </div>
@@ -960,7 +960,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center whitespace-nowrap uppercase text-[10px] lg:text-[11px] xl:text-[12px] tracking-[0.01em] lg:tracking-[0.03em] xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center whitespace-nowrap uppercase text-[9px] xl:text-[10px] 2xl:text-[12px] tracking-[0.01em] xl:tracking-[0.05em] 2xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#032b5f] after:scale-x-100'
         : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
@@ -994,20 +994,20 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-4 xl:px-6">
+         <div className="max-w-[96rem] mx-auto px-3 sm:px-6 lg:px-3 xl:px-5">
           <div className="flex justify-between flex-nowrap h-[80px] lg:h-[96px]">
-            <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
+             <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 2xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
               <div className="flex items-center min-w-0">
                 <img
                   src={logoVoomnet}
   alt="Logo de l'établissement"
-                  className="h-14 min-[380px]:h-16 sm:h-20 lg:h-24 xl:h-28 w-auto max-w-[min(78vw,420px)] object-contain object-left flex-shrink-0"
+                  className="h-14 min-[380px]:h-16 sm:h-20 lg:h-20 xl:h-24 2xl:h-28 w-auto max-w-[min(78vw,360px)] 2xl:max-w-[420px] object-contain object-left flex-shrink-0"
                 />
               </div>
             </div>
 
             <div className="hidden lg:flex items-center h-full min-w-0 flex-1">
-             <div className="flex items-center gap-1 xl:gap-2.5 2xl:gap-4 h-full min-w-0 overflow-x-auto overflow-y-visible no-scrollbar">
+              <div className="flex items-center justify-center gap-1 xl:gap-2 2xl:gap-4 h-full min-w-0 flex-1 overflow-visible">
               <button
                 onClick={() => setCurrentPage('home')}
                 className={navLinkClass(currentPage === 'home')}
@@ -1105,6 +1105,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 À Propos
               </button>
               <button
+                onClick={() => setCurrentPage('faq')}
+                className={navLinkClass(currentPage === 'faq')}
+              >
+                FAQ
+              </button>
+              <button
+                onClick={() => setCurrentPage('guide-ecoles')}
+                className={navLinkClass(currentPage === 'guide-ecoles')}
+              >
+                Écoles CI
+              </button>
+              <button
                 onClick={() => setCurrentPage('contact')}
                 className={navLinkClass(currentPage === 'contact')}
               >
@@ -1112,11 +1124,11 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </button>
              </div>
 
-               <div className="flex items-center h-full ml-0.5 xl:ml-3 gap-0.5 xl:gap-2 pl-1 xl:pl-4 border-l border-[#032b5f]/10 shrink-0">
+                <div className="flex items-center h-full ml-0.5 xl:ml-2 gap-0.5 xl:gap-1.5 pl-1 xl:pl-3 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                   className="bg-[#032b5f] text-white px-2 xl:px-5 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-xs tracking-[0.02em] xl:tracking-[0.1em] whitespace-nowrap"
+                    className="bg-[#032b5f] text-white px-2 xl:px-4 2xl:px-5 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-[10px] 2xl:text-xs tracking-[0.02em] xl:tracking-[0.08em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
@@ -1220,6 +1232,18 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Contact
+          </button>
+          <button
+            onClick={() => { setCurrentPage('faq'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'faq' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
+          >
+            FAQ
+          </button>
+          <button
+            onClick={() => { setCurrentPage('guide-ecoles'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'guide-ecoles' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
+          >
+            Meilleures écoles en CI
           </button>
 
           <button
@@ -1584,11 +1608,9 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              {pole.id === 'reception' && (
-                <img src={pole.image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-35" />
-              )}
-              <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain group-hover:scale-[1.02]' : 'object-cover group-hover:scale-110'}`} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
+              <img src={pole.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-105 blur-sm opacity-30" />
+              <img src={pole.image} alt={pole.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
                 {pole.icon}
@@ -1684,11 +1706,9 @@ const Formations = ({ setCurrentPage }) => (
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            {pole.id === 'reception' && (
-              <img src={pole.image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-35" />
-            )}
-            <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain group-hover:scale-[1.02]' : 'object-cover group-hover:scale-105'}`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
+            <img src={pole.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-105 blur-sm opacity-30" />
+            <img src={pole.image} alt={pole.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
               {pole.icon}
@@ -1725,9 +1745,10 @@ const renderMetierCard = (metier, setCurrentPage) => (
       src={metier.image}
       alt={metier.title}
       loading="lazy"
-      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+      decoding="async"
+      className="absolute inset-0 w-full h-full object-contain bg-slate-100 group-hover:scale-[1.015] transition-transform duration-700"
     />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
+    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent group-hover:from-black/70 transition-colors"></div>
 
     <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
       {formatFcfa(metier.price)}
@@ -1943,7 +1964,7 @@ const Tarifs = ({ setCurrentPage }) => {
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
               <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
-                <img src={role.image} alt={role.title} loading="lazy" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+                <img src={role.image} alt={role.title} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-500" />
                 <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
                   {pole.title}
                 </span>
