@@ -1993,7 +1993,10 @@ const Tarifs = ({ setCurrentPage }) => {
 
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
+    <div className="bg-[#032b5f] text-white py-16 px-4 relative overflow-hidden">
+      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-72 2xl:w-80 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
+        <img src={pole.image} alt={pole.title} className="h-48 2xl:h-56 w-full object-cover" />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2081,7 +2084,10 @@ const PolePage = ({ pole, setCurrentPage }) => (
 
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="relative bg-[#032b5f] text-white min-h-[60vh] md:min-h-[72vh] flex flex-col justify-center overflow-hidden">
+    <div className="relative bg-[#032b5f] text-white overflow-hidden">
+      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-80 2xl:w-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
+        <img src={metier.image} alt={metier.title} className="h-56 2xl:h-64 w-full object-cover" />
+      </div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
