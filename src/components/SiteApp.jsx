@@ -901,12 +901,9 @@ const HeroSlider = ({ setCurrentPage }) => {
           }`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5 z-10"></div>
-          <div 
-            className="absolute inset-0 bg-cover bg-[position:62%_center] sm:bg-[position:60%_center] lg:bg-[position:65%_center] z-0 transition-transform duration-[10000ms] ease-linear"
-            style={{ 
-              backgroundImage: `url('${slide.image}')`,
-              transform: currentSlide === index ? 'scale(1.02)' : 'scale(1)' 
-            }}
+          <div
+            className="absolute inset-0 bg-center bg-contain bg-no-repeat z-0"
+            style={{ backgroundImage: `url('${slide.image}')` }}
           ></div>
         </div>
       ))}
@@ -1269,7 +1266,7 @@ const Home = ({ setCurrentPage }) => (
             <img
               src={marieAudreyTadeImg}
               alt="Mme Marie-Audrey Tadé, consultante et formatrice en hôtellerie"
-              className="w-full h-auto object-cover"
+              className="w-full h-auto object-contain"
             />
           </div>
           <div>
@@ -1548,11 +1545,14 @@ const Home = ({ setCurrentPage }) => (
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px] bg-slate-100">
+            <img src={talentsPresenceImg} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-sm opacity-25 scale-105" />
             <img
               src={talentsPresenceImg}
               alt="Nos talents diplômés présentés aux établissements partenaires"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -1564,11 +1564,14 @@ const Home = ({ setCurrentPage }) => (
             </div>
           </div>
 
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px] bg-slate-100">
+            <img src={recruitmentEmployersImg} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-sm opacity-25 scale-105" />
             <img
               src={recruitmentEmployersImg}
               alt="Recrutement et mise en relation avec nos employeurs partenaires"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -1998,7 +2001,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
       <div
-        className={`absolute inset-0 bg-center opacity-50 ${pole.id === 'reception' ? 'bg-contain bg-no-repeat' : 'bg-cover'}`}
+        className="absolute inset-0 bg-center bg-contain bg-no-repeat opacity-50"
         style={{ backgroundImage: `url('${pole.image}')` }}
       ></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -2024,7 +2027,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
               onClick={() => setCurrentPage(`metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
-            <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img src={metier.image} alt={metier.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain bg-slate-100 group-hover:scale-[1.015] transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute bottom-0 left-0 right-0 p-7 pr-16">
@@ -2053,7 +2056,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
     <div className="relative bg-[#032b5f] text-white min-h-[50vh] md:min-h-[60vh] flex flex-col justify-center">
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
       <div 
-        className="absolute inset-0 bg-cover bg-center z-0"
+        className="absolute inset-0 bg-contain bg-center bg-no-repeat z-0"
         style={{ backgroundImage: `url('${metier.image}')` }}
       ></div>
 
@@ -2098,7 +2101,9 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
                 <img
                   src={metier.image}
                   alt={metier.title}
-                  className="w-full h-56 md:h-full rounded-2xl object-cover shadow-md"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-56 md:h-full rounded-2xl object-contain bg-slate-100 shadow-md"
                 />
               </div>
               <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5">
@@ -2321,7 +2326,7 @@ const About = ({ setCurrentPage }) => (
           </div>
         </div>
         <div>
-          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
+          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" loading="lazy" decoding="async" className="rounded-2xl shadow-2xl w-full h-auto object-contain" />
         </div>
       </div>
     </div>
