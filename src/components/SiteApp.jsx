@@ -9,6 +9,7 @@ import testimonialMariamImg from "@/assets/testimonial-mariam.png";
 import testimonialKouameImg from "@/assets/testimonial-kouame.png";
 import testimonialAwaImg from "@/assets/testimonial-awa.png";
 import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
+import directeurHotelImg from "@/assets/formations/directeur-hotel.jpg";
 import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
 import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
 import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
@@ -153,7 +154,7 @@ const FORMATIONS = [
         title: 'Directeur d’Hôtel',
         shortDesc: 'Le pilote stratégique de la performance et de l’excellence d’un établissement hôtelier.',
         longDesc: 'Le Directeur d’Hôtel dirige l’ensemble de l’établissement, coordonne les services et garantit la satisfaction des clients, la performance financière et le respect des standards hôteliers.',
-        image: poleHebergementImg,
+        image: directeurHotelImg,
         price: FORMATION_PRICES['directeur-hotel'],
         sections: [
           "Section 1 — Direction stratégique et pilotage de l’établissement",
