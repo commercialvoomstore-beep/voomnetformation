@@ -7,3 +7,4 @@
 - [x] Afficher l'image entière du pôle Réception / Réservation sur tous les appareils.
 - [x] Agrandir et afficher sans découpe les images de chaque page de formation.
 - [x] Retirer les images des grandes bannières en haut des pages.
+- [x] Remettre les images du slider de la page d'accueil uniquement (bannières des autres pages sans image).
