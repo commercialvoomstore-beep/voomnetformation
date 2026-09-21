@@ -1070,7 +1070,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 onClick={() => setCurrentPage('tarifs')}
                 className={navLinkClass(currentPage === 'tarifs')}
               >
-                Tarifs
+                Coût de la formation
               </button>
 
               <button
@@ -1181,7 +1181,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             onClick={() => { setCurrentPage('tarifs'); setIsMenuOpen(false); }}
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'tarifs' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
-            Tarifs
+            Coût de la formation
           </button>
 
           <button
@@ -1871,7 +1871,7 @@ const otherPolesLinks = (currentPoleId) =>
 
 const CORE_LINKS = [
   { page: 'formations', label: 'Toutes nos formations', desc: 'Nos pôles d\'excellence et leurs métiers.' },
-  { page: 'tarifs', label: 'Nos tarifs', desc: 'Le coût de chaque formation, métier par métier.' },
+  { page: 'tarifs', label: 'Coût de la formation', desc: 'Le coût de chaque formation, métier par métier.' },
   { page: 'about', label: 'À propos de VOOMNET FORMATION', desc: 'Notre vision, notre mission et nos valeurs.' },
   { page: 'faq', label: 'Questions fréquentes', desc: 'Admissions, durée, certification et insertion.' },
   { page: 'contact', label: 'Contact & Inscription', desc: 'Déposez votre dossier de candidature en ligne.' },
@@ -1894,7 +1894,7 @@ const Tarifs = ({ setCurrentPage }) => {
     <div className="bg-[#FBFAF7]">
       <div className="bg-[#032b5f] py-20 px-4 text-center">
         <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Investir dans votre avenir</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Butler', serif" }}>Nos Tarifs</h1>
+        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Butler', serif" }}>Coût de la formation</h1>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto">
           Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature.
         </p>
@@ -3000,7 +3000,7 @@ const Footer = ({ setCurrentPage }) => {
             <ul className="space-y-3">
               {quickLink('Accueil', 'home')}
               {quickLink('Métiers', 'metiers')}
-              {quickLink('Nos Tarifs', 'tarifs')}
+              {quickLink('Coût de la formation', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
               {quickLink('FAQ', 'faq')}
