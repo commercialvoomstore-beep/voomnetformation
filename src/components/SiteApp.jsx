@@ -21,6 +21,7 @@ import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
 import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
 import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
+import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
@@ -871,13 +872,15 @@ const HeroSlider = ({ setCurrentPage }) => {
       title1: "Former l'élite africaine",
       title2: "de l'hospitalité",
       title3: "et de la restauration",
-      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels."
+      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
+      image: heroSlide1Img
     },
     {
       title1: "Apprendre en classe,",
       title2: "Pratiquer en hôtel,",
       title3: "Réussir en entreprise",
-      subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide."
+      subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide.",
+      image: heroSlide2Img
     }
   ];
 
@@ -890,7 +893,23 @@ const HeroSlider = ({ setCurrentPage }) => {
 
   return (
     <div className="relative text-white min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
-      <div className="absolute inset-0 bg-[#032b5f]" aria-hidden="true"></div>
+      {slides.map((slide, index) => (
+        <div
+          key={index}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
+          }`}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
+          <div 
+            className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
+            style={{ 
+              backgroundImage: `url('${slide.image}')`,
+              transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
+            }}
+          ></div>
+        </div>
+      ))}
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
         <div className="max-w-3xl">
