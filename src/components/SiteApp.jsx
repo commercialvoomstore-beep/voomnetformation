@@ -892,7 +892,7 @@ const HeroSlider = ({ setCurrentPage }) => {
   }, [slides.length]);
 
   return (
-    <div className="relative text-white min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
+    <div className="relative text-white min-h-[calc(100svh-5rem)] sm:min-h-[82vh] lg:min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -902,7 +902,7 @@ const HeroSlider = ({ setCurrentPage }) => {
         >
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/5 z-10"></div>
           <div 
-            className="absolute inset-0 bg-cover bg-[position:58%_center] md:bg-[position:65%_center] z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
+            className="absolute inset-0 bg-cover bg-[position:62%_center] sm:bg-[position:60%_center] lg:bg-[position:65%_center] z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
             style={{ 
               backgroundImage: `url('${slide.image}')`,
               transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
@@ -911,16 +911,16 @@ const HeroSlider = ({ setCurrentPage }) => {
         </div>
       ))}
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-4 mb-8">
+      <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20 mt-6 sm:mt-10">
+        <div className="max-w-[42rem] lg:max-w-3xl">
+          <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-8">
             <span className="h-px w-12 bg-[#C9A44C]"></span>
-            <span className="text-[#C9A44C] text-[11px] uppercase tracking-[0.42em] font-medium">
+            <span className="min-w-0 text-[#C9A44C] text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.32em] lg:tracking-[0.42em] font-medium">
               Institut d'Excellence — Hôtellerie &amp; Restauration
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] mb-8 [text-shadow:0_2px_18px_rgb(0_0_0_/_0.45)]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] mb-5 sm:mb-8 [text-shadow:0_2px_18px_rgb(0_0_0_/_0.45)]">
             <span className="block">{slides[currentSlide].title1}</span>
             <span className="block">{slides[currentSlide].title2}</span>
             <span className="block italic text-[#C9A44C]">
@@ -928,7 +928,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-white/90 font-light mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-6 [text-shadow:0_1px_10px_rgb(0_0_0_/_0.55)]">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 font-light mb-8 sm:mb-12 max-w-2xl leading-relaxed border-l border-[#C9A44C]/50 pl-4 sm:pl-6 [text-shadow:0_1px_10px_rgb(0_0_0_/_0.55)]">
             {slides[currentSlide].subtitle}
           </p>
           
@@ -1584,7 +1584,7 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain bg-slate-100 group-hover:scale-[1.02]' : 'object-cover group-hover:scale-110'}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1681,7 +1681,7 @@ const Formations = ({ setCurrentPage }) => (
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain bg-slate-100 group-hover:scale-[1.02]' : 'object-cover group-hover:scale-105'}`} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1970,7 +1970,10 @@ const Tarifs = ({ setCurrentPage }) => {
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center opacity-50" style={{ backgroundImage: `url('${pole.image}')` }}></div>
+      <div
+        className={`absolute inset-0 bg-center opacity-50 ${pole.id === 'reception' ? 'bg-contain bg-no-repeat' : 'bg-cover'}`}
+        style={{ backgroundImage: `url('${pole.image}')` }}
+      ></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}

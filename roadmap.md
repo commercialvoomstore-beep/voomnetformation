@@ -4,4 +4,4 @@
 - [x] Remplacer les visuels des pôles Hébergement et Réception / Réservation.
 - [x] Ajouter le pôle Langues & Communication et son parcours d'anglais en trois niveaux.
 - [x] Adapter l'image principale aux écritures uniquement sur la page d'accueil.
-- [ ] Afficher l'image entière du pôle Réception / Réservation sur tous les appareils.
+- [x] Afficher l'image entière du pôle Réception / Réservation sur tous les appareils.
