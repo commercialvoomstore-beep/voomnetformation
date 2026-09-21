@@ -242,16 +242,15 @@ id: 'chef-detage',
         ]
       },
       {
-        id: 'commis-cuisine',
-        title: 'Commis de Cuisine',
-        price: FORMATION_PRICES['commis-cuisine'],
-        shortDesc: 'La porte d\'entrée vers les grandes brigades culinaires et la haute gastronomie.',
-        longDesc: 'Le commis de cuisine est la première marche des grandes brigades. Cette formation vous donne les bases fondamentales de la haute gastronomie : hygiène alimentaire, HACCP, techniques de découpe, mise en place, cuissons, sauces et assistance au chef de partie. Vous apprendrez à travailler dans un environnement exigeant, avec rigueur, rapidité et respect des protocoles, pour évoluer vers les postes de chef de partie et beyond.',
-        image: roleCommisCuisineImg,
+        id: 'cuisinier',
+        title: 'Cuisinier',
+        shortDesc: 'Le professionnel qui prépare et réalise des plats avec précision et créativité.',
+        longDesc: 'La formation de Cuisinier développe les techniques culinaires, l’organisation du poste, la maîtrise des cuissons, la présentation des plats et le respect des normes d’hygiène. Elle prépare à intégrer une brigade de restaurant ou d’hôtel.',
+        image: roleChefCuisineImg,
         sections: [
-          "Section 1 — Hygiène, HACCP et sécurité au poste",
-          "Section 2 — Mise en place et assistance au chef de partie",
-          "Section 3 — Nettoyage, rangement et gestion des stocks"
+          "Section 1 — Techniques culinaires, préparation et mise en place",
+          "Section 2 — Cuissons, sauces et dressage des plats",
+          "Section 3 — Hygiène alimentaire, organisation et gestion du poste"
         ]
       },
       {
@@ -269,20 +268,9 @@ id: 'chef-detage',
         ]
       },
       {
-        id: 'responsable-bar-restaurant',
-        title: 'Responsable Bar',
-        shortDesc: 'Le manager qui anime et rentabilise l\'espace bar d\'un établissement.',
-        longDesc: 'Le Responsable Bar pilote l\'activité commerciale et opérationnelle du bar. Il manage l\'équipe de bar, construit les cartes, optimise les coûts, veille au service client et développe la fidélisation. Cette formation combine management, techniques de service, mixologie et gestion commerciale.',
-  image: roleResponsableBarImg,
-  sections: [
-  "Section 1 ������������� Management des équipes bar et restaurant",
-          "Section 2 — Création de cartes, mixologie et service des boissons",
-          "Section 3 — Gestion commerciale, stocks et rentabilité"
-        ]
-      },
-      {
         id: 'directeur-restaurant',
         title: 'Directeur de Restauration',
+        price: FORMATION_PRICES['directeur-restaurant'],
         shortDesc: 'Le stratège qui pilote la performance globale et l\'image d\'un restaurant.',
         longDesc: 'Le Directeur de Restaurant est le garant de la rentabilité, de la qualité de service et de l\'image de marque de l\'établissement. Cette formation prépare à la gestion globale d\'un restaurant : pilotage financier, management des ��quipes de salle et de cuisine, relation clientèle, marketing et développement commercial, dans le respect des standards de la restauration haut de gamme.',
         image: roleDirecteurRestaurantImg,
