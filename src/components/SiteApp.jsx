@@ -8,10 +8,12 @@ import recruitmentEmployersImg from "@/assets/recruitment-employers.png";
 import testimonialMariamImg from "@/assets/testimonial-mariam.png";
 import testimonialKouameImg from "@/assets/testimonial-kouame.png";
 import testimonialAwaImg from "@/assets/testimonial-awa.png";
-import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
+import poleHebergementAsset from "@/assets/formations/pole-hebergement-entreprendre.jpg.asset.json";
 import directeurHotelImg from "@/assets/formations/directeur-hotel.jpg";
 import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
-import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
+import poleReceptionAsset from "@/assets/formations/pole-reception-mangalis.jpg.asset.json";
+import poleLanguesImg from "@/assets/formations/pole-langues.jpg";
+import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
 import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
 import roleServeurHotesseImg from "@/assets/formations/role-serveur-hotesse.jpg";
 import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
@@ -147,7 +149,7 @@ const FORMATIONS = [
     icon: <BedDouble className="w-8 h-8" />,
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
-    image: poleHebergementImg,
+    image: poleHebergementAsset.url,
     roles: [
       {
         id: 'directeur-hotel',
@@ -272,7 +274,7 @@ const FORMATIONS = [
     icon: <Building2 className="w-8 h-8" />,
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
-    image: poleReceptionImg,
+    image: poleReceptionAsset.url,
     roles: [
       {
         id: 'receptionniste',
@@ -301,6 +303,28 @@ const FORMATIONS = [
         ]
       },
     ]
+  },
+  {
+    id: 'langues-communication',
+    title: 'Pôle Langues & Communication',
+    icon: <Globe2 className="w-8 h-8" />,
+    description: "Développez un anglais professionnel adapté au tourisme et à l’hôtellerie, du niveau débutant jusqu’à une communication opérationnelle avec une clientèle internationale.",
+    longDescription: "Le pôle Langues & Communication accompagne les apprenants dans une progression structurée en anglais professionnel. Le parcours consolide d’abord les bases indispensables, renforce ensuite la compréhension et l’expression, puis développe le vocabulaire et les automatismes propres au tourisme, à l’accueil, à la restauration et à l’hôtellerie.",
+    image: poleLanguesImg,
+    roles: [
+      {
+        id: 'anglais-tourisme-hotellerie',
+        title: "Anglais Professionnel du Tourisme et de l’Hôtellerie",
+        shortDesc: "Un parcours progressif pour accueillir, renseigner et servir une clientèle internationale avec assurance.",
+        longDesc: "Cette formation développe les compétences linguistiques indispensables aux professionnels du tourisme et de l’hôtellerie. Grâce à des situations concrètes, des dialogues métier et un vocabulaire spécialisé, vous apprendrez à communiquer avec précision et courtoisie tout au long du parcours client.",
+        image: roleAnglaisTourismeImg,
+        sections: [
+          "Bases de la langue anglaise — niveau débutant",
+          "Consolidation avant la spécialisation touristique — niveau intermédiaire",
+          "Anglais du tourisme et de l’hôtellerie — niveau professionnel",
+        ],
+      },
+    ],
   }
 ];
 
@@ -1545,16 +1569,16 @@ const Home = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    {/* Aperçu des 3 pôles */}
+    {/* Aperçu des 4 pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 flex flex-col items-center">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 3 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
@@ -1643,15 +1667,15 @@ const Home = ({ setCurrentPage }) => (
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 3 pôles d'excellence</h1>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 3 pôles spécialisés pour bâtir une carrière d'exception.
+        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
       </p>
     </div>
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
         {FORMATIONS.map(pole => (
           <div
             key={pole.id}
@@ -2831,7 +2855,7 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {ALL_METIERS.map((metier) => (
+                    {[...ALL_METIERS, ...FORMATIONS.find((pole) => pole.id === 'langues-communication').roles].map((metier) => (
                       <label key={metier.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={metier.id} required className="w-5 h-5 text-[#7C3AED]" />
                         <span className="ml-4 font-bold text-gray-700">{metier.title} — {formatFcfa(metier.price)}</span>

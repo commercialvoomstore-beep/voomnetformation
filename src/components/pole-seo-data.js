@@ -1,5 +1,5 @@
 /**
- * Métadonnées SEO des trois pôles de formation, utilisées par la route
+ * Métadonnées SEO des pôles de formation, utilisées par la route
  * catch-all (src/routes/$.tsx) pour générer des titres, descriptions et
  * données structurées Course/ItemList précises pour chaque pôle, au lieu
  * de deviner un texte à partir du slug de l'URL.
@@ -36,5 +36,16 @@ export const POLES_SEO = {
     seoDescription:
       "Devenez réceptionniste ou auditeur de nuit en Côte d'Ivoire. Maîtrisez la relation client, les réservations et la facturation.",
     keywords: "formation réceptionniste Côte d'Ivoire, audit de nuit Abidjan, réservation hôtelière, agent d'accueil",
+  },
+  'langues-communication': {
+    title: 'Pôle Langues & Communication',
+    description:
+      "Développez un anglais professionnel adapté au tourisme et à l'hôtellerie, du niveau débutant au niveau professionnel.",
+    roles: ["Anglais Professionnel du Tourisme et de l'Hôtellerie"],
+    seoTitle: "Anglais Professionnel Tourisme & Hôtellerie | Voomnet Formation",
+    seoDescription:
+      "Progressez en anglais du niveau débutant au niveau professionnel avec une spécialisation tourisme et hôtellerie en Côte d'Ivoire.",
+    keywords:
+      "anglais professionnel tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, cours anglais débutant intermédiaire professionnel",
   },
 };
