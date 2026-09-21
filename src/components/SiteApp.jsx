@@ -1584,7 +1584,10 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain bg-slate-100 group-hover:scale-[1.02]' : 'object-cover group-hover:scale-110'}`} />
+              {pole.id === 'reception' && (
+                <img src={pole.image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-35" />
+              )}
+              <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain group-hover:scale-[1.02]' : 'object-cover group-hover:scale-110'}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1681,7 +1684,10 @@ const Formations = ({ setCurrentPage }) => (
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain bg-slate-100 group-hover:scale-[1.02]' : 'object-cover group-hover:scale-105'}`} />
+            {pole.id === 'reception' && (
+              <img src={pole.image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-35" />
+            )}
+            <img src={pole.image} alt={pole.title} className={`absolute inset-0 w-full h-full transition-transform duration-700 ${pole.id === 'reception' ? 'object-contain group-hover:scale-[1.02]' : 'object-cover group-hover:scale-105'}`} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
