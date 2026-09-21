@@ -268,8 +268,8 @@ const FORMATIONS = [
     id: 'reception',
     title: 'Pôle Réception / Réservation',
     icon: <Building2 className="w-8 h-8" />,
-    description: 'Devenez l\'ambassadeur de l\'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d\'exception.',
-    longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la gestion des requêtes VIP, en passant par la réservation multicanal, la conciergerie, la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
+    description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
+    longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
     image: poleReceptionImg,
     roles: [
       {
@@ -1543,16 +1543,16 @@ const Home = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    {/* Aperçu des 4 Pôles */}
+    {/* Aperçu des 3 pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 flex flex-col items-center">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 3 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
           {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
@@ -1600,7 +1600,7 @@ const Home = ({ setCurrentPage }) => (
             {
               quote: "La qualité des formateurs et la dimension pratique des programmes m'ont permis de franchir un cap majeur dans ma carrière de réceptionniste.",
               name: "Kouamé Aka",
-              role: "Chef de Réception",
+              role: "Réceptionniste",
               photo: testimonialKouameImg
             },
             {
