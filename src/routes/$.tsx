@@ -7,6 +7,8 @@ import { FAQS } from "@/components/faq-data";
 import { POLES_SEO } from "@/components/pole-seo-data";
 // @ts-expect-error - JS data module without type declarations
 import { METIER_SEO } from "@/components/metier-seo-data";
+// @ts-expect-error - JS data module without type declarations
+import { SEARCH_KEYWORDS_META } from "@/components/search-keywords";
 
 const SITE_URL = "https://www.voomnetformation.ci";
 const ORG_ID = `${SITE_URL}/#organization`;
