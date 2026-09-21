@@ -1018,14 +1018,14 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
        <div className="bg-[#FBFAF7]/95 backdrop-blur-md border-b border-[#032b5f]/10 shadow-[0_2px_20px_rgba(3,43,95,0.07)]">
          <div className="max-w-[96rem] mx-auto px-3 sm:px-6 lg:px-3 xl:px-5">
-          <div className="flex justify-between flex-nowrap h-[80px] lg:h-[96px]">
-             <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 2xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
-              <div className="flex items-center min-w-0">
-                <img
-                  src={logoVoomnet}
-  alt="Logo de l'établissement"
-                  className="h-14 min-[380px]:h-16 sm:h-20 lg:h-20 xl:h-24 2xl:h-28 w-auto max-w-[min(78vw,360px)] 2xl:max-w-[420px] object-contain object-left flex-shrink-0"
-                />
+           <div className="flex justify-between flex-nowrap h-[80px] lg:h-[96px] overflow-hidden">
+              <div className="flex items-center cursor-pointer mr-1.5 min-[380px]:mr-2 sm:mr-6 lg:mr-2 2xl:mr-5 shrink-0" onClick={() => setCurrentPage('home')}>
+               <div className="flex items-center min-w-0">
+                 <img
+                   src={logoVoomnet}
+                   alt="Logo de l'établissement"
+                   className="h-12 min-[380px]:h-14 sm:h-16 lg:h-[72px] xl:h-[80px] 2xl:h-[84px] w-auto max-w-[min(78vw,360px)] 2xl:max-w-[420px] object-contain object-left flex-shrink-0"
+                 />
               </div>
             </div>
 
