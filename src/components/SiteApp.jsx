@@ -1966,11 +1966,13 @@ const Tarifs = ({ setCurrentPage }) => {
               onClick={() => setCurrentPage(`metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
-              <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
-                <img src={role.image} alt={role.title} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-500" />
-                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-                  {pole.title}
-                </span>
+              <div className="p-4 pb-0">
+                <div className="h-52 rounded-xl overflow-hidden relative bg-slate-100 flex items-center justify-center">
+                  <img src={role.image} alt={role.title} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-[1.015] transition-transform duration-500" />
+                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
+                    {pole.title}
+                  </span>
+                </div>
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
