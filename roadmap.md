@@ -3,3 +3,4 @@
 - [x] Limiter le catalogue, les tarifs et l'inscription aux dix formations demandées.
 - [x] Remplacer les visuels des pôles Hébergement et Réception / Réservation.
 - [x] Ajouter le pôle Langues & Communication et son parcours d'anglais en trois niveaux.
+- [x] Adapter l'image principale aux écritures uniquement sur la page d'accueil.
