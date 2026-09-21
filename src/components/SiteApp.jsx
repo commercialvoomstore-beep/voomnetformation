@@ -2002,6 +2002,44 @@ const PolePage = ({ pole, setCurrentPage }) => (
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour aux pôles
         </button>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h1>
+        <p className="text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed mb-6">{pole.description}</p>
+
+        <div className="flex flex-wrap gap-3 mb-8">
+          <span className="inline-flex items-center bg-white/10 border border-white/15 rounded-full px-4 py-2 text-sm font-semibold backdrop-blur-md">
+            <GraduationCap className="w-4 h-4 mr-2 text-[#C9A44C]" />
+            {pole.roles.length} formation{pole.roles.length > 1 ? 's' : ''} professionnelle{pole.roles.length > 1 ? 's' : ''}
+          </span>
+          <span className="inline-flex items-center bg-white/10 border border-white/15 rounded-full px-4 py-2 text-sm font-semibold backdrop-blur-md">
+            <Award className="w-4 h-4 mr-2 text-[#C9A44C]" />
+            Double certification Côte d'Ivoire &amp; Australie
+          </span>
+          <span className="inline-flex items-center bg-white/10 border border-white/15 rounded-full px-4 py-2 text-sm font-semibold backdrop-blur-md">
+            <Users className="w-4 h-4 mr-2 text-[#C9A44C]" />
+            Stage garanti en entreprise
+          </span>
+        </div>
+
+        <div className="max-w-3xl bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+          <h2 className="text-[#C9A44C] font-bold uppercase tracking-widest text-xs mb-4">Les métiers de ce pôle</h2>
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1">
+            {pole.roles.map((m) => (
+              <li key={m.id}>
+                <button
+                  onClick={() => setCurrentPage(`metier-${m.id}`)}
+                  className="flex w-full items-center justify-between gap-3 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-1.5 border-b border-white/5 last:border-0"
+                >
+                  <span className="flex items-center min-w-0">
+                    <ChevronRight className="w-4 h-4 mr-2 shrink-0 text-[#C9A44C]" />
+                    <span className="truncate">{m.title}</span>
+                  </span>
+                  {typeof m.price === 'number' && (
+                    <span className="font-bold text-[#C9A44C] whitespace-nowrap">{formatFcfa(m.price)}</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -2060,14 +2098,42 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
           <p className="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
             {metier.shortDesc}
           </p>
-          
-          <button 
-            onClick={() => setCurrentPage('contact')}
-            className="bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-colors uppercase text-sm tracking-wider flex items-center shadow-xl"
-          >
-            Postuler pour cette formation
-            <ChevronRight className="ml-2 w-5 h-5" />
-          </button>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 max-w-2xl">
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
+              <div className="text-[10px] uppercase tracking-widest text-[#C9A44C] font-bold mb-1">Coût</div>
+              <div className="font-extrabold text-sm leading-snug">{typeof metier.price === 'number' ? formatFcfa(metier.price) : 'Sur demande'}</div>
+            </div>
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
+              <div className="text-[10px] uppercase tracking-widest text-[#C9A44C] font-bold mb-1">Pôle</div>
+              <div className="font-extrabold text-sm leading-snug">{pole.title.replace('Pôle ', '')}</div>
+            </div>
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
+              <div className="text-[10px] uppercase tracking-widest text-[#C9A44C] font-bold mb-1">Programme</div>
+              <div className="font-extrabold text-sm leading-snug">{metier.sections ? metier.sections.length : 0} modules</div>
+            </div>
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
+              <div className="text-[10px] uppercase tracking-widest text-[#C9A44C] font-bold mb-1">Certification</div>
+              <div className="font-extrabold text-sm leading-snug">CI &amp; Internationale</div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-4">
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className="bg-[#7C3AED] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#6b21a8] transition-colors uppercase text-sm tracking-wider flex items-center shadow-xl"
+            >
+              Postuler pour cette formation
+              <ChevronRight className="ml-2 w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setCurrentPage('tarifs')}
+              className="border-2 border-[#C9A44C] text-[#C9A44C] px-8 py-4 rounded-xl font-bold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors uppercase text-sm tracking-wider flex items-center"
+            >
+              <CreditCard className="mr-2 w-5 h-5" />
+              Voir le coût de la formation
+            </button>
+          </div>
         </div>
       </div>
     </div>
