@@ -1903,7 +1903,10 @@ const CORE_LINKS = [
 ];
 
 /* Tarifs par métier (FCFA) */
-const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
+const formatFcfa = (n) =>
+  typeof n === 'number' && Number.isFinite(n)
+    ? `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`
+    : 'Sur demande';
 
 const Tarifs = ({ setCurrentPage }) => {
   // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
@@ -2857,7 +2860,7 @@ const Contact = ({ setCurrentPage }) => {
                     {[...ALL_METIERS, ...FORMATIONS.find((pole) => pole.id === 'langues-communication').roles].map((metier) => (
                       <label key={metier.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={metier.id} required className="w-5 h-5 text-[#7C3AED]" />
-                        <span className="ml-4 font-bold text-gray-700">{metier.title} — {formatFcfa(metier.price)}</span>
+                        <span className="ml-4 font-bold text-gray-700">{metier.title}{typeof metier.price === 'number' ? ` — ${formatFcfa(metier.price)}` : ''}</span>
                       </label>
                     ))}
                   </div>
