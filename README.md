@@ -126,7 +126,7 @@ Le serveur de développement démarre sur `http://localhost:8080`.
 
 ## Fonctionnalités clés
 
-- **Présentation des formations** : 4 pôles (Hébergement, Restauration, Réception/Réservation, Langues) avec fiches métiers et modules détaillés.
+- **Présentation des formations** : 10 formations réparties en 3 pôles (Hébergement, Restauration, Réception/Réservation), avec fiches métiers, modules et tarifs.
 - **Candidatures en ligne** : formulaire relié à la base de données Supabase.
 - **Tableau de bord admin** : statistiques, recherche, filtre par statut, fiche détaillée et export CSV.
 - **Multilingue** : 10 langues, détection automatique par pays/IP, persistance du choix, support RTL.
@@ -155,24 +155,20 @@ Le catalogue est défini dans `src/components/metiers-data.js` et exposé via `M
 | Métier | Prix |
 | --- | --- |
 | Directeur d'Hôtel | 799 000 FCFA |
-| Maître d'Hôtel / Chef de Service | 499 000 FCFA |
-| Chef d'Étage | 499 000 FCFA |
-| Chef de Réception | 499 000 FCFA |
-| Gouvernant(e) Général(e) | 499 000 FCFA |
-| Responsable Bar-Restaurant | 499 000 FCFA |
+| Directeur de Restauration | 699 000 FCFA |
+| Gouvernant / Gouvernante | 499 000 FCFA |
+| Maître d'Hôtel | 499 000 FCFA |
 
 ### Pôle Agents de maîtrise (`AGENT_MAITRISE_METIERS`)
 
 | Métier | Prix |
 | --- | --- |
-| Commis de Cuisine | 399 000 FCFA |
-| Serveur / Hôtesse d'Accueil | 299 000 FCFA |
-| Barman / Mixologie | 399 000 FCFA |
+| Valet / Femme de Chambre | 299 000 FCFA |
+| Serveur | 299 000 FCFA |
+| Barman / Barmaid | 399 000 FCFA |
 | Réceptionniste | 299 000 FCFA |
-| Night Auditor | 299 000 FCFA |
-| Concierge | 299 000 FCFA |
-| Femme de Chambre / Valet | 299 000 FCFA |
-| Préposé à l'Entretien | 249 000 FCFA |
+| Audit de Nuit | 299 000 FCFA |
+| Cuisine | 399 000 FCFA |
 
 ### Métiers retirés du catalogue
 

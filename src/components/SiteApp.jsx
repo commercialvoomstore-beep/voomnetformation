@@ -10,27 +10,19 @@ import testimonialAwaImg from "@/assets/testimonial-awa.png";
 import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
 import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
 import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
-import poleLanguesImg from "@/assets/formations/pole-langues.jpg";
 import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
-import roleEquipierEtageImg from "@/assets/formations/role-equipier-etage.jpg";
 import roleServeurHotesseImg from "@/assets/formations/role-serveur-hotesse.jpg";
 import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
 import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
 import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
 import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
 import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
-import roleChefEtageImg from "@/assets/formations/role-chef-etage.jpg";
-import roleChefDeReceptionImg from "@/assets/formations/role-chef-de-reception.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
-import roleConciergeImg from "@/assets/formations/role-concierge.jpg";
-import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
 import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
-import roleResponsableBarImg from "@/assets/formations/role-responsable-bar.jpg";
 import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
-import roleChefDeRangImg from "@/assets/formations/role-chef-de-rang.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -139,6 +131,7 @@ const FORMATION_PRICES = {
   gouvernante: 499000,
   'bar-mixology': 399000,
   'commis-cuisine': 399000,
+  cuisinier: 399000,
   'serveur-hotesse': 299000,
   'valet-femme-chambre': 299000,
   'audit-nuit': 299000,
@@ -193,18 +186,6 @@ const FORMATIONS = [
           "Section 3 — Organisation du travail quotidien et relation client"
         ]
       },
-      {
-id: 'chef-detage',
-  title: 'Chef d\'Étage',
-  shortDesc: 'Le responsable de l\'organisation et de la qualité des étages d\'un hôtel.',
-  longDesc: 'Le Chef d\'Étage supervise l\'ensemble du service d\'hébergement. Il coordonne les équipes de gouvernantes, valets et femmes de chambre, contrôle la propreté des chambres, gère les stocks de linge et veille à la satisfaction des clients. Cette formation prépare à l\'encadrement opérationnel des étages avec rigueur et sens du service.',
-  image: roleChefEtageImg,
-        sections: [
-          "Section 1 — Organisation et supervision des étages",
-          "Section 2 — Contrôle qualité, inspection et normes d'hygiène",
-          "Section 3 — Gestion des stocks, du linge et management d'équipe"
-        ]
-      }
     ]
   },
   {
@@ -243,7 +224,8 @@ id: 'chef-detage',
       },
       {
         id: 'cuisinier',
-        title: 'Cuisinier',
+        title: 'Cuisine',
+        price: FORMATION_PRICES.cuisinier,
         shortDesc: 'Le professionnel qui prépare et réalise des plats avec précision et créativité.',
         longDesc: 'La formation de Cuisinier développe les techniques culinaires, l’organisation du poste, la maîtrise des cuissons, la présentation des plats et le respect des normes d’hygiène. Elle prépare à intégrer une brigade de restaurant ou d’hôtel.',
         image: roleChefCuisineImg,
@@ -274,7 +256,6 @@ id: 'chef-detage',
         shortDesc: 'Le stratège qui pilote la performance globale et l\'image d\'un restaurant.',
         longDesc: 'Le Directeur de Restaurant est le garant de la rentabilité, de la qualité de service et de l\'image de marque de l\'établissement. Cette formation prépare à la gestion globale d\'un restaurant : pilotage financier, management des ��quipes de salle et de cuisine, relation clientèle, marketing et développement commercial, dans le respect des standards de la restauration haut de gamme.',
         image: roleDirecteurRestaurantImg,
-        price: 699000,
         sections: [
           "Section 1 — Stratégie commerciale, gestion financière et rentabilité",
           "Section 2 — Management des équipes de salle et de cuisine",
@@ -287,8 +268,8 @@ id: 'chef-detage',
     id: 'reception',
     title: 'Pôle Réception / Réservation',
     icon: <Building2 className="w-8 h-8" />,
-    description: 'Devenez l\'ambassadeur de l\'établissement : accueil, conciergerie, réservation, facturation et gestion des séjours d\'exception.',
-    longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la gestion des requêtes VIP, en passant par la réservation multicanal, la conciergerie, la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
+    description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
+    longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
     image: poleReceptionImg,
     roles: [
       {
@@ -317,59 +298,6 @@ id: 'chef-detage',
           "Section 3 — Rapports de nuit et transmission à l'équipe du matin"
         ]
       },
-      {
-        id: 'concierge',
-        title: 'Concierge et Responsable Client',
-        shortDesc: 'Le créateur d\'expériences sur-mesure pour une clientèle exigeante.',
-        longDesc: 'Le concierge et le responsable client sont les architectes de l\'expérience client. Ils répondent aux demandes les plus exigeantes : réservations de restaurants et spectacles, organisation d\'excursions, services de voiturier, gestion des bagages et recommandations personnalisées. Cette formation développe votre réseau, votre culture du service, votre réactivité et votre capacité à transformer chaque séjour en expérience inoubliable.',
-        image: roleConciergeImg,
-        sections: [
-          "Section 1 — Service de conciergerie et recommandations",
-          "Section 2 — Gestion des bagages et services voiturier/transport",
-          "Section 3 — Expérience client globale et demandes spéciales"
-        ]
-      },
-
-    ]
-  },
-  {
-    id: 'langues',
-    title: 'Pôle Langues & Communication',
-    icon: <Globe2 className="w-8 h-8" />,
-    description: 'Maîtrisez l\'anglais hôtelier et professionnel indispensable pour évoluer dans l\'hôtellerie internationale et la restauration de luxe.',
-    longDescription: 'Dans l\'hôtellerie de luxe et les standards internationaux, l\'anglais est la clé absolue de la carrière. Ce pôle propose des programmes sur mesure pour tous les niveaux, du renforcement des bases à la spécialisation dans le vocabulaire du tourisme, de l\'hospitalité, de la restauration et de la gestion hôtelière. Nos cours combinent grammaire, conversation, simulations professionnelles et préparation aux certifications reconnues pour vous donner confiance et fluidité face à une clientèle internationale.',
-    image: poleLanguesImg,
-    roles: [
-      {
-        id: 'anglais-tourisme-hotellerie',
-        title: 'Anglais Professionnel du Tourisme et de l\'Hôtellerie',
-        shortDesc: 'Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.',
-        longDesc: 'Ce programme complet est idéal pour ceux qui souhaitent une maîtrise professionnelle ciblée du secteur. Le parcours est divisé en trois sections progressives : consolidation des bases, perfectionnement avant spécialisation, puis immersion dans le vocabulaire du tourisme et de l\'hospitalité. Vous travaillez l\'oral, la compréhension écrite et orale, la grammaire professionnelle et les situations concrètes du quotidien hôtelier.',
-        image: roleAnglaisTourismeImg,
-        sections: [
-          {
-            name: "Section prérequis 1 — Bases de la langue anglaise/débutant",
-            duration: "50 h",
-            days: "7 jours",
-            organization: "6 jours × 7 h + 1 jour × 4 h",
-            content: "Grammaire fondamentale, vocabulaire courant, présentations, expressions de base et compréhension orale initiale."
-          },
-          {
-            name: "Section prérequis 2 — Consolidation avant la spécialisation touristique/intermédiaire",
-            duration: "50 h",
-            days: "7 jours",
-            organization: "6 jours × 7 h + 1 jour × 4 h",
-            content: "Communication professionnelle, conversations téléphoniques, rédaction de courriels et prise de parole en public."
-          },
-          {
-            name: "Section de formation Niveau 3 — ANGLAIS du touriste et de l'hôtellerie / professionnel",
-            duration: "40 h",
-            days: "6 jours",
-            organization: "4 jours × 6 h + 2 jours × 8 h",
-            content: "Vocabulaire spécialisé réception, restauration, hébergement et conciergerie ; simulations clients et préparation aux situations réelles."
-          }
-        ]
-      }
     ]
   }
 ];
@@ -1615,16 +1543,16 @@ const Home = ({ setCurrentPage }) => (
       </div>
     </div>
 
-    {/* Aperçu des 4 Pôles */}
+    {/* Aperçu des 3 pôles */}
     <div className="bg-slate-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 flex flex-col items-center">
           <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm mb-2 block">Nos formations</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h2>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6 text-center" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 3 pôles d'excellence</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto"></div>
         </div>
         
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
           {FORMATIONS.map((pole) => (
             <div
               key={pole.id}
@@ -1672,7 +1600,7 @@ const Home = ({ setCurrentPage }) => (
             {
               quote: "La qualité des formateurs et la dimension pratique des programmes m'ont permis de franchir un cap majeur dans ma carrière de réceptionniste.",
               name: "Kouamé Aka",
-              role: "Chef de Réception",
+              role: "Réceptionniste",
               photo: testimonialKouameImg
             },
             {
@@ -1713,15 +1641,15 @@ const Home = ({ setCurrentPage }) => (
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
+        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 3 pôles d'excellence</h1>
       <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
       <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 4 pôles spécialisés pour b����tir une carrière d'exception.
+        Choisissez votre voie parmi nos 3 pôles spécialisés pour bâtir une carrière d'exception.
       </p>
     </div>
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
         {FORMATIONS.map(pole => (
           <div
             key={pole.id}
@@ -2885,10 +2813,10 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {FORMATIONS.map((pole) => (
-                      <label key={pole.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
-                        <input type="radio" name="specialisation" value={pole.id} required className="w-5 h-5 text-[#7C3AED]" />
-                        <span className="ml-4 font-bold text-gray-700">{pole.title}</span>
+                    {ALL_METIERS.map((metier) => (
+                      <label key={metier.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
+                        <input type="radio" name="specialisation" value={metier.id} required className="w-5 h-5 text-[#7C3AED]" />
+                        <span className="ml-4 font-bold text-gray-700">{metier.title} — {formatFcfa(metier.price)}</span>
                       </label>
                     ))}
                   </div>
