@@ -947,6 +947,29 @@ const HeroSlider = ({ setCurrentPage }) => {
               Explorer nos formations
             </button>
           </div>
+
+          <div className="flex flex-wrap items-center gap-3 mt-8">
+            <a
+              href="https://www.facebook.com/VoomnetFormation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 bg-[#1877F2] text-white px-5 py-3 rounded-full font-semibold text-[12px] tracking-[0.08em] uppercase hover:bg-[#0f62c4] hover:scale-105 transition-all shadow-lg"
+              aria-label="Suivez-nous sur Facebook"
+            >
+              <Facebook className="w-4 h-4" />
+              Facebook
+            </a>
+            <a
+              href="https://www.youtube.com/@voomnetformation6911"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 bg-[#FF0000] text-white px-5 py-3 rounded-full font-semibold text-[12px] tracking-[0.08em] uppercase hover:bg-[#cc0000] hover:scale-105 transition-all shadow-lg"
+              aria-label="Regardez-nous sur YouTube"
+            >
+              <Youtube className="w-4 h-4" />
+              YouTube
+            </a>
+          </div>
         </div>
       </div>
 
