@@ -2044,12 +2044,14 @@ const PolePage = ({ pole, setCurrentPage }) => (
 
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="relative bg-[#032b5f] text-white min-h-[50vh] md:min-h-[60vh] flex flex-col justify-center">
+    <div className="relative bg-[#032b5f] text-white min-h-[60vh] md:min-h-[72vh] flex flex-col justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
-      <div 
-        className="absolute inset-0 bg-cover bg-center z-0"
-        style={{ backgroundImage: `url('${metier.image}')` }}
-      ></div>
+      <img
+        src={metier.image}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-contain object-center"
+      />
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
@@ -2087,15 +2089,15 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               <BookOpen className="w-7 h-7 text-[#7C3AED] mr-3" />
               Le Métier : bien plus qu'un poste
             </h2>
-            <div className="md:flex md:gap-8 mb-6">
-              <div className="md:w-2/5 mb-6 md:mb-0 shrink-0">
+            <div className="mb-6">
+              <div className="mb-8 flex w-full justify-center overflow-hidden rounded-2xl bg-slate-100">
                 <img
                   src={metier.image}
                   alt={metier.title}
-                  className="w-full h-56 md:h-full rounded-2xl object-cover shadow-md"
+                  className="h-auto max-h-[680px] w-full object-contain shadow-md"
                 />
               </div>
-              <p className="text-gray-700 text-lg leading-relaxed text-justify md:w-3/5">
+              <p className="text-gray-700 text-lg leading-relaxed text-justify">
                 {metier.longDesc}
               </p>
             </div>
