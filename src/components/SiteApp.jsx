@@ -3121,22 +3121,6 @@ const Footer = ({ setCurrentPage }) => {
           </p>
         </div>
 
-        {/* Recherches fréquentes (requêtes Google Search Console) */}
-        <div className="mt-12 pt-10 border-t border-slate-800">
-          <h4 className="text-white font-bold mb-5 uppercase tracking-wider text-sm" style={{ fontFamily: "'Butler', serif" }}>Recherches fréquentes</h4>
-          <div className="flex flex-wrap gap-2">
-            {SEARCH_KEYWORDS.map((kw) => (
-              <button
-                key={kw}
-                type="button"
-                onClick={() => setCurrentPage('formations')}
-                className="px-3 py-1.5 rounded-full bg-slate-800/40 border border-slate-700/50 text-xs text-gray-400 hover:text-white hover:border-[#7C3AED]/50 transition-colors"
-              >
-                {kw}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* Barre de copyright */}
