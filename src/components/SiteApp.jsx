@@ -21,7 +21,6 @@ import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
 import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
 import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
-import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
 import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
@@ -872,15 +871,13 @@ const HeroSlider = ({ setCurrentPage }) => {
       title1: "Former l'élite africaine",
       title2: "de l'hospitalité",
       title3: "et de la restauration",
-      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels.",
-      image: heroSlide1Img
+      subtitle: "Double certification internationale (Côte d'Ivoire & Australie) et stage de 6 mois garanti dans les plus grands hôtels."
     },
     {
       title1: "Apprendre en classe,",
       title2: "Pratiquer en hôtel,",
       title3: "Réussir en entreprise",
-      subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide.",
-      image: heroSlide2Img
+      subtitle: "Des infrastructures modernes, un corps professoral d'exception et une insertion professionnelle rapide."
     }
   ];
 
@@ -893,23 +890,7 @@ const HeroSlider = ({ setCurrentPage }) => {
 
   return (
     <div className="relative text-white min-h-[85vh] flex items-center overflow-hidden bg-[#032b5f]">
-      {slides.map((slide, index) => (
-        <div
-          key={index}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
-          }`}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
-          <div 
-            className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
-            style={{ 
-              backgroundImage: `url('${slide.image}')`,
-              transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)' 
-            }}
-          ></div>
-        </div>
-      ))}
+      <div className="absolute inset-0 bg-[#032b5f]" aria-hidden="true"></div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 mt-10">
         <div className="max-w-3xl">
@@ -1994,7 +1975,6 @@ const Tarifs = ({ setCurrentPage }) => {
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-24 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center opacity-50" style={{ backgroundImage: `url('${pole.image}')` }}></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2045,15 +2025,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative bg-[#032b5f] text-white min-h-[60vh] md:min-h-[72vh] flex flex-col justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
-      <img
-        src={metier.image}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 z-0 h-full w-full object-contain object-center"
-      />
-
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
           className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
