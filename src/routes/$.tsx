@@ -47,7 +47,7 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
   "/tarifs": {
-    title: "Nos Tarifs de Formation d'Hôtellerie & Restauration Abidjan",
+    title: "Coût des Formations en Hôtellerie & Restauration à Abidjan",
     description:
       "Consultez nos tarifs de formation en hôtellerie et restauration à Abidjan. Frais accessibles en FCFA, financement possible et stage garanti.",
     keywords:
