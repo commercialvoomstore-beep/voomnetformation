@@ -1903,7 +1903,10 @@ const CORE_LINKS = [
 ];
 
 /* Tarifs par métier (FCFA) */
-const formatFcfa = (n) => `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`;
+const formatFcfa = (n) =>
+  typeof n === 'number' && Number.isFinite(n)
+    ? `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`
+    : 'Sur demande';
 
 const Tarifs = ({ setCurrentPage }) => {
   // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
