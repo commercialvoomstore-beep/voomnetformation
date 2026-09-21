@@ -2068,6 +2068,40 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             </p>
           </section>
 
+          {metier.sections && metier.sections.length > 0 && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <GraduationCap className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Le programme de la formation
+              </h2>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {metier.sections.map((module, i) => (
+                  <li key={i} className="flex items-start bg-slate-50 p-4 rounded-xl border border-gray-100">
+                    <CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium text-justify">{module}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {metier.debouches && metier.debouches.length > 0 && (
+            <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
+                <Award className="w-7 h-7 text-[#7C3AED] mr-3" />
+                Les débouchés professionnels
+              </h2>
+              <ul className="space-y-3">
+                {metier.debouches.map((debouche, i) => (
+                  <li key={i} className="flex items-start bg-violet-50 p-4 rounded-xl border border-violet-100">
+                    <ChevronRight className="w-5 h-5 text-[#7C3AED] mr-3 shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium text-justify">{debouche}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {METIER_EXTRA[metier.id] && (
             <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
               <h2 className="text-2xl md:text-3xl font-bold text-[#032b5f] mb-6 flex items-center font-serif">
