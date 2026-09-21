@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // fresh modification date, reinforcing the daily changefreq crawl hint below.
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
-const buildUrl = (path, changefreq, priority) =>
+const buildUrl = (path: string, changefreq: string, priority: string) =>
   `  <url><loc>https://www.voomnetformation.ci${path}</loc><lastmod>${LASTMOD}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
@@ -14,21 +14,19 @@ ${buildUrl("/formations", "daily", "0.9")}
 ${buildUrl("/formations/hebergement", "weekly", "0.8")}
 ${buildUrl("/formations/restauration", "weekly", "0.8")}
 ${buildUrl("/formations/reception", "weekly", "0.8")}
-${buildUrl("/formations/langues", "weekly", "0.8")}
 ${buildUrl("/metiers", "daily", "0.9")}
 ${buildUrl("/metiers/management", "weekly", "0.8")}
 ${buildUrl("/metiers/agents-maitrise", "weekly", "0.8")}
 ${buildUrl("/metier/gouvernante", "weekly", "0.7")}
 ${buildUrl("/metier/valet-femme-chambre", "weekly", "0.7")}
-${buildUrl("/metier/equipier-etage", "weekly", "0.7")}
+${buildUrl("/metier/directeur-hotel", "weekly", "0.7")}
+${buildUrl("/metier/directeur-restaurant", "weekly", "0.7")}
 ${buildUrl("/metier/serveur-hotesse", "weekly", "0.7")}
 ${buildUrl("/metier/maitre-hotel", "weekly", "0.7")}
-${buildUrl("/metier/commis-cuisine", "weekly", "0.7")}
+${buildUrl("/metier/cuisinier", "weekly", "0.7")}
 ${buildUrl("/metier/bar-mixology", "weekly", "0.7")}
 ${buildUrl("/metier/receptionniste", "weekly", "0.7")}
 ${buildUrl("/metier/audit-nuit", "weekly", "0.7")}
-${buildUrl("/metier/concierge", "weekly", "0.7")}
-${buildUrl("/metier/anglais-tourisme-hotellerie", "weekly", "0.7")}
 ${buildUrl("/tarifs", "weekly", "0.8")}
 ${buildUrl("/a-propos", "weekly", "0.8")}
 ${buildUrl("/faq", "weekly", "0.7")}
