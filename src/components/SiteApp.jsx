@@ -1128,18 +1128,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
                 À Propos
               </button>
               <button
-                onClick={() => setCurrentPage('faq')}
-                className={navLinkClass(currentPage === 'faq')}
-              >
-                FAQ
-              </button>
-              <button
-                onClick={() => setCurrentPage('guide-ecoles')}
-                className={navLinkClass(currentPage === 'guide-ecoles')}
-              >
-                Écoles CI
-              </button>
-              <button
                 onClick={() => setCurrentPage('contact')}
                 className={navLinkClass(currentPage === 'contact')}
               >
@@ -1255,18 +1243,6 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Contact
-          </button>
-          <button
-            onClick={() => { setCurrentPage('faq'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'faq' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
-          >
-            FAQ
-          </button>
-          <button
-            onClick={() => { setCurrentPage('guide-ecoles'); setIsMenuOpen(false); }}
-            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'guide-ecoles' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
-          >
-            Meilleures écoles en CI
           </button>
 
           <button
