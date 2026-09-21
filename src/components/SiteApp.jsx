@@ -1,4 +1,3 @@
-import { SEARCH_KEYWORDS } from "@/components/search-keywords";
 import standardsMondiauxImg from "@/assets/standards-mondiaux.png";
 import logoVoomnet from "@/assets/logo-voomnet.png";
 import aboutVoomnetImg from "@/assets/about-voomnet.jpg";
