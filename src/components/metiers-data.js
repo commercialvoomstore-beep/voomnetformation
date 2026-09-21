@@ -61,11 +61,11 @@ export const MANAGER_METIERS = [
     price: 499000
   },
   {
-    id: 'gouvernant-generale',
-    title: 'Gouvernant(e) Général(e)',
+id: 'gouvernante',
+  title: 'Gouvernant / Gouvernante',
     category: 'manager',
     shortDesc: 'Le responsable suprême de la propreté, du standing et de l\'organisation des étages.',
-    longDesc: 'La Gouvernante Générale est le pilier de l\'expérience client en chambre. Elle dirige et coordonne l\'équipe des valets et femmes de chambre, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme.',
+    longDesc: 'Le Gouvernant ou la Gouvernante est le pilier de l\'expérience client en chambre. Il ou elle dirige et coordonne l\'équipe des valets et femmes de chambre, établit les plannings, contrôle la qualité des suites, gère les stocks de linge et de produits d\'entretien, et veille au respect des normes d\'hygiène et de sécurité. Cette formation vous prépare à occuper des postes de responsabilité dans les établissements hôteliers haut de gamme.',
     image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
     sections: [
       'Section 1 — Organisation et supervision du service d\'étage',
