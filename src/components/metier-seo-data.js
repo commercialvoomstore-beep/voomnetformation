@@ -8,6 +8,15 @@
  */
 
 export const METIER_SEO = {
+  'directeur-hotel': {
+    title: "Directeur d'Hôtel",
+    pole: 'Pôle Hébergement',
+    shortDesc: "Direction stratégique, management des équipes et pilotage de la performance d'un établissement hôtelier.",
+    price: 799000,
+    seoTitle: "Formation Directeur d'Hôtel à Abidjan | Voomnet Formation",
+    seoDescription: "Formez-vous à la direction hôtelière à Abidjan : stratégie, management, gestion financière et excellence de l'expérience client.",
+    keywords: "formation directeur hôtel Abidjan, management hôtelier Côte d'Ivoire, direction établissement hôtelier",
+  },
   gouvernante: {
     title: 'Gouvernante générale',
     pole: 'Pôle Hébergement',
@@ -29,15 +38,14 @@ export const METIER_SEO = {
       "Formation valet femme de chambre à Abidjan : 100% concrète, maîtrisez entretien étages, gestion chambres, hygiène. Stages garantis. Inscrivez-vous dès maintenant !",
     keywords: "formation valet de chambre Abidjan, femme de chambre Côte d'Ivoire, nettoyage professionnel hôtel, entretien chambre d'hôtel",
   },
-  'equipier-etage': {
-    title: "Équipiers d'étage / Agent sanitaire",
-    pole: 'Pôle Hébergement',
-    shortDesc: "Garants de la propreté des grands espaces, de la désinfection et de la sécurité sanitaire en hôtellerie.",
-    price: 299000,
-    seoTitle: "Formation Équipier d'Étage / Agent Sanitaire - Côte d'Ivoire",
-    seoDescription:
-      "Formation équipier d'étage agent sanitaire Côte d'Ivoire : gestion étages, nettoyage professionnel, hygiène stricte, protocole service. Certificat reconnu, stages hôtels. Inscrivez-vous !",
-    keywords: "formation équipier d'étage Abidjan, agent sanitaire hôtellerie, hygiène CHR Côte d'Ivoire, propreté parties communes hôtel",
+  'directeur-restaurant': {
+    title: 'Directeur de Restauration',
+    pole: 'Pôle Restauration',
+    shortDesc: "Pilotage financier, management des équipes et développement commercial d'un établissement de restauration.",
+    price: 699000,
+    seoTitle: 'Formation Directeur de Restauration à Abidjan | Voomnet Formation',
+    seoDescription: "Formez-vous à la direction de restauration à Abidjan : rentabilité, management des équipes, expérience client et développement commercial.",
+    keywords: "formation directeur restauration Abidjan, management restaurant Côte d'Ivoire, gestion restaurant",
   },
   'serveur-hotesse': {
     title: "Serveur",
@@ -59,15 +67,15 @@ export const METIER_SEO = {
       "Devenez maître d'hôtel à Abidjan : meilleures formation et certificat reconnu. Inscrivez-vous.",
     keywords: "formation maître d'hôtel Abidjan, devenir maître d'hôtel Côte d'Ivoire, gestion de salle restaurant, accueil VIP art de la table",
   },
-  'commis-cuisine': {
-    title: 'Commis de cuisine',
+  cuisinier: {
+    title: 'Cuisine',
     pole: 'Pôle Restauration',
     shortDesc: "Porte d'entrée vers les grandes brigades culinaires et la haute gastronomie.",
     price: 399000,
-    seoTitle: 'Formation Commis de Cuisine Abidjan | Voomnet Formation',
+    seoTitle: 'Formation Cuisine Professionnelle Abidjan | Voomnet Formation',
     seoDescription:
-      "Formez-vous au métier de commis de cuisine à Abidjan. Une formation accessible à tous, encadrée par des professionnels pour maîtriser les bases du métier.",
-    keywords: "formation commis de cuisine Abidjan, école de cuisine Côte d'Ivoire, haute gastronomie ivoirienne, stage garanti cuisine",
+      "Formez-vous à la cuisine professionnelle à Abidjan. Maîtrisez les préparations, les cuissons, le dressage, l'hygiène et l'organisation du poste.",
+    keywords: "formation cuisine Abidjan, école de cuisine Côte d'Ivoire, techniques culinaires, stage garanti cuisine",
   },
   'bar-mixology': {
     title: 'Barman / Barmaid',
@@ -98,25 +106,5 @@ export const METIER_SEO = {
     seoDescription:
       "Devenez agent d'audit de nuit en hôtellerie à Abidjan. Formation pratique : comptabilité nocturne, clôture des caisses et sécurité des clients.",
     keywords: "formation night auditor Abidjan, audit de nuit hôtellerie Côte d'Ivoire, comptabilité nocturne hôtel, sécurité clients hôtel",
-  },
-  concierge: {
-    title: 'Concierge et Responsable Client',
-    pole: 'Pôle Réception / Réservation',
-    shortDesc: "Créateur d'expériences sur-mesure pour une clientèle exigeante en hôtellerie de luxe.",
-    price: 299000,
-    seoTitle: 'Formation Concierge & Responsable Client | Voomnet Formation',
-    seoDescription:
-      "Devenez concierge d'hôtel ou responsable client en Côte d'Ivoire. Maîtrisez la conciergerie de luxe, les relations publiques et la fidélisation.",
-    keywords: "formation concierge d'hôtel Abidjan, responsable client hôtellerie Côte d'Ivoire, conciergerie de luxe, relations publiques hôtel",
-  },
-  'anglais-tourisme-hotellerie': {
-    title: "Anglais Professionnel du Tourisme et de l'Hôtellerie",
-    pole: 'Pôle Langues & Communication',
-    shortDesc: "Programme intensif et progressif : des bases de la langue à la spécialisation hôtelière.",
-    price: null,
-    seoTitle: "Anglais Professionnel du Tourisme & de l'Hôtellerie | Voomnet Formation",
-    seoDescription:
-      "Maîtrisez l'anglais de l'hôtellerie internationale en Côte d'Ivoire. Formation intensive et certifiante accessible à Abidjan pour propulser votre profil.",
-    keywords: "anglais hôtelier Côte d'Ivoire, anglais du tourisme Abidjan, anglais professionnel communication, cours d'anglais hôtellerie",
   },
 };

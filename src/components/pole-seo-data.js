@@ -1,5 +1,5 @@
 /**
- * Métadonnées SEO des quatre pôles de formation, utilisées par la route
+ * Métadonnées SEO des trois pôles de formation, utilisées par la route
  * catch-all (src/routes/$.tsx) pour générer des titres, descriptions et
  * données structurées Course/ItemList précises pour chaque pôle, au lieu
  * de deviner un texte à partir du slug de l'URL.
@@ -35,6 +35,6 @@ export const POLES_SEO = {
     seoTitle: "Formation Réceptionniste & Audit de Nuit | Voomnet Formation",
     seoDescription:
       "Devenez réceptionniste ou auditeur de nuit en Côte d'Ivoire. Maîtrisez la relation client, les réservations et la facturation.",
-    keywords: "formation réceptionniste Côte d'Ivoire, night auditor Abidjan, concierge d'hôtel formation, agent d'accueil",
+    keywords: "formation réceptionniste Côte d'Ivoire, audit de nuit Abidjan, réservation hôtelière, agent d'accueil",
   },
 };
