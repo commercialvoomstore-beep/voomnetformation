@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 // @ts-expect-error - JSX component without type declarations
 import SiteApp from "@/components/SiteApp.jsx";
+// @ts-expect-error - JS data module without type declarations
+import { SEARCH_KEYWORDS_META } from "@/components/search-keywords";
 
 const SITE_URL = "https://www.voomnetformation.ci";
 
@@ -15,7 +17,9 @@ export const Route = createFileRoute("/")({
       },
       {
         name: "keywords",
-        content: "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation",
+        content:
+          "formation hôtellerie Côte d'Ivoire, école restauration Abidjan, certification internationale hôtellerie, cabinet de formation, " +
+          SEARCH_KEYWORDS_META,
       },
       { property: "og:title", content: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire" },
       {
