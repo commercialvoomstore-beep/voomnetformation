@@ -1,4 +1,5 @@
 import poleHebergementImg from '@/assets/formations/pole-hebergement.jpg';
+import directeurHotelImg from '@/assets/formations/directeur-hotel.jpg';
 import roleDirecteurRestaurantImg from '@/assets/formations/role-directeur-restaurant.jpg';
 import roleGouvernanteImg from '@/assets/formations/role-gouvernante.jpg';
 import roleMaitreHotelImg from '@/assets/formations/role-maitre-hotel.jpg';
@@ -18,7 +19,7 @@ export const MANAGER_METIERS = [
     category: 'manager',
     shortDesc: 'Le pilote stratégique de la performance et de l’excellence d’un établissement hôtelier.',
     longDesc: 'Le Directeur d’Hôtel est le capitaine du navire : il définit la vision de l’établissement, orchestre l’ensemble des services (hébergement, restauration, réception, maintenance) et engage sa responsabilité sur la rentabilité, la réputation et la satisfaction client. Cette formation de haut niveau vous transmet les compétences de direction exigées par les groupes hôteliers internationaux : pilotage financier et budgétaire, stratégie commerciale et revenue management, management d’équipes pluridisciplinaires, gestion de la qualité et des normes de classification, relations avec les propriétaires et les partenaires. À travers des études de cas réels, des simulations de direction et un stage en établissement partenaire, vous apprendrez à prendre des décisions stratégiques, à fédérer vos équipes et à faire d’un hôtel une référence d’excellence en Afrique de l’Ouest et à l’international.',
-    image: poleHebergementImg,
+    image: directeurHotelImg,
     sections: [
       'Direction stratégique : vision, positionnement et plan de développement de l’établissement',
       'Pilotage financier : budgets, indicateurs de performance (RevPAR, GOP), contrôle de gestion',
