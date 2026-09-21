@@ -255,5 +255,6 @@ export function findMetierById(id) {
 }
 
 export function formatFcfa(n) {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return 'Sur demande';
   return `${n.toLocaleString('fr-FR').replace(/ |\s/g, ' ')} FCFA`;
 }
