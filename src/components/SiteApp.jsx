@@ -901,7 +901,7 @@ const HeroSlider = ({ setCurrentPage }) => {
             currentSlide === index ? 'opacity-100 z-0' : 'opacity-0 z-[-1]'
           }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#032b5f]/85 via-[#032b5f]/40 to-[#032b5f]/10 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
           <div 
             className="absolute inset-0 bg-cover bg-center z-0 scale-105 transition-transform duration-[10000ms] ease-linear"
             style={{ 
@@ -1531,7 +1531,7 @@ const Home = ({ setCurrentPage }) => (
               alt="Nos talents diplômés présentés aux établissements partenaires"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/90 via-[#032b5f]/25 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
               <span className="inline-block bg-[#C9A44C] text-[#032b5f] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">Présence de nos talents</span>
               <h3 className="text-2xl font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>Des équipes prêtes pour l'excellence</h3>
@@ -1547,7 +1547,7 @@ const Home = ({ setCurrentPage }) => (
               alt="Recrutement et mise en relation avec nos employeurs partenaires"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/90 via-[#032b5f]/25 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-8">
               <span className="inline-block bg-[#C9A44C] text-[#032b5f] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3">Recrutement & Employeurs</span>
               <h3 className="text-2xl font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>Un réseau d'employeurs à votre écoute</h3>
@@ -1586,7 +1586,7 @@ const Home = ({ setCurrentPage }) => (
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
               <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/85 via-[#032b5f]/30 to-transparent group-hover:from-[#032b5f]/90 transition-colors"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
                 {pole.icon}
@@ -1683,7 +1683,7 @@ const Formations = ({ setCurrentPage }) => (
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
             <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/85 via-[#032b5f]/30 to-transparent group-hover:from-[#032b5f]/90 transition-colors"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
               {pole.icon}
@@ -1722,7 +1722,7 @@ const renderMetierCard = (metier, setCurrentPage) => (
       loading="lazy"
       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
     />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/85 via-[#032b5f]/30 to-transparent group-hover:from-[#032b5f]/90 transition-colors"></div>
+    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
     <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
       {formatFcfa(metier.price)}
@@ -1993,7 +1993,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032b5f]/85 via-[#032b5f]/30 to-transparent group-hover:from-[#032b5f]/90 transition-colors"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute bottom-0 left-0 right-0 p-7 pr-16">
               <h3 className="text-lg font-extrabold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>{metier.title}</h3>
@@ -2019,7 +2019,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative bg-[#032b5f] text-white min-h-[50vh] md:min-h-[60vh] flex flex-col justify-center">
-      <div className="absolute inset-0 bg-gradient-to-r from-[#032b5f]/90 via-[#032b5f]/45 to-[#032b5f]/10 z-10"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent z-10"></div>
       <div 
         className="absolute inset-0 bg-cover bg-center z-0"
         style={{ backgroundImage: `url('${metier.image}')` }}
