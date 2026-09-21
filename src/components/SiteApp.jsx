@@ -3196,6 +3196,14 @@ function SiteContent() {
         }
       });
 
+      // Enrichit la fiche avec les descriptions détaillées du catalogue (metiers-data.js)
+      if (foundMetier) {
+        const enriched = ALL_METIERS.find(m => m.id === metierId);
+        if (enriched) {
+          foundMetier = { ...foundMetier, ...enriched, image: foundMetier.image || enriched.image };
+        }
+      }
+
       if (!foundMetier) {
         const extra = ALL_METIERS.find(m => m.id === metierId);
         if (extra) {
