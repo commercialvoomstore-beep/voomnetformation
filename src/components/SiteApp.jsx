@@ -30,7 +30,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
-import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS } from './metiers-data';
+import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
 
 /** Correspondance page interne <-> URL publique partageable. */
@@ -40,6 +40,7 @@ export const PAGE_PATHS = {
   metiers: '/metiers',
   'metiers-management': '/metiers/management',
   'metiers-agents': '/metiers/agents-maitrise',
+  'metiers-langues': '/metiers/langues-communication',
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
@@ -67,7 +68,9 @@ export function pathToPage(pathname) {
 const metierCategoryLabel = (category) =>
   category === 'manager'
     ? 'Postes de management & direction'
-    : "Postes d'agent de maîtrise & techniciens";
+    : category === 'langues-communication'
+      ? 'Langues & Communication'
+      : "Postes d'agent de maîtrise & techniciens";
 
 /** Regroupement des métiers par catégorie, chacune devenant sa propre page. */
 const METIER_CATEGORIES = {
@@ -84,6 +87,13 @@ const METIER_CATEGORIES = {
     description: "Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.",
     accent: '#7C3AED',
     list: AGENT_MAITRISE_METIERS,
+  },
+  'langues-communication': {
+    page: 'metiers-langues',
+    title: 'Langues & Communication',
+    description: "Trois niveaux progressifs pour maîtriser l’anglais, des bases jusqu’aux situations professionnelles du tourisme et de l’hôtellerie.",
+    accent: '#0F766E',
+    list: LANGUES_METIERS,
   },
 };
 
@@ -310,20 +320,7 @@ const FORMATIONS = [
     description: "Développez un anglais professionnel adapté au tourisme et à l’hôtellerie, du niveau débutant jusqu’à une communication opérationnelle avec une clientèle internationale.",
     longDescription: "Le pôle Langues & Communication accompagne les apprenants dans une progression structurée en anglais professionnel. Le parcours consolide d’abord les bases indispensables, renforce ensuite la compréhension et l’expression, puis développe le vocabulaire et les automatismes propres au tourisme, à l’accueil, à la restauration et à l’hôtellerie.",
     image: poleLanguesImg,
-    roles: [
-      {
-        id: 'anglais-tourisme-hotellerie',
-        title: "Anglais Professionnel du Tourisme et de l’Hôtellerie",
-        shortDesc: "Un parcours progressif pour accueillir, renseigner et servir une clientèle internationale avec assurance.",
-        longDesc: "Cette formation développe les compétences linguistiques indispensables aux professionnels du tourisme et de l’hôtellerie. Grâce à des situations concrètes, des dialogues métier et un vocabulaire spécialisé, vous apprendrez à communiquer avec précision et courtoisie tout au long du parcours client.",
-        image: roleAnglaisTourismeImg,
-        sections: [
-          "Bases de la langue anglaise — niveau débutant",
-          "Consolidation avant la spécialisation touristique — niveau intermédiaire",
-          "Anglais du tourisme et de l’hôtellerie — niveau professionnel",
-        ],
-      },
-    ],
+    roles: LANGUES_METIERS,
   }
 ];
 
@@ -533,6 +530,8 @@ const ROLE_DETAILS = {
   'concierge-metier': CONCIERGE_ROLE,
   'chef-de-reception': CHEF_RECEPTION_ROLE,
   'anglais-tourisme-hotellerie': ANGLAIS_ROLE,
+  'anglais-debutant': ANGLAIS_ROLE,
+  'anglais-intermediaire': ANGLAIS_ROLE,
   'directeur-hotel': DIRECTEUR_HOTEL_ROLE,
   'directeur-restaurant': DIRECTEUR_RESTAURANT_ROLE,
   'chef-cuisine': CHEF_CUISINE_ROLE,
@@ -858,6 +857,8 @@ const METIER_EXTRA = {
   'concierge-metier': CONCIERGE_EXTRA,
   'chef-de-reception': CHEF_RECEPTION_EXTRA,
   'anglais-tourisme-hotellerie': ANGLAIS_EXTRA,
+  'anglais-debutant': ANGLAIS_EXTRA,
+  'anglais-intermediaire': ANGLAIS_EXTRA,
   'directeur-hotel': DIRECTEUR_HOTEL_EXTRA,
   'directeur-restaurant': DIRECTEUR_RESTAURANT_EXTRA,
   'chef-cuisine': CHEF_CUISINE_EXTRA,
@@ -1085,7 +1086,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 <button
                   onClick={() => setCurrentPage('metiers')}
-                  className={navLinkClass(currentPage === 'metiers' || currentPage === 'metiers-management' || currentPage === 'metiers-agents')}
+                  className={navLinkClass(currentPage === 'metiers' || currentPage === 'metiers-management' || currentPage === 'metiers-agents' || currentPage === 'metiers-langues')}
                 >
                   Métiers
                   <ChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform duration-300 ${showMetiersDropdown ? 'rotate-180' : ''}`} />
@@ -1807,7 +1808,7 @@ const MetiersPage = ({ setCurrentPage }) => {
                 className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
                 style={{ backgroundColor: `${info.accent}1A`, color: info.accent }}
               >
-                {key === 'manager' ? <Award className="w-6 h-6" /> : <Users className="w-6 h-6" />}
+                {key === 'manager' ? <Award className="w-6 h-6" /> : key === 'langues-communication' ? <Globe2 className="w-6 h-6" /> : <Users className="w-6 h-6" />}
               </div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
                 {info.title}
@@ -1849,13 +1850,12 @@ const MetiersPage = ({ setCurrentPage }) => {
 const MetierCategoryPage = ({ category, setCurrentPage }) => {
   const info = METIER_CATEGORIES[category];
   if (!info) return null;
-  const otherKey = category === 'manager' ? 'agent-maitrise' : 'manager';
-  const otherInfo = METIER_CATEGORIES[otherKey];
+  const otherCategories = Object.entries(METIER_CATEGORIES).filter(([key]) => key !== category);
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
       <PageHeader
-        image={category === 'manager' ? directeurHotelImg : roleValetFemmeChambreImg}
+        image={category === 'manager' ? directeurHotelImg : category === 'langues-communication' ? roleAnglaisTourismeImg : roleValetFemmeChambreImg}
         imageAlt={info.title}
         eyebrow="Formations par métier"
         title={info.title}
@@ -1895,7 +1895,7 @@ const MetierCategoryPage = ({ category, setCurrentPage }) => {
         title="Poursuivre votre visite"
         setCurrentPage={setCurrentPage}
         links={[
-          { page: otherInfo.page, label: otherInfo.title, desc: otherInfo.description },
+          ...otherCategories.map(([, categoryInfo]) => ({ page: categoryInfo.page, label: categoryInfo.title, desc: categoryInfo.description })),
           ...CORE_LINKS.filter((l) => l.page !== 'metiers'),
         ]}
       />
@@ -1951,7 +1951,7 @@ const formatFcfa = (n) =>
     : 'Sur demande';
 
 const Tarifs = ({ setCurrentPage }) => {
-  // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
+  // Chaque formation de "Métiers" (management, agents de maîtrise et langues)
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
   // ne contient chaque identifiant de métier qu'une seule fois.
   const items = ALL_METIERS.map((m) => ({
@@ -2956,7 +2956,7 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {[...ALL_METIERS, ...FORMATIONS.find((pole) => pole.id === 'langues-communication').roles].map((metier) => (
+                    {ALL_METIERS.map((metier) => (
                       <label key={metier.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={metier.id} required className="w-5 h-5 text-[#7C3AED]" />
                         <span className="ml-4 font-bold text-gray-700">{metier.title}{typeof metier.price === 'number' ? ` — ${formatFcfa(metier.price)}` : ''}</span>
@@ -3302,7 +3302,7 @@ function SiteContent() {
           foundMetier = extra;
           parentPole = {
             id: extra.category,
-            page: extra.category === 'manager' ? 'metiers-management' : 'metiers-agents',
+            page: METIER_CATEGORIES[extra.category]?.page || 'metiers',
             title: metierCategoryLabel(extra.category),
             description: extra.shortDesc,
             longDescription: extra.longDesc,
@@ -3320,6 +3320,7 @@ function SiteContent() {
       case 'metiers': return <MetiersPage setCurrentPage={setCurrentPage} />;
       case 'metiers-management': return <MetierCategoryPage category="manager" setCurrentPage={setCurrentPage} />;
       case 'metiers-agents': return <MetierCategoryPage category="agent-maitrise" setCurrentPage={setCurrentPage} />;
+      case 'metiers-langues': return <MetierCategoryPage category="langues-communication" setCurrentPage={setCurrentPage} />;
       case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
