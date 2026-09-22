@@ -173,6 +173,7 @@ const FORMATIONS = [
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
     image: poleHebergementAsset.url,
+    imagePosition: 'center',
     roles: [
       {
         id: 'directeur-hotel',
@@ -222,6 +223,7 @@ const FORMATIONS = [
     description: 'Maîtrisez l\'art culinaire, le service en salle, l\'accueil client et l\'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.',
     longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.',
     image: poleRestaurationImg,
+    imagePosition: 'center',
     roles: [
       {
         id: 'serveur-hotesse',
@@ -298,6 +300,7 @@ const FORMATIONS = [
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
     image: poleReceptionAsset.url,
+    imagePosition: 'center',
     roles: [
       {
         id: 'receptionniste',
@@ -334,6 +337,7 @@ const FORMATIONS = [
     description: "Développez un anglais professionnel adapté au tourisme et à l’hôtellerie, du niveau débutant jusqu’à une communication opérationnelle avec une clientèle internationale.",
     longDescription: "Le pôle Langues & Communication accompagne les apprenants dans une progression structurée en anglais professionnel. Le parcours consolide d’abord les bases indispensables, renforce ensuite la compréhension et l’expression, puis développe le vocabulaire et les automatismes propres au tourisme, à l’accueil, à la restauration et à l’hôtellerie.",
     image: poleLanguesImg,
+    imagePosition: 'center',
     roles: [ANGLAIS_PARCOURS],
   }
 ];
@@ -1622,7 +1626,14 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <img
+                loading="eager"
+                decoding="async"
+                src={pole.image}
+                alt={pole.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                style={{ objectPosition: pole.imagePosition }}
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
