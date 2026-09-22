@@ -52,6 +52,9 @@ export function pageToPath(page) {
   if (!page) return '/';
   if (PAGE_PATHS[page]) return PAGE_PATHS[page];
   if (page.startsWith('pole-')) return `/formations/${page.slice('pole-'.length)}`;
+  if (page === 'metier-anglais-debutant' || page === 'metier-anglais-intermediaire') {
+    return '/metier/anglais-tourisme-hotellerie';
+  }
   if (page.startsWith('metier-')) return `/metier/${page.slice('metier-'.length)}`;
   return '/';
 }
@@ -1755,7 +1758,7 @@ const Formations = ({ setCurrentPage }) => (
 const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
-    onClick={() => setCurrentPage(`metier-${metier.id}`)}
+    onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
     className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px] min-h-[380px] w-full"
   >
     <img
@@ -1975,7 +1978,7 @@ const Tarifs = ({ setCurrentPage }) => {
           {items.map(({ pole, role, price }) => (
             <button
               key={role.id}
-              onClick={() => setCurrentPage(`metier-${role.id}`)}
+              onClick={() => setCurrentPage(role.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
               <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
@@ -2045,7 +2048,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
             {pole.roles.map((m) => (
               <li key={m.id}>
                 <button
-                  onClick={() => setCurrentPage(`metier-${m.id}`)}
+                  onClick={() => setCurrentPage(m.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${m.id}`)}
                   className="flex w-full flex-col items-start gap-1 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-2 border-b border-white/5 last:border-0 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-3"
                 >
                   <span className="flex items-center min-w-0">
@@ -2072,7 +2075,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           {pole.roles.map((metier) => (
             <div
               key={metier.id}
-              onClick={() => setCurrentPage(`metier-${metier.id}`)}
+              onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -2098,6 +2101,79 @@ const PolePage = ({ pole, setCurrentPage }) => (
     />
   </div>
 );
+
+const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
+  const totalModules = LANGUES_METIERS.reduce((total, niveau) => total + niveau.sections.length, 0);
+
+  return (
+    <div className="animate-fade-in bg-slate-50 pb-20">
+      <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
+        <img src={roleAnglaisTourismeImg} alt="Formation d’anglais du tourisme et de l’hôtellerie" decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+          <button onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)} className="mb-6 inline-flex items-center rounded-full bg-black/30 px-4 py-2 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:text-[#C9A44C]">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Retour au {pole.title}
+          </button>
+          <div className="max-w-3xl">
+            <span className="mb-4 inline-block rounded-md bg-[#C9A44C] px-3 py-1 text-xs font-bold uppercase tracking-widest text-slate-900">Parcours en 3 niveaux</span>
+            <h1 className="mb-6 text-3xl font-extrabold leading-tight sm:text-4xl md:text-6xl" style={{ fontFamily: "'Butler', serif" }}>Anglais du tourisme et de l’hôtellerie</h1>
+            <p className="mb-8 text-lg leading-relaxed text-gray-200 md:text-xl">Un parcours progressif réunissant les niveaux débutant, intermédiaire et professionnel sur une même page.</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Niveaux</div><div className="text-sm font-extrabold">3 étapes</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Programme</div><div className="text-sm font-extrabold">{totalModules} modules</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Tarifs</div><div className="text-sm font-extrabold">Dès 199 000 FCFA</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Pôle</div><div className="text-sm font-extrabold">Langues &amp; Communication</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-3xl">
+          <span className="font-bold uppercase tracking-widest text-[#7C3AED]">Votre progression</span>
+          <h2 className="mt-3 text-3xl font-extrabold text-[#032b5f] md:text-4xl" style={{ fontFamily: "'Butler', serif" }}>Les trois formations réunies</h2>
+          <p className="mt-4 text-lg leading-relaxed text-gray-600">Commencez au niveau adapté à vos acquis, puis progressez jusqu’à la maîtrise de l’anglais professionnel appliqué au tourisme et à l’hôtellerie.</p>
+        </div>
+
+        <div className="space-y-8">
+          {LANGUES_METIERS.map((niveau, index) => (
+            <section key={niveau.id} id={niveau.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="grid lg:grid-cols-[240px_1fr]">
+                <div className="flex flex-col justify-between bg-[#032b5f] p-7 text-white">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#C9A44C]">Niveau {index + 1}</span>
+                    <div className="mt-4 text-3xl font-black text-[#C9A44C]">{formatFcfa(niveau.price)}</div>
+                  </div>
+                  <button onClick={() => setCurrentPage('contact')} className="mt-8 inline-flex items-center justify-center rounded-xl bg-[#7C3AED] px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#6b21a8]">Choisir ce niveau <ChevronRight className="ml-2 h-4 w-4" /></button>
+                </div>
+                <div className="p-7 md:p-10">
+                  <h3 className="text-2xl font-extrabold text-[#032b5f] md:text-3xl" style={{ fontFamily: "'Butler', serif" }}>{niveau.title}</h3>
+                  <p className="mt-4 text-base leading-relaxed text-gray-700 md:text-lg">{niveau.longDesc}</p>
+                  <div className="mt-8 grid gap-8 md:grid-cols-2">
+                    <div>
+                      <h4 className="mb-4 flex items-center text-lg font-bold text-[#032b5f]"><GraduationCap className="mr-2 h-5 w-5 text-[#7C3AED]" />Programme</h4>
+                      <ul className="space-y-3">
+                        {niveau.sections.map((module) => <li key={module} className="flex items-start text-sm leading-relaxed text-gray-700"><CheckCircle2 className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#C9A44C]" />{module}</li>)}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="mb-4 flex items-center text-lg font-bold text-[#032b5f]"><Award className="mr-2 h-5 w-5 text-[#7C3AED]" />Après ce niveau</h4>
+                      <ul className="space-y-3">
+                        {niveau.debouches.map((debouche) => <li key={debouche} className="flex items-start text-sm leading-relaxed text-gray-700"><ChevronRight className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#C9A44C]" />{debouche}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du pôle.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
+    </div>
+  );
+};
 
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
@@ -3311,6 +3387,9 @@ function SiteContent() {
         }
       }
 
+      if (foundMetier && foundMetier.category === 'langues-communication') {
+        return <AnglaisParcoursPage pole={parentPole} setCurrentPage={setCurrentPage} />;
+      }
       if (foundMetier) return <MetierPage metier={foundMetier} pole={parentPole} setCurrentPage={setCurrentPage} />;
     }
 
