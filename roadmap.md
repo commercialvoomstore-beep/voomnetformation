@@ -10,3 +10,4 @@
 - [x] Remettre les images du slider de la page d'accueil uniquement (bannières des autres pages sans image).
 - [x] Ajouter plus d'informations dans les bannières : pôles (description, chiffres clés, liste des métiers avec prix) et fiches métiers (coût, pôle, modules, certification, bouton vers les tarifs).
 - [x] Ajouter les images correspondantes dans les bandeaux de toutes les pages, sur mobile et ordinateur.
+- [x] Ajouter les trois formations du pôle Langues & Communication dans Métiers et Coût de la formation, aux tarifs de 199 000, 199 000 et 299 000 FCFA.

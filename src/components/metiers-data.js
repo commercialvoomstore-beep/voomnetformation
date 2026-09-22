@@ -9,6 +9,7 @@ import roleServeurHotesseImg from '@/assets/formations/role-serveur-hotesse.jpg'
 import roleAuditNuitImg from '@/assets/formations/role-audit-nuit.jpg';
 import roleReceptionnisteImg from '@/assets/formations/role-receptionniste.jpg';
 import roleChefCuisineImg from '@/assets/formations/role-chef-cuisine.jpg';
+import roleAnglaisTourismeImg from '@/assets/formations/role-anglais-tourisme.jpg';
 
 /** Catalogue unique des formations par métier. */
 
@@ -248,7 +249,79 @@ export const AGENT_MAITRISE_METIERS = [
   },
 ];
 
-export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS];
+export const LANGUES_METIERS = [
+  {
+    id: 'anglais-debutant',
+    title: 'Bases de la langue anglaise — niveau débutant',
+    category: 'langues-communication',
+    shortDesc: 'Acquérir les bases essentielles pour comprendre et utiliser l’anglais dans les situations courantes.',
+    longDesc: 'Cette formation s’adresse aux débutants qui souhaitent construire des bases solides en anglais. Elle développe progressivement la compréhension, l’expression orale, la lecture et l’écriture à travers des situations concrètes. Les apprenants acquièrent le vocabulaire indispensable, les structures grammaticales fondamentales et la confiance nécessaire pour échanger simplement dans la vie quotidienne et préparer leur passage au niveau intermédiaire.',
+    image: roleAnglaisTourismeImg,
+    sections: [
+      'Salutations, présentations et échanges du quotidien',
+      'Vocabulaire essentiel et expressions usuelles',
+      'Grammaire fondamentale et construction de phrases simples',
+      'Compréhension orale à partir de dialogues progressifs',
+      'Lecture et rédaction de messages courts',
+      'Mises en situation pour gagner en confiance à l’oral',
+    ],
+    debouches: [
+      'Accès au niveau intermédiaire d’anglais',
+      'Communication simple avec une clientèle anglophone',
+      'Renforcement du profil pour les métiers de service',
+      'Préparation à la spécialisation en anglais du tourisme et de l’hôtellerie',
+    ],
+    price: 199000,
+  },
+  {
+    id: 'anglais-intermediaire',
+    title: 'Consolidation avant la spécialisation touristique — niveau intermédiaire',
+    category: 'langues-communication',
+    shortDesc: 'Renforcer ses acquis et communiquer avec davantage d’aisance avant la spécialisation touristique.',
+    longDesc: 'Ce niveau intermédiaire consolide les bases linguistiques et prépare l’apprenant à utiliser l’anglais dans un environnement professionnel. La formation améliore la compréhension de conversations plus riches, la précision grammaticale, la fluidité à l’oral et la qualité des écrits. Des exercices pratiques permettent de développer les automatismes nécessaires avant d’aborder le vocabulaire spécialisé du tourisme et de l’hôtellerie.',
+    image: roleAnglaisTourismeImg,
+    sections: [
+      'Révision et consolidation des structures grammaticales',
+      'Enrichissement du vocabulaire général et professionnel',
+      'Compréhension de conversations et de consignes détaillées',
+      'Expression orale, prononciation et fluidité',
+      'Rédaction de courriels et de documents simples',
+      'Préparation aux situations de communication touristique',
+    ],
+    debouches: [
+      'Accès au niveau professionnel tourisme et hôtellerie',
+      'Communication autonome dans un environnement de service',
+      'Meilleure employabilité auprès d’établissements internationaux',
+      'Préparation aux entretiens et échanges professionnels en anglais',
+    ],
+    price: 199000,
+  },
+  {
+    id: 'anglais-tourisme-hotellerie',
+    title: 'Anglais du tourisme et de l’hôtellerie — niveau professionnel',
+    category: 'langues-communication',
+    shortDesc: 'Maîtriser l’anglais métier pour accueillir et servir une clientèle internationale avec professionnalisme.',
+    longDesc: 'Cette spécialisation développe l’anglais opérationnel exigé dans le tourisme, l’hôtellerie et la restauration. Grâce à des dialogues métier, des jeux de rôle et des situations inspirées du terrain, les apprenants maîtrisent le vocabulaire de l’accueil, de la réservation, de la réception, du service en salle et de la gestion des demandes clients. Ils apprennent à communiquer avec précision, courtoisie et assurance tout au long du parcours client.',
+    image: roleAnglaisTourismeImg,
+    sections: [
+      'Accueil, orientation et information de la clientèle internationale',
+      'Réservations, check-in, check-out et facturation en anglais',
+      'Vocabulaire professionnel de l’hôtellerie et de la restauration',
+      'Prise de commande et présentation des services',
+      'Traitement des demandes particulières et des réclamations',
+      'Courriels, appels téléphoniques et mises en situation professionnelles',
+    ],
+    debouches: [
+      'Accueil et réception dans les hôtels internationaux',
+      'Service en restauration auprès d’une clientèle anglophone',
+      'Agences de voyages, tourisme et relations clients',
+      'Accès facilité aux établissements haut de gamme et internationaux',
+    ],
+    price: 299000,
+  },
+];
+
+export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ...LANGUES_METIERS];
 
 export function findMetierById(id) {
   return ALL_METIERS.find((metier) => metier.id === id);

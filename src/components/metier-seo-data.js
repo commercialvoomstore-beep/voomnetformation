@@ -108,12 +108,31 @@ export const METIER_SEO = {
     keywords: "formation night auditor Abidjan, audit de nuit hôtellerie Côte d'Ivoire, comptabilité nocturne hôtel, sécurité clients hôtel",
   },
   'anglais-tourisme-hotellerie': {
-    title: "Anglais Professionnel du Tourisme et de l'Hôtellerie",
+    title: "Anglais du tourisme et de l'hôtellerie — niveau professionnel",
     pole: 'Pôle Langues & Communication',
     shortDesc: "Anglais métier progressif, du niveau débutant à la communication professionnelle avec une clientèle internationale.",
+    price: 299000,
     seoTitle: "Anglais Tourisme & Hôtellerie à Abidjan | Voomnet Formation",
     seoDescription:
       "Apprenez l'anglais professionnel du tourisme et de l'hôtellerie à Abidjan : niveaux débutant, intermédiaire et professionnel.",
     keywords: "anglais tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, formation anglais professionnel tourisme",
+  },
+  'anglais-debutant': {
+    title: 'Bases de la langue anglaise — niveau débutant',
+    pole: 'Pôle Langues & Communication',
+    shortDesc: "Acquérez les bases essentielles de l’anglais et gagnez en confiance à l’oral comme à l’écrit.",
+    price: 199000,
+    seoTitle: 'Formation Anglais Débutant à Abidjan | Voomnet Formation',
+    seoDescription: "Apprenez les bases de l’anglais à Abidjan : vocabulaire essentiel, grammaire, compréhension et expression orale. Formation à 199 000 FCFA.",
+    keywords: "formation anglais débutant Abidjan, cours anglais débutant Côte d'Ivoire, bases langue anglaise",
+  },
+  'anglais-intermediaire': {
+    title: 'Consolidation avant la spécialisation touristique — niveau intermédiaire',
+    pole: 'Pôle Langues & Communication',
+    shortDesc: "Consolidez votre anglais général avant d’aborder les situations professionnelles du tourisme et de l’hôtellerie.",
+    price: 199000,
+    seoTitle: 'Formation Anglais Intermédiaire à Abidjan | Voomnet Formation',
+    seoDescription: "Renforcez votre anglais à Abidjan avant la spécialisation touristique : compréhension, expression et vocabulaire professionnel. Tarif 199 000 FCFA.",
+    keywords: "formation anglais intermédiaire Abidjan, anglais tourisme Côte d'Ivoire, cours anglais professionnel",
   },
 };
