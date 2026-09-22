@@ -253,7 +253,7 @@ const FORMATIONS = [
       },
       {
         id: 'cuisinier',
-        title: 'Formation de Cuisinier(e)',
+        title: 'Cuisinier',
         price: FORMATION_PRICES.cuisinier,
         shortDesc: 'Le professionnel qui prépare et réalise des plats avec précision et créativité.',
         longDesc: 'La formation de Cuisinier(e) développe les techniques culinaires, l’organisation du poste, la maîtrise des cuissons, la présentation des plats et le respect des normes d’hygiène. Elle prépare à intégrer une brigade de restaurant ou d’hôtel.',
