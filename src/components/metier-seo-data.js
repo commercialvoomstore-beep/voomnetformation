@@ -108,11 +108,10 @@ export const METIER_SEO = {
     keywords: "formation night auditor Abidjan, audit de nuit hôtellerie Côte d'Ivoire, comptabilité nocturne hôtel, sécurité clients hôtel",
   },
   'anglais-tourisme-hotellerie': {
-    title: "Anglais du tourisme et de l'hôtellerie — niveau professionnel",
+    title: "Anglais du tourisme et de l'hôtellerie — parcours en 3 niveaux",
     pole: 'Pôle Langues & Communication',
     shortDesc: "Anglais métier progressif, du niveau débutant à la communication professionnelle avec une clientèle internationale.",
-    price: 299000,
-    seoTitle: "Anglais Tourisme & Hôtellerie à Abidjan | Voomnet Formation",
+    seoTitle: "Anglais Tourisme & Hôtellerie — 3 niveaux | Voomnet Formation",
     seoDescription:
       "Apprenez l'anglais professionnel du tourisme et de l'hôtellerie à Abidjan : niveaux débutant, intermédiaire et professionnel.",
     keywords: "anglais tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, formation anglais professionnel tourisme",
