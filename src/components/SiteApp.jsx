@@ -1855,7 +1855,7 @@ const MetierCategoryPage = ({ category, setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
       <PageHeader
-        image={category === 'manager' ? directeurHotelImg : roleValetFemmeChambreImg}
+        image={category === 'manager' ? directeurHotelImg : category === 'langues-communication' ? roleAnglaisTourismeImg : roleValetFemmeChambreImg}
         imageAlt={info.title}
         eyebrow="Formations par métier"
         title={info.title}
@@ -1951,7 +1951,7 @@ const formatFcfa = (n) =>
     : 'Sur demande';
 
 const Tarifs = ({ setCurrentPage }) => {
-  // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
+  // Chaque formation de "Métiers" (management, agents de maîtrise et langues)
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
   // ne contient chaque identifiant de métier qu'une seule fois.
   const items = ALL_METIERS.map((m) => ({
