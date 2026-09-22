@@ -1710,7 +1710,7 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
       fetchPriority="high"
       className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
     />
-    <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/25 to-black/45" aria-hidden="true" />
     <div className="mx-auto max-w-4xl">
       {eyebrow && <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-[#C9A44C]">{eyebrow}</span>}
       <h1 className="mb-4 text-3xl font-extrabold sm:text-4xl md:text-5xl" style={{ fontFamily: "'Butler', serif" }}>{title}</h1>
