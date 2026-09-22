@@ -2046,14 +2046,14 @@ const PolePage = ({ pole, setCurrentPage }) => (
               <li key={m.id}>
                 <button
                   onClick={() => setCurrentPage(`metier-${m.id}`)}
-                  className="flex w-full items-center justify-between gap-3 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-1.5 border-b border-white/5 last:border-0"
+                  className="flex w-full flex-col items-start gap-1 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-2 border-b border-white/5 last:border-0 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-3"
                 >
                   <span className="flex items-center min-w-0">
                     <ChevronRight className="w-4 h-4 mr-2 shrink-0 text-[#C9A44C]" />
-                    <span className="truncate">{m.title}</span>
+                    <span>{m.title}</span>
                   </span>
                   {typeof m.price === 'number' && (
-                    <span className="font-bold text-[#C9A44C] whitespace-nowrap">{formatFcfa(m.price)}</span>
+                    <span className="pl-6 font-bold text-[#C9A44C] whitespace-nowrap min-[480px]:pl-0">{formatFcfa(m.price)}</span>
                   )}
                 </button>
               </li>
