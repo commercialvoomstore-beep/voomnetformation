@@ -1,10 +1,11 @@
-# Adaptation de l’accueil à tous les écrans
+# Images dans les bandeaux des pages
 
 ## Changements
-- Ajuster la hauteur et le cadrage de l’image principale selon téléphone, tablette et ordinateur.
-- Redimensionner et repositionner les écritures et boutons pour éviter tout chevauchement.
-- Conserver les visages visibles et un contraste suffisant sur chaque format.
+- Ajouter une image adaptée dans le bandeau supérieur de chaque page principale : formations, métiers, tarifs, à propos, FAQ, écoles et inscription.
+- Afficher aussi les images des pôles et des métiers sur téléphone, tablette et ordinateur.
+- Conserver des bandeaux compacts, avec un voile sombre pour garantir la lisibilité des titres.
+- Réutiliser les images existantes du site afin de préserver son identité et sa vitesse de chargement.
 
 ## Vérification
-- Contrôler visuellement l’accueil sur petit téléphone, tablette et grand écran.
-- Confirmer que le site se charge sans erreur.
+- Contrôler les bandeaux sur ordinateur et téléphone, notamment la page Hébergement actuellement ouverte.
+- Vérifier qu’aucun texte ne chevauche les images et que le site se charge sans erreur.
