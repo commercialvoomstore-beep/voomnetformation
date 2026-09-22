@@ -7,10 +7,10 @@ import recruitmentEmployersImg from "@/assets/recruitment-employers.jpg";
 import testimonialMariamImg from "@/assets/testimonial-mariam.jpg";
 import testimonialKouameImg from "@/assets/testimonial-kouame.jpg";
 import testimonialAwaImg from "@/assets/testimonial-awa.jpg";
-import poleHebergementAsset from "@/assets/formations/pole-hebergement-entreprendre.jpg.asset.json";
+import poleHebergementImg from "@/assets/formations/pole-hebergement.jpg";
 import directeurHotelImg from "@/assets/formations/directeur-hotel.jpg";
 import poleRestaurationImg from "@/assets/formations/pole-restauration.jpg";
-import poleReceptionAsset from "@/assets/formations/pole-reception-mangalis.jpg.asset.json";
+import poleReceptionImg from "@/assets/formations/pole-reception.jpg";
 import poleLanguesImg from "@/assets/formations/pole-langues.jpg";
 import roleAnglaisTourismeImg from "@/assets/formations/role-anglais-tourisme.jpg";
 import roleValetFemmeChambreImg from "@/assets/formations/role-valet-femme-chambre.jpg";
@@ -172,7 +172,7 @@ const FORMATIONS = [
     icon: <BedDouble className="w-8 h-8" />,
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
-    image: poleHebergementAsset.url,
+    image: poleHebergementImg,
     imagePosition: 'center',
     roles: [
       {
@@ -299,7 +299,7 @@ const FORMATIONS = [
     icon: <Building2 className="w-8 h-8" />,
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
-    image: poleReceptionAsset.url,
+    image: poleReceptionImg,
     imagePosition: 'center',
     roles: [
       {
