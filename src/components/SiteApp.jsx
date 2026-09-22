@@ -2028,7 +2028,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-12 text-white sm:py-14">
       <img src={pole.image} alt={pole.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
