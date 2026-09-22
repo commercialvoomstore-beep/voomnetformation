@@ -226,7 +226,7 @@ export const AGENT_MAITRISE_METIERS = [
   },
   {
     id: 'cuisinier',
-    title: 'Formation de Cuisinier(e)',
+    title: 'Cuisinier',
     category: 'agent-maitrise',
     shortDesc: 'Les techniques essentielles de la cuisine professionnelle et de la restauration.',
     longDesc: 'La formation de Cuisinier(e) vous ouvre les portes des brigades professionnelles : de la mise en place au dressage, vous apprendrez les gestes et les techniques qui font la réputation des grandes tables. Au programme : techniques de base (taillages, cuissons, fonds, sauces), organisation du poste de travail, élaboration de plats variés alliant cuisine internationale et richesses gastronomiques africaines, présentation et dressage soigné, calcul des coûts matières. Une place centrale est donnée à l’hygiène et à la sécurité alimentaire (méthode HACCP), exigence absolue des employeurs. Grâce aux ateliers pratiques et au stage en cuisine professionnelle, vous serez capable d’intégrer rapidement une brigade de restaurant, d’hôtel ou de traiteur, et d’évoluer vers les postes de chef de partie puis de chef de cuisine.',

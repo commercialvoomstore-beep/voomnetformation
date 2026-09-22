@@ -21,8 +21,8 @@ export const POLES_SEO = {
     title: 'Pôle Restauration',
     description:
       "Maîtrisez l'art culinaire, le service en salle, l'accueil client et l'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.",
-    roles: ['Directeur de Restauration', "Maître d'hôtel", 'Serveur', 'Barman / Barmaid', 'Formation de Cuisinier(e)'],
-    seoTitle: 'Formation de Cuisinier(e), Service & Bar Abidjan | Voomnet Formation',
+    roles: ['Directeur de Restauration', "Maître d'hôtel", 'Serveur', 'Barman / Barmaid', 'Cuisinier'],
+    seoTitle: 'Formation Cuisine, Service & Bar Abidjan | Voomnet Formation',
     seoDescription:
       "Formez-vous à la direction de restauration, au métier de maître d'hôtel, au service, au bar ou à la cuisine en Côte d'Ivoire.",
     keywords: "formation cuisine Abidjan, cours de mixologie Côte d'Ivoire, devenir maître d'hôtel, serveur hôtesse d'accueil",
