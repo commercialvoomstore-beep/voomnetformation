@@ -52,6 +52,9 @@ export function pageToPath(page) {
   if (!page) return '/';
   if (PAGE_PATHS[page]) return PAGE_PATHS[page];
   if (page.startsWith('pole-')) return `/formations/${page.slice('pole-'.length)}`;
+  if (page === 'metier-anglais-debutant' || page === 'metier-anglais-intermediaire') {
+    return '/metier/anglais-tourisme-hotellerie';
+  }
   if (page.startsWith('metier-')) return `/metier/${page.slice('metier-'.length)}`;
   return '/';
 }
@@ -1755,7 +1758,7 @@ const Formations = ({ setCurrentPage }) => (
 const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
-    onClick={() => setCurrentPage(`metier-${metier.id}`)}
+    onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
     className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px] min-h-[380px] w-full"
   >
     <img
@@ -1975,7 +1978,7 @@ const Tarifs = ({ setCurrentPage }) => {
           {items.map(({ pole, role, price }) => (
             <button
               key={role.id}
-              onClick={() => setCurrentPage(`metier-${role.id}`)}
+              onClick={() => setCurrentPage(role.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
               <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
@@ -2045,7 +2048,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
             {pole.roles.map((m) => (
               <li key={m.id}>
                 <button
-                  onClick={() => setCurrentPage(`metier-${m.id}`)}
+                  onClick={() => setCurrentPage(m.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${m.id}`)}
                   className="flex w-full flex-col items-start gap-1 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-2 border-b border-white/5 last:border-0 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-3"
                 >
                   <span className="flex items-center min-w-0">
@@ -2072,7 +2075,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           {pole.roles.map((metier) => (
             <div
               key={metier.id}
-              onClick={() => setCurrentPage(`metier-${metier.id}`)}
+              onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
