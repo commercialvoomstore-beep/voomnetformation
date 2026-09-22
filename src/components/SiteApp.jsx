@@ -1735,7 +1735,7 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <PageHeader
-      image={poleHebergementAsset.url}
+      image={poleHebergementImg}
       imageAlt="Formation professionnelle aux métiers de l'hôtellerie"
       title="Découvrez nos 4 pôles d'excellence"
       description="Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception."
@@ -2693,7 +2693,7 @@ const MeilleuresEcoles = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
       <PageHeader
-        image={poleHebergementAsset.url}
+        image={poleHebergementImg}
         imageAlt="Formation en hôtellerie en Côte d'Ivoire"
         title="Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire"
         description="Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire."
