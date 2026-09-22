@@ -2121,7 +2121,7 @@ const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
         <img src={roleAnglaisTourismeImg} alt="Formation d’anglais du tourisme et de l’hôtellerie" decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <button onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)} className="mb-6 inline-flex items-center rounded-full bg-black/30 px-4 py-2 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:text-[#C9A44C]">
             <ArrowLeft className="mr-2 h-4 w-4" /> Retour au {pole.title}
