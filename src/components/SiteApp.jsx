@@ -1710,7 +1710,7 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
       fetchPriority="high"
       className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
     />
-    <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/25 to-black/45" aria-hidden="true" />
     <div className="mx-auto max-w-4xl">
       {eyebrow && <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-[#C9A44C]">{eyebrow}</span>}
       <h1 className="mb-4 text-3xl font-extrabold sm:text-4xl md:text-5xl" style={{ fontFamily: "'Butler', serif" }}>{title}</h1>
@@ -2028,7 +2028,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-12 text-white sm:py-14">
       <img src={pole.image} alt={pole.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2121,7 +2121,7 @@ const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
     <div className="animate-fade-in bg-slate-50 pb-20">
       <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
         <img src={roleAnglaisTourismeImg} alt="Formation d’anglais du tourisme et de l’hôtellerie" decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
           <button onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)} className="mb-6 inline-flex items-center rounded-full bg-black/30 px-4 py-2 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:text-[#C9A44C]">
             <ArrowLeft className="mr-2 h-4 w-4" /> Retour au {pole.title}
@@ -2191,7 +2191,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
       <img src={metier.image} alt={metier.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-14">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
