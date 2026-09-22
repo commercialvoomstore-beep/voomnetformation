@@ -1686,15 +1686,34 @@ const Home = ({ setCurrentPage }) => (
   </div>
 );
 
+const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, children }) => (
+  <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-14 text-center text-white sm:py-16">
+    <img
+      src={image}
+      alt={imageAlt}
+      decoding="async"
+      fetchPriority="high"
+      className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    />
+    <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+    <div className="mx-auto max-w-4xl">
+      {eyebrow && <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-[#C9A44C]">{eyebrow}</span>}
+      <h1 className="mb-4 text-3xl font-extrabold sm:text-4xl md:text-5xl" style={{ fontFamily: "'Butler', serif" }}>{title}</h1>
+      <div className="mx-auto mb-5 h-px w-20 bg-[#C9A44C]" />
+      {description && <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-100 sm:text-lg">{description}</p>}
+      {children}
+    </div>
+  </div>
+);
+
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
-      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-      <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
-      </p>
-    </div>
+    <PageHeader
+      image={poleHebergementAsset.url}
+      imageAlt="Formation professionnelle aux métiers de l'hôtellerie"
+      title="Découvrez nos 4 pôles d'excellence"
+      description="Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception."
+    />
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
@@ -1768,14 +1787,13 @@ const renderMetierCard = (metier, setCurrentPage) => (
 const MetiersPage = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Trouvez la formation qui correspond à votre ambition</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          De la direction d'hôtel aux postes d'agent de maîtrise, choisissez votre univers pour découvrir les fiches métiers complètes avec programme, tarif et débouchés.
-        </p>
-      </div>
+      <PageHeader
+        image={excellenceManagementImg}
+        imageAlt="Professionnels des métiers de l'hôtellerie et de la restauration"
+        eyebrow="Formations par métier"
+        title="Trouvez la formation qui correspond à votre ambition"
+        description="De la direction d'hôtel aux postes d'agent de maîtrise, choisissez votre univers pour découvrir les fiches métiers complètes avec programme, tarif et débouchés."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -1836,12 +1854,13 @@ const MetierCategoryPage = ({ category, setCurrentPage }) => {
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{info.title}</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">{info.description}</p>
-      </div>
+      <PageHeader
+        image={category === 'manager' ? directeurHotelImg : roleValetFemmeChambreImg}
+        imageAlt={info.title}
+        eyebrow="Formations par métier"
+        title={info.title}
+        description={info.description}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <button
@@ -1943,13 +1962,13 @@ const Tarifs = ({ setCurrentPage }) => {
 
   return (
     <div className="bg-[#FBFAF7]">
-      <div className="bg-[#032b5f] py-20 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Investir dans votre avenir</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Butler', serif" }}>Coût de la formation</h1>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-          Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature.
-        </p>
-      </div>
+      <PageHeader
+        image={standardsMondiauxImg}
+        imageAlt="Standards professionnels des formations VOOMNET"
+        eyebrow="Investir dans votre avenir"
+        title="Coût de la formation"
+        description="Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -1992,10 +2011,9 @@ const Tarifs = ({ setCurrentPage }) => {
 
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="bg-[#032b5f] text-white py-16 px-4 relative overflow-hidden">
-      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-72 2xl:w-80 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="h-48 2xl:h-56 w-full object-cover" />
-      </div>
+    <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-12 text-white sm:py-14">
+      <img src={pole.image} alt={pole.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2028,14 +2046,14 @@ const PolePage = ({ pole, setCurrentPage }) => (
               <li key={m.id}>
                 <button
                   onClick={() => setCurrentPage(`metier-${m.id}`)}
-                  className="flex w-full items-center justify-between gap-3 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-1.5 border-b border-white/5 last:border-0"
+                  className="flex w-full flex-col items-start gap-1 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-2 border-b border-white/5 last:border-0 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-3"
                 >
                   <span className="flex items-center min-w-0">
                     <ChevronRight className="w-4 h-4 mr-2 shrink-0 text-[#C9A44C]" />
-                    <span className="truncate">{m.title}</span>
+                    <span>{m.title}</span>
                   </span>
                   {typeof m.price === 'number' && (
-                    <span className="font-bold text-[#C9A44C] whitespace-nowrap">{formatFcfa(m.price)}</span>
+                    <span className="pl-6 font-bold text-[#C9A44C] whitespace-nowrap min-[480px]:pl-0">{formatFcfa(m.price)}</span>
                   )}
                 </button>
               </li>
@@ -2083,11 +2101,10 @@ const PolePage = ({ pole, setCurrentPage }) => (
 
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="relative bg-[#032b5f] text-white overflow-hidden">
-      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-80 2xl:w-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="h-56 2xl:h-64 w-full object-cover" />
-      </div>
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+    <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
+      <img src={metier.image} alt={metier.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-14">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
           className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
@@ -2355,13 +2372,12 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
 const About = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-white pb-20">
-    <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET FORMATION</h1>
-      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-      <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-        L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe.
-      </p>
-    </div>
+    <PageHeader
+      image={aboutVoomnetImg}
+      imageAlt="Équipe et environnement de VOOMNET FORMATION"
+      title="À Propos de VOOMNET FORMATION"
+      description="L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe."
+    />
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -2447,13 +2463,12 @@ const FAQ = ({ setCurrentPage }) => {
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Questions fréquentes</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-          Tout ce que vous devez savoir sur nos formations, nos admissions et votre avenir professionnel.
-        </p>
-      </div>
+      <PageHeader
+        image={marieAudreyTadeImg}
+        imageAlt="Accompagnement des candidats par VOOMNET FORMATION"
+        title="Questions fréquentes"
+        description="Tout ce que vous devez savoir sur nos formations, nos admissions et votre avenir professionnel."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="space-y-4">
@@ -2578,15 +2593,12 @@ const ECOLES_FAQS = [
 const MeilleuresEcoles = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
-          Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire
-        </h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-          Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire.
-        </p>
-      </div>
+      <PageHeader
+        image={poleHebergementAsset.url}
+        imageAlt="Formation en hôtellerie en Côte d'Ivoire"
+        title="Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire"
+        description="Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-white border border-[#C9A44C]/30 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
@@ -2782,13 +2794,12 @@ const Contact = ({ setCurrentPage }) => {
   return (
 
     <div className="animate-fade-in bg-slate-50 pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-          FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION
-        </p>
-      </div>
+      <PageHeader
+        image={recruitmentEmployersImg}
+        imageAlt="Inscription aux formations en hôtellerie et restauration"
+        title="Dossier d'Inscription"
+        description="FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid lg:grid-cols-3 gap-10">
