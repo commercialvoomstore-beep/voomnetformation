@@ -2003,7 +2003,7 @@ const Tarifs = ({ setCurrentPage }) => {
                 <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
                 <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">{role.shortDesc || role.description}</p>
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span className="text-2xl font-black text-[#7C3AED]">{formatFcfa(price)}</span>
+                 <span className="text-2xl font-black text-[#7C3AED]">{role.priceLabel || formatFcfa(price)}</span>
                   <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
                     Voir la page <ChevronRight className="w-4 h-4 ml-1" />
                   </span>
