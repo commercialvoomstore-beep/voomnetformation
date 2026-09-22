@@ -13,3 +13,4 @@
 - [x] Ajouter les trois formations du pôle Langues & Communication dans Métiers et Coût de la formation, aux tarifs de 199 000, 199 000 et 299 000 FCFA.
 - [x] Réunir les trois niveaux d’anglais sur une seule page détaillée tout en conservant leurs tarifs et choix d’inscription séparés.
 - [x] Remplacer les trois entrées d’anglais par une seule entrée de parcours dans Métiers, le pôle Langues et Coût de la formation.
+- [x] Renommer la formation Cuisine en « Formation de Cuisinier(e) » sur tout le site et dans toutes les langues.

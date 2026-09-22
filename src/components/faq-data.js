@@ -10,7 +10,7 @@ export const FAQS = [
   {
     question: "Quelles sont les formations proposées par VOOMNET FORMATION ?",
     answer:
-      "VOOMNET FORMATION propose dix formations certifiantes : Directeur d'Hôtel, Gouvernant / Gouvernante, Valet / Femme de Chambre, Directeur de Restauration, Barman / Barmaid, Maître d'Hôtel, Serveur, Audit de Nuit, Réceptionniste et Cuisinier."
+      "VOOMNET FORMATION propose dix formations certifiantes : Directeur d'Hôtel, Gouvernant / Gouvernante, Valet / Femme de Chambre, Directeur de Restauration, Barman / Barmaid, Maître d'Hôtel, Serveur, Audit de Nuit, Réceptionniste et Formation de Cuisinier(e)."
   },
   {
     question: "Où se trouve VOOMNET FORMATION et où se déroulent les cours ?",
