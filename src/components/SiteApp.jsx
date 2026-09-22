@@ -2191,7 +2191,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
       <img src={metier.image} alt={metier.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-14">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
