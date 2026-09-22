@@ -1265,7 +1265,7 @@ const Home = ({ setCurrentPage }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
           <div className="overflow-hidden rounded-3xl border border-[#C9A44C]/30 bg-white shadow-xl">
-            <img
+            <img loading="lazy" decoding="async"
               src={marieAudreyTadeImg}
               alt="Mme Marie-Audrey Tadé, consultante et formatrice en hôtellerie"
               className="w-full h-auto object-cover"
@@ -1309,7 +1309,7 @@ const Home = ({ setCurrentPage }) => (
           {/* Item 1 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={poleRestaurationImg} 
                 alt="Gastronomie et Cuisine" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
@@ -1346,7 +1346,7 @@ const Home = ({ setCurrentPage }) => (
               </button>
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={heroSlide2Img} 
                 alt="Service Hôtelier" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
@@ -1357,7 +1357,7 @@ const Home = ({ setCurrentPage }) => (
           {/* Item 3 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={excellenceManagementImg} 
                 alt="Management et Administration" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
@@ -1394,7 +1394,7 @@ const Home = ({ setCurrentPage }) => (
               </button>
             </div>
             <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={standardsMondiauxImg} 
                 alt="Chef en action et standards internationaux" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
@@ -1405,7 +1405,7 @@ const Home = ({ setCurrentPage }) => (
           {/* Item 5 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqM0oga6Pi2GIRO3rzsrXzB0shGc-GXMXHDtvMvMwSgwU0zURyQ7iBG40&s=10" 
                 alt="Formation Pratique et Pédagogie d'Excellence" 
                 className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
@@ -1548,7 +1548,7 @@ const Home = ({ setCurrentPage }) => (
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
-            <img
+            <img loading="lazy" decoding="async"
               src={talentsPresenceImg}
               alt="Nos talents diplômés présentés aux établissements partenaires"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -1564,7 +1564,7 @@ const Home = ({ setCurrentPage }) => (
           </div>
 
           <div className="group relative rounded-3xl overflow-hidden shadow-xl h-[420px]">
-            <img
+            <img loading="lazy" decoding="async"
               src={recruitmentEmployersImg}
               alt="Recrutement et mise en relation avec nos employeurs partenaires"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -1607,7 +1607,7 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1668,7 +1668,7 @@ const Home = ({ setCurrentPage }) => (
                 <p className="text-gray-600 italic mb-6 leading-relaxed">"{item.quote}"</p>
               </div>
               <div className="border-t border-gray-200 pt-4 flex items-center gap-4">
-                <img
+                <img loading="lazy" decoding="async"
                   src={item.photo}
                   alt={item.name}
                   className="w-12 h-12 rounded-full object-cover border-2 border-[#C9A44C]/40 shrink-0"
@@ -1704,7 +1704,7 @@ const Formations = ({ setCurrentPage }) => (
             onClick={() => setCurrentPage(`pole-${pole.id}`)}
             className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer group h-[420px]"
           >
-            <img src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1994,7 +1994,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="bg-[#032b5f] text-white py-16 px-4 relative overflow-hidden">
       <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-72 2xl:w-80 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img src={pole.image} alt={pole.title} className="h-48 2xl:h-56 w-full object-cover" />
+        <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="h-48 2xl:h-56 w-full object-cover" />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
@@ -2057,7 +2057,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
               onClick={() => setCurrentPage(`metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
-            <img src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
             <div className="absolute bottom-0 left-0 right-0 p-7 pr-16">
@@ -2085,7 +2085,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <div className="relative bg-[#032b5f] text-white overflow-hidden">
       <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-80 2xl:w-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img src={metier.image} alt={metier.title} className="h-56 2xl:h-64 w-full object-cover" />
+        <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="h-56 2xl:h-64 w-full object-cover" />
       </div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <button 
@@ -2153,7 +2153,7 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
             </h2>
             <div className="mb-6">
               <div className="mb-8 flex w-full justify-center overflow-hidden rounded-2xl bg-slate-100">
-                <img
+                <img loading="lazy" decoding="async"
                   src={metier.image}
                   alt={metier.title}
                   className="h-auto max-h-[680px] w-full object-contain shadow-md"
@@ -2379,7 +2379,7 @@ const About = ({ setCurrentPage }) => (
           </div>
         </div>
         <div>
-          <img src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
+          <img loading="lazy" decoding="async" src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
         </div>
       </div>
     </div>
