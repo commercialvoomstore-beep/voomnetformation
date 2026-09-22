@@ -75,6 +75,17 @@ const metierCategoryLabel = (category) =>
       ? 'Langues & Communication'
       : "Postes d'agent de maîtrise & techniciens";
 
+const ANGLAIS_PARCOURS = {
+  id: 'anglais-tourisme-hotellerie',
+  title: 'Parcours Anglais du tourisme et de l’hôtellerie — 3 niveaux',
+  category: 'langues-communication',
+  shortDesc: 'Une seule formation progressive : débutant, intermédiaire et professionnel.',
+  image: roleAnglaisTourismeImg,
+  priceLabel: '199 000 à 299 000 FCFA',
+};
+
+const getMetierPriceLabel = (metier) => metier.priceLabel || formatFcfa(metier.price);
+
 /** Regroupement des métiers par catégorie, chacune devenant sa propre page. */
 const METIER_CATEGORIES = {
   manager: {
@@ -96,7 +107,7 @@ const METIER_CATEGORIES = {
     title: 'Langues & Communication',
     description: "Trois niveaux progressifs pour maîtriser l’anglais, des bases jusqu’aux situations professionnelles du tourisme et de l’hôtellerie.",
     accent: '#0F766E',
-    list: LANGUES_METIERS,
+    list: [ANGLAIS_PARCOURS],
   },
 };
 
@@ -323,7 +334,7 @@ const FORMATIONS = [
     description: "Développez un anglais professionnel adapté au tourisme et à l’hôtellerie, du niveau débutant jusqu’à une communication opérationnelle avec une clientèle internationale.",
     longDescription: "Le pôle Langues & Communication accompagne les apprenants dans une progression structurée en anglais professionnel. Le parcours consolide d’abord les bases indispensables, renforce ensuite la compréhension et l’expression, puis développe le vocabulaire et les automatismes propres au tourisme, à l’accueil, à la restauration et à l’hôtellerie.",
     image: poleLanguesImg,
-    roles: LANGUES_METIERS,
+    roles: [ANGLAIS_PARCOURS],
   }
 ];
 
@@ -1770,7 +1781,7 @@ const renderMetierCard = (metier, setCurrentPage) => (
     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
     <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-      {formatFcfa(metier.price)}
+      {getMetierPriceLabel(metier)}
     </span>
 
     <div className="absolute bottom-0 left-0 right-0 p-6 pr-16">
@@ -1957,7 +1968,8 @@ const Tarifs = ({ setCurrentPage }) => {
   // Chaque formation de "Métiers" (management, agents de maîtrise et langues)
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
   // ne contient chaque identifiant de métier qu'une seule fois.
-  const items = ALL_METIERS.map((m) => ({
+  const catalogueItems = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ANGLAIS_PARCOURS];
+  const items = catalogueItems.map((m) => ({
     pole: { id: m.category, title: metierCategoryLabel(m.category) },
     role: m,
     price: m.price,
@@ -1991,7 +2003,7 @@ const Tarifs = ({ setCurrentPage }) => {
                 <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
                 <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">{role.shortDesc || role.description}</p>
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span className="text-2xl font-black text-[#7C3AED]">{formatFcfa(price)}</span>
+                 <span className="text-2xl font-black text-[#7C3AED]">{role.priceLabel || formatFcfa(price)}</span>
                   <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
                     Voir la page <ChevronRight className="w-4 h-4 ml-1" />
                   </span>
@@ -2055,9 +2067,9 @@ const PolePage = ({ pole, setCurrentPage }) => (
                     <ChevronRight className="w-4 h-4 mr-2 shrink-0 text-[#C9A44C]" />
                     <span>{m.title}</span>
                   </span>
-                  {typeof m.price === 'number' && (
-                    <span className="pl-6 font-bold text-[#C9A44C] whitespace-nowrap min-[480px]:pl-0">{formatFcfa(m.price)}</span>
-                  )}
+                   {(typeof m.price === 'number' || m.priceLabel) && (
+                     <span className="pl-6 font-bold text-[#C9A44C] whitespace-nowrap min-[480px]:pl-0">{getMetierPriceLabel(m)}</span>
+                   )}
                 </button>
               </li>
             ))}
