@@ -68,11 +68,11 @@ export const METIER_SEO = {
     keywords: "formation maître d'hôtel Abidjan, devenir maître d'hôtel Côte d'Ivoire, gestion de salle restaurant, accueil VIP art de la table",
   },
   cuisinier: {
-    title: 'Cuisine',
+    title: 'Cuisinier',
     pole: 'Pôle Restauration',
     shortDesc: "Porte d'entrée vers les grandes brigades culinaires et la haute gastronomie.",
     price: 499000,
-    seoTitle: 'Formation Cuisine Professionnelle Abidjan | Voomnet Formation',
+    seoTitle: 'Formation Cuisinier Professionnel Abidjan | Voomnet Formation',
     seoDescription:
       "Formez-vous à la cuisine professionnelle à Abidjan. Maîtrisez les préparations, les cuissons, le dressage, l'hygiène et l'organisation du poste.",
     keywords: "formation cuisine Abidjan, école de cuisine Côte d'Ivoire, techniques culinaires, stage garanti cuisine",
