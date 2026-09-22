@@ -30,7 +30,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
-import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS } from './metiers-data';
+import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
 
 /** Correspondance page interne <-> URL publique partageable. */
@@ -40,6 +40,7 @@ export const PAGE_PATHS = {
   metiers: '/metiers',
   'metiers-management': '/metiers/management',
   'metiers-agents': '/metiers/agents-maitrise',
+  'metiers-langues': '/metiers/langues-communication',
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
@@ -51,6 +52,9 @@ export function pageToPath(page) {
   if (!page) return '/';
   if (PAGE_PATHS[page]) return PAGE_PATHS[page];
   if (page.startsWith('pole-')) return `/formations/${page.slice('pole-'.length)}`;
+  if (page === 'metier-anglais-debutant' || page === 'metier-anglais-intermediaire') {
+    return '/metier/anglais-tourisme-hotellerie';
+  }
   if (page.startsWith('metier-')) return `/metier/${page.slice('metier-'.length)}`;
   return '/';
 }
@@ -67,7 +71,20 @@ export function pathToPage(pathname) {
 const metierCategoryLabel = (category) =>
   category === 'manager'
     ? 'Postes de management & direction'
-    : "Postes d'agent de maîtrise & techniciens";
+    : category === 'langues-communication'
+      ? 'Langues & Communication'
+      : "Postes d'agent de maîtrise & techniciens";
+
+const ANGLAIS_PARCOURS = {
+  id: 'anglais-tourisme-hotellerie',
+  title: 'Parcours Anglais du tourisme et de l’hôtellerie — 3 niveaux',
+  category: 'langues-communication',
+  shortDesc: 'Une seule formation progressive : débutant, intermédiaire et professionnel.',
+  image: roleAnglaisTourismeImg,
+  priceLabel: '199 000 à 299 000 FCFA',
+};
+
+const getMetierPriceLabel = (metier) => metier.priceLabel || formatFcfa(metier.price);
 
 /** Regroupement des métiers par catégorie, chacune devenant sa propre page. */
 const METIER_CATEGORIES = {
@@ -84,6 +101,13 @@ const METIER_CATEGORIES = {
     description: "Des formations concrètes pour maîtriser un métier technique et devenir opérationnel rapidement.",
     accent: '#7C3AED',
     list: AGENT_MAITRISE_METIERS,
+  },
+  'langues-communication': {
+    page: 'metiers-langues',
+    title: 'Langues & Communication',
+    description: "Trois niveaux progressifs pour maîtriser l’anglais, des bases jusqu’aux situations professionnelles du tourisme et de l’hôtellerie.",
+    accent: '#0F766E',
+    list: [ANGLAIS_PARCOURS],
   },
 };
 
@@ -149,6 +173,7 @@ const FORMATIONS = [
     description: 'Maîtrisez l\'art de l\'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d\'équipe selon les standards hôteliers internationaux.',
     longDescription: 'Le pôle Hébergement forme les professionnels de l\'étage capables de garantir le bien-être et le confort des clients tout au long de leur séjour. De la gestion rigoureuse des chambres à la supervision des équipes de gouvernante, vous apprendrez les protocoles d\'hygiène, les techniques de nettoyage professionnel, le contrôle qualité des suites et l\'organisation logistique du linge et des stocks. Notre approche combine théorie, ateliers pratiques et immersion en entreprise pour vous rendre immédiatement opérationnel dans les hôtels 4 et 5 étoiles.',
     image: poleHebergementAsset.url,
+    imagePosition: 'center',
     roles: [
       {
         id: 'directeur-hotel',
@@ -198,6 +223,7 @@ const FORMATIONS = [
     description: 'Maîtrisez l\'art culinaire, le service en salle, l\'accueil client et l\'art du bar pour exceller dans la restauration hôtelière, la haute gastronomie et la mixologie.',
     longDescription: 'Ce pôle regroupe les métiers de la cuisine, de la salle et du bar, trois univers complémentaires au cœur de l\'expérience client. De la création culinaire au service d\'exception, en passant par l\'accueil, la gestion des réclamations et l\'art de la mixologie, vous serez formé aux exigences des plus grands établissements. Nos programmes allient techniques professionnelles, sens du détail, culture du luxe, service responsable des boissons et immersion en entreprise pour vous préparer à intégrer les brigades, les salles et les bars des palaces, restaurants et hôtels d\'exception.',
     image: poleRestaurationImg,
+    imagePosition: 'center',
     roles: [
       {
         id: 'serveur-hotesse',
@@ -227,7 +253,7 @@ const FORMATIONS = [
       },
       {
         id: 'cuisinier',
-        title: 'Cuisine',
+        title: 'Cuisinier',
         price: FORMATION_PRICES.cuisinier,
         shortDesc: 'Le professionnel qui prépare et réalise des plats avec précision et créativité.',
         longDesc: 'La formation de Cuisinier développe les techniques culinaires, l’organisation du poste, la maîtrise des cuissons, la présentation des plats et le respect des normes d’hygiène. Elle prépare à intégrer une brigade de restaurant ou d’hôtel.',
@@ -274,6 +300,7 @@ const FORMATIONS = [
     description: 'Devenez l\'ambassadeur de l\'établissement : accueil, réservation, facturation et gestion nocturne des séjours.',
     longDescription: 'Le pôle Réception et Réservation forme les visages de l\'établissement. De l\'accueil chaleureux à la réservation multicanal, en passant par la facturation et l\'audit de nuit, vous apprendrez à offrir une expérience client fluide et mémorable. Nos formations s\'appuient sur les logiciels hôteliers les plus répandus et sur des mises en situation réelles pour vous rendre autonome dès votre première mission.',
     image: poleReceptionAsset.url,
+    imagePosition: 'center',
     roles: [
       {
         id: 'receptionniste',
@@ -310,20 +337,8 @@ const FORMATIONS = [
     description: "Développez un anglais professionnel adapté au tourisme et à l’hôtellerie, du niveau débutant jusqu’à une communication opérationnelle avec une clientèle internationale.",
     longDescription: "Le pôle Langues & Communication accompagne les apprenants dans une progression structurée en anglais professionnel. Le parcours consolide d’abord les bases indispensables, renforce ensuite la compréhension et l’expression, puis développe le vocabulaire et les automatismes propres au tourisme, à l’accueil, à la restauration et à l’hôtellerie.",
     image: poleLanguesImg,
-    roles: [
-      {
-        id: 'anglais-tourisme-hotellerie',
-        title: "Anglais Professionnel du Tourisme et de l’Hôtellerie",
-        shortDesc: "Un parcours progressif pour accueillir, renseigner et servir une clientèle internationale avec assurance.",
-        longDesc: "Cette formation développe les compétences linguistiques indispensables aux professionnels du tourisme et de l’hôtellerie. Grâce à des situations concrètes, des dialogues métier et un vocabulaire spécialisé, vous apprendrez à communiquer avec précision et courtoisie tout au long du parcours client.",
-        image: roleAnglaisTourismeImg,
-        sections: [
-          "Bases de la langue anglaise — niveau débutant",
-          "Consolidation avant la spécialisation touristique — niveau intermédiaire",
-          "Anglais du tourisme et de l’hôtellerie — niveau professionnel",
-        ],
-      },
-    ],
+    imagePosition: 'center',
+    roles: [ANGLAIS_PARCOURS],
   }
 ];
 
@@ -533,6 +548,8 @@ const ROLE_DETAILS = {
   'concierge-metier': CONCIERGE_ROLE,
   'chef-de-reception': CHEF_RECEPTION_ROLE,
   'anglais-tourisme-hotellerie': ANGLAIS_ROLE,
+  'anglais-debutant': ANGLAIS_ROLE,
+  'anglais-intermediaire': ANGLAIS_ROLE,
   'directeur-hotel': DIRECTEUR_HOTEL_ROLE,
   'directeur-restaurant': DIRECTEUR_RESTAURANT_ROLE,
   'chef-cuisine': CHEF_CUISINE_ROLE,
@@ -858,6 +875,8 @@ const METIER_EXTRA = {
   'concierge-metier': CONCIERGE_EXTRA,
   'chef-de-reception': CHEF_RECEPTION_EXTRA,
   'anglais-tourisme-hotellerie': ANGLAIS_EXTRA,
+  'anglais-debutant': ANGLAIS_EXTRA,
+  'anglais-intermediaire': ANGLAIS_EXTRA,
   'directeur-hotel': DIRECTEUR_HOTEL_EXTRA,
   'directeur-restaurant': DIRECTEUR_RESTAURANT_EXTRA,
   'chef-cuisine': CHEF_CUISINE_EXTRA,
@@ -1085,7 +1104,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 <button
                   onClick={() => setCurrentPage('metiers')}
-                  className={navLinkClass(currentPage === 'metiers' || currentPage === 'metiers-management' || currentPage === 'metiers-agents')}
+                  className={navLinkClass(currentPage === 'metiers' || currentPage === 'metiers-management' || currentPage === 'metiers-agents' || currentPage === 'metiers-langues')}
                 >
                   Métiers
                   <ChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform duration-300 ${showMetiersDropdown ? 'rotate-180' : ''}`} />
@@ -1607,7 +1626,14 @@ const Home = ({ setCurrentPage }) => (
               onClick={() => setCurrentPage(`pole-${pole.id}`)}
               className="relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group h-[400px] transform hover:-translate-y-1"
             >
-              <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+              <img
+                loading="eager"
+                decoding="async"
+                src={pole.image}
+                alt={pole.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                style={{ objectPosition: pole.imagePosition }}
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
               <div className="absolute top-6 left-6 w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white">
@@ -1686,15 +1712,34 @@ const Home = ({ setCurrentPage }) => (
   </div>
 );
 
+const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, children }) => (
+  <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-14 text-center text-white sm:py-16">
+    <img
+      src={image}
+      alt={imageAlt}
+      decoding="async"
+      fetchPriority="high"
+      className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    />
+    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/25 to-black/45" aria-hidden="true" />
+    <div className="mx-auto max-w-4xl">
+      {eyebrow && <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-[#C9A44C]">{eyebrow}</span>}
+      <h1 className="mb-4 text-3xl font-extrabold sm:text-4xl md:text-5xl" style={{ fontFamily: "'Butler', serif" }}>{title}</h1>
+      <div className="mx-auto mb-5 h-px w-20 bg-[#C9A44C]" />
+      {description && <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-100 sm:text-lg">{description}</p>}
+      {children}
+    </div>
+  </div>
+);
+
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Découvrez nos 4 pôles d'excellence</h1>
-      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-      <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-        Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception.
-      </p>
-    </div>
+    <PageHeader
+      image={poleHebergementAsset.url}
+      imageAlt="Formation professionnelle aux métiers de l'hôtellerie"
+      title="Découvrez nos 4 pôles d'excellence"
+      description="Choisissez votre voie parmi nos 4 pôles spécialisés pour bâtir une carrière d'exception."
+    />
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
@@ -1735,7 +1780,7 @@ const Formations = ({ setCurrentPage }) => (
 const renderMetierCard = (metier, setCurrentPage) => (
   <button
     key={metier.id}
-    onClick={() => setCurrentPage(`metier-${metier.id}`)}
+    onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
     className="group relative text-left rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all flex flex-col h-[380px] min-h-[380px] w-full"
   >
     <img
@@ -1747,7 +1792,7 @@ const renderMetierCard = (metier, setCurrentPage) => (
     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/75 transition-colors"></div>
 
     <span className="absolute top-4 left-4 z-10 bg-[#C9A44C] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
-      {formatFcfa(metier.price)}
+      {getMetierPriceLabel(metier)}
     </span>
 
     <div className="absolute bottom-0 left-0 right-0 p-6 pr-16">
@@ -1768,14 +1813,13 @@ const renderMetierCard = (metier, setCurrentPage) => (
 const MetiersPage = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Trouvez la formation qui correspond à votre ambition</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          De la direction d'hôtel aux postes d'agent de maîtrise, choisissez votre univers pour découvrir les fiches métiers complètes avec programme, tarif et débouchés.
-        </p>
-      </div>
+      <PageHeader
+        image={excellenceManagementImg}
+        imageAlt="Professionnels des métiers de l'hôtellerie et de la restauration"
+        eyebrow="Formations par métier"
+        title="Trouvez la formation qui correspond à votre ambition"
+        description="De la direction d'hôtel aux postes d'agent de maîtrise, choisissez votre univers pour découvrir les fiches métiers complètes avec programme, tarif et débouchés."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -1789,7 +1833,7 @@ const MetiersPage = ({ setCurrentPage }) => {
                 className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
                 style={{ backgroundColor: `${info.accent}1A`, color: info.accent }}
               >
-                {key === 'manager' ? <Award className="w-6 h-6" /> : <Users className="w-6 h-6" />}
+                {key === 'manager' ? <Award className="w-6 h-6" /> : key === 'langues-communication' ? <Globe2 className="w-6 h-6" /> : <Users className="w-6 h-6" />}
               </div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-[#032b5f] mb-3 group-hover:text-[#7C3AED] transition-colors" style={{ fontFamily: "'Butler', serif" }}>
                 {info.title}
@@ -1831,17 +1875,17 @@ const MetiersPage = ({ setCurrentPage }) => {
 const MetierCategoryPage = ({ category, setCurrentPage }) => {
   const info = METIER_CATEGORIES[category];
   if (!info) return null;
-  const otherKey = category === 'manager' ? 'agent-maitrise' : 'manager';
-  const otherInfo = METIER_CATEGORIES[otherKey];
+  const otherCategories = Object.entries(METIER_CATEGORIES).filter(([key]) => key !== category);
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Formations par métier</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>{info.title}</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">{info.description}</p>
-      </div>
+      <PageHeader
+        image={category === 'manager' ? directeurHotelImg : category === 'langues-communication' ? roleAnglaisTourismeImg : roleValetFemmeChambreImg}
+        imageAlt={info.title}
+        eyebrow="Formations par métier"
+        title={info.title}
+        description={info.description}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <button
@@ -1876,7 +1920,7 @@ const MetierCategoryPage = ({ category, setCurrentPage }) => {
         title="Poursuivre votre visite"
         setCurrentPage={setCurrentPage}
         links={[
-          { page: otherInfo.page, label: otherInfo.title, desc: otherInfo.description },
+          ...otherCategories.map(([, categoryInfo]) => ({ page: categoryInfo.page, label: categoryInfo.title, desc: categoryInfo.description })),
           ...CORE_LINKS.filter((l) => l.page !== 'metiers'),
         ]}
       />
@@ -1932,10 +1976,11 @@ const formatFcfa = (n) =>
     : 'Sur demande';
 
 const Tarifs = ({ setCurrentPage }) => {
-  // Chaque métier de "Formations par métier" (postes de management & agents de maîtrise)
+  // Chaque formation de "Métiers" (management, agents de maîtrise et langues)
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
   // ne contient chaque identifiant de métier qu'une seule fois.
-  const items = ALL_METIERS.map((m) => ({
+  const catalogueItems = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ANGLAIS_PARCOURS];
+  const items = catalogueItems.map((m) => ({
     pole: { id: m.category, title: metierCategoryLabel(m.category) },
     role: m,
     price: m.price,
@@ -1943,20 +1988,20 @@ const Tarifs = ({ setCurrentPage }) => {
 
   return (
     <div className="bg-[#FBFAF7]">
-      <div className="bg-[#032b5f] py-20 px-4 text-center">
-        <span className="text-[#C9A44C] font-bold tracking-widest uppercase text-sm mb-3 block">Investir dans votre avenir</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: "'Butler', serif" }}>Coût de la formation</h1>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-          Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature.
-        </p>
-      </div>
+      <PageHeader
+        image={standardsMondiauxImg}
+        imageAlt="Standards professionnels des formations VOOMNET"
+        eyebrow="Investir dans votre avenir"
+        title="Coût de la formation"
+        description="Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {items.map(({ pole, role, price }) => (
             <button
               key={role.id}
-              onClick={() => setCurrentPage(`metier-${role.id}`)}
+              onClick={() => setCurrentPage(role.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
               <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
@@ -1969,7 +2014,7 @@ const Tarifs = ({ setCurrentPage }) => {
                 <h2 className="text-xl font-extrabold text-[#032b5f] mb-2" style={{ fontFamily: "'Butler', serif" }}>{role.title}</h2>
                 <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-grow">{role.shortDesc || role.description}</p>
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span className="text-2xl font-black text-[#7C3AED]">{formatFcfa(price)}</span>
+                 <span className="text-2xl font-black text-[#7C3AED]">{role.priceLabel || formatFcfa(price)}</span>
                   <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#032b5f] group-hover:translate-x-1 transition-transform">
                     Voir la page <ChevronRight className="w-4 h-4 ml-1" />
                   </span>
@@ -1992,10 +2037,9 @@ const Tarifs = ({ setCurrentPage }) => {
 
 const PolePage = ({ pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="bg-[#032b5f] text-white py-16 px-4 relative overflow-hidden">
-      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-72 2xl:w-80 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img loading="lazy" decoding="async" src={pole.image} alt={pole.title} className="h-48 2xl:h-56 w-full object-cover" />
-      </div>
+    <div className="relative isolate overflow-hidden bg-[#032b5f] px-4 py-12 text-white sm:py-14">
+      <img src={pole.image} alt={pole.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <button 
           onClick={() => setCurrentPage('formations')}
@@ -2027,16 +2071,16 @@ const PolePage = ({ pole, setCurrentPage }) => (
             {pole.roles.map((m) => (
               <li key={m.id}>
                 <button
-                  onClick={() => setCurrentPage(`metier-${m.id}`)}
-                  className="flex w-full items-center justify-between gap-3 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-1.5 border-b border-white/5 last:border-0"
+                  onClick={() => setCurrentPage(m.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${m.id}`)}
+                  className="flex w-full flex-col items-start gap-1 text-left text-sm text-gray-100 hover:text-[#C9A44C] transition-colors py-2 border-b border-white/5 last:border-0 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-3"
                 >
                   <span className="flex items-center min-w-0">
                     <ChevronRight className="w-4 h-4 mr-2 shrink-0 text-[#C9A44C]" />
-                    <span className="truncate">{m.title}</span>
+                    <span>{m.title}</span>
                   </span>
-                  {typeof m.price === 'number' && (
-                    <span className="font-bold text-[#C9A44C] whitespace-nowrap">{formatFcfa(m.price)}</span>
-                  )}
+                   {(typeof m.price === 'number' || m.priceLabel) && (
+                     <span className="pl-6 font-bold text-[#C9A44C] whitespace-nowrap min-[480px]:pl-0">{getMetierPriceLabel(m)}</span>
+                   )}
                 </button>
               </li>
             ))}
@@ -2054,7 +2098,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           {pole.roles.map((metier) => (
             <div
               key={metier.id}
-              onClick={() => setCurrentPage(`metier-${metier.id}`)}
+              onClick={() => setCurrentPage(metier.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${metier.id}`)}
               className="group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all cursor-pointer h-[380px] min-h-[380px]"
           >
             <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -2081,13 +2125,85 @@ const PolePage = ({ pole, setCurrentPage }) => (
   </div>
 );
 
+const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
+  const totalModules = LANGUES_METIERS.reduce((total, niveau) => total + niveau.sections.length, 0);
+
+  return (
+    <div className="animate-fade-in bg-slate-50 pb-20">
+      <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
+        <img src={roleAnglaisTourismeImg} alt="Formation d’anglais du tourisme et de l’hôtellerie" decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+          <button onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)} className="mb-6 inline-flex items-center rounded-full bg-black/30 px-4 py-2 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:text-[#C9A44C]">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Retour au {pole.title}
+          </button>
+          <div className="max-w-3xl">
+            <span className="mb-4 inline-block rounded-md bg-[#C9A44C] px-3 py-1 text-xs font-bold uppercase tracking-widest text-slate-900">Parcours en 3 niveaux</span>
+            <h1 className="mb-6 text-3xl font-extrabold leading-tight sm:text-4xl md:text-6xl" style={{ fontFamily: "'Butler', serif" }}>Anglais du tourisme et de l’hôtellerie</h1>
+            <p className="mb-8 text-lg leading-relaxed text-gray-200 md:text-xl">Un parcours progressif réunissant les niveaux débutant, intermédiaire et professionnel sur une même page.</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Niveaux</div><div className="text-sm font-extrabold">3 étapes</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Programme</div><div className="text-sm font-extrabold">{totalModules} modules</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Tarifs</div><div className="text-sm font-extrabold">Dès 199 000 FCFA</div></div>
+              <div className="rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-md"><div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A44C]">Pôle</div><div className="text-sm font-extrabold">Langues &amp; Communication</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-3xl">
+          <span className="font-bold uppercase tracking-widest text-[#7C3AED]">Votre progression</span>
+          <h2 className="mt-3 text-3xl font-extrabold text-[#032b5f] md:text-4xl" style={{ fontFamily: "'Butler', serif" }}>Les trois formations réunies</h2>
+          <p className="mt-4 text-lg leading-relaxed text-gray-600">Commencez au niveau adapté à vos acquis, puis progressez jusqu’à la maîtrise de l’anglais professionnel appliqué au tourisme et à l’hôtellerie.</p>
+        </div>
+
+        <div className="space-y-8">
+          {LANGUES_METIERS.map((niveau, index) => (
+            <section key={niveau.id} id={niveau.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="grid lg:grid-cols-[240px_1fr]">
+                <div className="flex flex-col justify-between bg-[#032b5f] p-7 text-white">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#C9A44C]">Niveau {index + 1}</span>
+                    <div className="mt-4 text-3xl font-black text-[#C9A44C]">{formatFcfa(niveau.price)}</div>
+                  </div>
+                  <button onClick={() => setCurrentPage('contact')} className="mt-8 inline-flex items-center justify-center rounded-xl bg-[#7C3AED] px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#6b21a8]">Choisir ce niveau <ChevronRight className="ml-2 h-4 w-4" /></button>
+                </div>
+                <div className="p-7 md:p-10">
+                  <h3 className="text-2xl font-extrabold text-[#032b5f] md:text-3xl" style={{ fontFamily: "'Butler', serif" }}>{niveau.title}</h3>
+                  <p className="mt-4 text-base leading-relaxed text-gray-700 md:text-lg">{niveau.longDesc}</p>
+                  <div className="mt-8 grid gap-8 md:grid-cols-2">
+                    <div>
+                      <h4 className="mb-4 flex items-center text-lg font-bold text-[#032b5f]"><GraduationCap className="mr-2 h-5 w-5 text-[#7C3AED]" />Programme</h4>
+                      <ul className="space-y-3">
+                        {niveau.sections.map((module) => <li key={module} className="flex items-start text-sm leading-relaxed text-gray-700"><CheckCircle2 className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#C9A44C]" />{module}</li>)}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="mb-4 flex items-center text-lg font-bold text-[#032b5f]"><Award className="mr-2 h-5 w-5 text-[#7C3AED]" />Après ce niveau</h4>
+                      <ul className="space-y-3">
+                        {niveau.debouches.map((debouche) => <li key={debouche} className="flex items-start text-sm leading-relaxed text-gray-700"><ChevronRight className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#C9A44C]" />{debouche}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du pôle.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
+    </div>
+  );
+};
+
 const MetierPage = ({ metier, pole, setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
-    <div className="relative bg-[#032b5f] text-white overflow-hidden">
-      <div className="hidden xl:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 w-80 2xl:w-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 z-10">
-        <img loading="lazy" decoding="async" src={metier.image} alt={metier.title} className="h-56 2xl:h-64 w-full object-cover" />
-      </div>
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+    <div className="relative isolate overflow-hidden bg-[#032b5f] text-white">
+      <img src={metier.image} alt={metier.title} decoding="async" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/15" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-14">
         <button 
           onClick={() => setCurrentPage(pole.page || `pole-${pole.id}`)}
           className="inline-flex items-center text-white hover:text-[#C9A44C] transition-colors mb-6 text-sm font-bold uppercase tracking-wider bg-black/30 px-4 py-2 rounded-full backdrop-blur-md"
@@ -2355,13 +2471,12 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
 const About = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-white pb-20">
-    <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-      <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>À Propos de VOOMNET FORMATION</h1>
-      <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-      <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-        L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe.
-      </p>
-    </div>
+    <PageHeader
+      image={aboutVoomnetImg}
+      imageAlt="Équipe et environnement de VOOMNET FORMATION"
+      title="À Propos de VOOMNET FORMATION"
+      description="L'excellence éducative au service de votre avenir dans l'hôtellerie de luxe."
+    />
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -2447,13 +2562,12 @@ const FAQ = ({ setCurrentPage }) => {
 
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Questions fréquentes</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-          Tout ce que vous devez savoir sur nos formations, nos admissions et votre avenir professionnel.
-        </p>
-      </div>
+      <PageHeader
+        image={marieAudreyTadeImg}
+        imageAlt="Accompagnement des candidats par VOOMNET FORMATION"
+        title="Questions fréquentes"
+        description="Tout ce que vous devez savoir sur nos formations, nos admissions et votre avenir professionnel."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="space-y-4">
@@ -2578,15 +2692,12 @@ const ECOLES_FAQS = [
 const MeilleuresEcoles = ({ setCurrentPage }) => {
   return (
     <div className="animate-fade-in bg-[#FBFAF7] pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto" style={{ fontFamily: "'Butler', serif" }}>
-          Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire
-        </h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-          Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire.
-        </p>
-      </div>
+      <PageHeader
+        image={poleHebergementAsset.url}
+        imageAlt="Formation en hôtellerie en Côte d'Ivoire"
+        title="Meilleures écoles et centres de formation en hôtellerie-restauration en Côte d'Ivoire"
+        description="Un panorama des établissements de référence pour se former aux métiers de l'hôtellerie et de la restauration en Côte d'Ivoire."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-white border border-[#C9A44C]/30 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
@@ -2782,13 +2893,12 @@ const Contact = ({ setCurrentPage }) => {
   return (
 
     <div className="animate-fade-in bg-slate-50 pb-20">
-      <div className="bg-[#032b5f] text-white py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4" style={{ fontFamily: "'Butler', serif" }}>Dossier d'Inscription</h1>
-        <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-          FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION
-        </p>
-      </div>
+      <PageHeader
+        image={recruitmentEmployersImg}
+        imageAlt="Inscription aux formations en hôtellerie et restauration"
+        title="Dossier d'Inscription"
+        description="FORMULAIRE OFFICIEL – FORMATION HÔTELLERIE & RESTAURATION"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid lg:grid-cols-3 gap-10">
@@ -2945,7 +3055,7 @@ const Contact = ({ setCurrentPage }) => {
                 <section>
                   <h3 className="text-base font-bold text-[#032b5f] mb-4 bg-violet-50 p-3 rounded-xl border-l-4 border-[#7C3AED]">4. Choix de la Spécialisation</h3>
                   <div className="space-y-3">
-                    {[...ALL_METIERS, ...FORMATIONS.find((pole) => pole.id === 'langues-communication').roles].map((metier) => (
+                    {ALL_METIERS.map((metier) => (
                       <label key={metier.id} className="flex items-center p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
                         <input type="radio" name="specialisation" value={metier.id} required className="w-5 h-5 text-[#7C3AED]" />
                         <span className="ml-4 font-bold text-gray-700">{metier.title}{typeof metier.price === 'number' ? ` — ${formatFcfa(metier.price)}` : ''}</span>
@@ -3291,7 +3401,7 @@ function SiteContent() {
           foundMetier = extra;
           parentPole = {
             id: extra.category,
-            page: extra.category === 'manager' ? 'metiers-management' : 'metiers-agents',
+            page: METIER_CATEGORIES[extra.category]?.page || 'metiers',
             title: metierCategoryLabel(extra.category),
             description: extra.shortDesc,
             longDescription: extra.longDesc,
@@ -3300,6 +3410,9 @@ function SiteContent() {
         }
       }
 
+      if (foundMetier && foundMetier.category === 'langues-communication') {
+        return <AnglaisParcoursPage pole={parentPole} setCurrentPage={setCurrentPage} />;
+      }
       if (foundMetier) return <MetierPage metier={foundMetier} pole={parentPole} setCurrentPage={setCurrentPage} />;
     }
 
@@ -3309,6 +3422,7 @@ function SiteContent() {
       case 'metiers': return <MetiersPage setCurrentPage={setCurrentPage} />;
       case 'metiers-management': return <MetierCategoryPage category="manager" setCurrentPage={setCurrentPage} />;
       case 'metiers-agents': return <MetierCategoryPage category="agent-maitrise" setCurrentPage={setCurrentPage} />;
+      case 'metiers-langues': return <MetierCategoryPage category="langues-communication" setCurrentPage={setCurrentPage} />;
       case 'tarifs': return <Tarifs setCurrentPage={setCurrentPage} />;
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
