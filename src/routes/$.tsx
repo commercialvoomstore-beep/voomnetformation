@@ -49,12 +49,6 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
       "Devenez agent de maîtrise ou technicien hôtelier qualifié. Formation encadrement d'équipe et expertise technique à Abidjan, Côte d'Ivoire.",
     keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
-  "/metiers/langues-communication": {
-    title: "Formations Anglais à Abidjan | VOOMNET FORMATION",
-    description:
-      "Découvrez trois formations d’anglais : débutant, intermédiaire et anglais professionnel du tourisme et de l’hôtellerie, dès 199 000 FCFA.",
-    keywords: "formation anglais Abidjan, anglais débutant Côte d'Ivoire, anglais tourisme hôtellerie, anglais professionnel",
-  },
   "/tarifs": {
     title: "Coût des Formations en Hôtellerie & Restauration à Abidjan",
     description:
