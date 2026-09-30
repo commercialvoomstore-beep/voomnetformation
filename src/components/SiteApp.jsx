@@ -2493,7 +2493,7 @@ const About = ({ setCurrentPage }) => (
             <span>Double Certification Internationale Garantie</span>
           </div>
         </div>
-        <div>
+        <div className="overflow-hidden rounded-2xl shadow-2xl">
           <img loading="lazy" decoding="async" src={aboutVoomnetImg} alt="École VOOMNET Formation" className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-105" />
         </div>
       </div>
