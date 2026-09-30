@@ -2004,8 +2004,8 @@ const Tarifs = ({ setCurrentPage }) => {
               onClick={() => setCurrentPage(role.category === 'langues-communication' ? 'metier-anglais-tourisme-hotellerie' : `metier-${role.id}`)}
               className="group text-left bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 hover:border-[#7C3AED] transition-all flex flex-col"
             >
-              <div className="h-56 overflow-hidden relative bg-slate-100 flex items-center justify-center">
-                <img src={role.image} alt={role.title} loading="lazy" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+              <div className="h-56 overflow-hidden relative bg-slate-100">
+                <img src={role.image} alt={role.title} loading="lazy" decoding="async" style={{ objectPosition: role.imagePosition || 'center 25%' }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
                 <span className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#032b5f]">
                   {pole.title}
                 </span>
