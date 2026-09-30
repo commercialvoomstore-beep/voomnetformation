@@ -1364,7 +1364,7 @@ const Home = ({ setCurrentPage }) => (
                 Explorer le pôle Restauration <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
-            <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group order-1 md:order-2 rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={heroSlide2Img} 
                 alt="Service Hôtelier" 
@@ -1412,7 +1412,7 @@ const Home = ({ setCurrentPage }) => (
                 Découvrir toutes nos formations <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
-            <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group order-1 md:order-2 rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={standardsMondiauxImg} 
                 alt="Chef en action et standards internationaux" 
