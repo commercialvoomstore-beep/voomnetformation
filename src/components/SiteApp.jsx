@@ -1327,11 +1327,11 @@ const Home = ({ setCurrentPage }) => (
         <div className="space-y-20">
           {/* Item 1 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={poleRestaurationImg} 
                 alt="Gastronomie et Cuisine" 
-                className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" 
               />
             </div>
             <div>
@@ -1364,22 +1364,22 @@ const Home = ({ setCurrentPage }) => (
                 Explorer le pôle Restauration <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
-            <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group order-1 md:order-2 rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={heroSlide2Img} 
                 alt="Service Hôtelier" 
-                className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" 
               />
             </div>
           </div>
 
           {/* Item 3 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={excellenceManagementImg} 
                 alt="Management et Administration" 
-                className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" 
               />
             </div>
             <div>
@@ -1412,22 +1412,22 @@ const Home = ({ setCurrentPage }) => (
                 Découvrir toutes nos formations <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
-            <div className="order-1 md:order-2 rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group order-1 md:order-2 rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src={standardsMondiauxImg} 
                 alt="Chef en action et standards internationaux" 
-                className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" 
               />
             </div>
           </div>
 
           {/* Item 5 */}
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="rounded-2xl shadow-xl bg-slate-50 p-4 border border-gray-100 flex items-center justify-center">
+            <div className="group rounded-2xl shadow-xl overflow-hidden border border-gray-100 aspect-[4/3]">
               <img loading="lazy" decoding="async" 
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqM0oga6Pi2GIRO3rzsrXzB0shGc-GXMXHDtvMvMwSgwU0zURyQ7iBG40&s=10" 
                 alt="Formation Pratique et Pédagogie d'Excellence" 
-                className="w-full h-auto max-h-[450px] object-contain rounded-xl shadow-md hover:scale-[1.01] transition-transform duration-500" 
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" 
               />
             </div>
             <div>
@@ -2268,11 +2268,11 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
               Le Métier : bien plus qu'un poste
             </h2>
             <div className="mb-6">
-              <div className="mb-8 flex w-full justify-center overflow-hidden rounded-2xl bg-slate-100">
+              <div className="group mb-8 w-full overflow-hidden rounded-2xl aspect-[16/10]">
                 <img loading="lazy" decoding="async"
                   src={metier.image}
                   alt={metier.title}
-                  className="h-auto max-h-[680px] w-full object-contain shadow-md"
+                  className="h-full w-full object-cover object-[center_25%] transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>
               <p className="text-gray-700 text-lg leading-relaxed text-justify">
@@ -2493,8 +2493,8 @@ const About = ({ setCurrentPage }) => (
             <span>Double Certification Internationale Garantie</span>
           </div>
         </div>
-        <div>
-          <img loading="lazy" decoding="async" src={aboutVoomnetImg} alt="École VOOMNET Formation" className="rounded-2xl shadow-2xl w-full object-cover" />
+        <div className="overflow-hidden rounded-2xl shadow-2xl">
+          <img loading="lazy" decoding="async" src={aboutVoomnetImg} alt="École VOOMNET Formation" className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-105" />
         </div>
       </div>
     </div>
