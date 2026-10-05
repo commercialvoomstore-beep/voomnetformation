@@ -13,9 +13,9 @@ export const POLES_SEO = {
     roles: ["Directeur d'Hôtel", 'Gouvernant / Gouvernante', 'Valet / Femme de chambre'],
     seoTitle: "Formation Gouvernante & Métiers de l'Étage | Voomnet Formation",
     seoDescription:
-      "Formez-vous aux métiers de l'hébergement en Côte d'Ivoire : directeur d'hôtel, gouvernant, gouvernante, valet et femme de chambre.",
+      "École hôtelière à Abidjan : formation gouvernante hôtel, gestion hôtelière, directeur d'hôtel, valet et femme de chambre. Formation qualifiante en hôtellerie en Côte d'Ivoire.",
     keywords:
-      "formation gouvernante générale Abidjan, femme de chambre Côte d'Ivoire, agent sanitaire hôtellerie, métiers de l'étage",
+      "formation gouvernante générale Abidjan, formation gouvernante hôtel, gestion hôtelière, formation en gestion hôtelière, école hôtelière Abidjan, femme de chambre Côte d'Ivoire, métiers de l'étage",
   },
   restauration: {
     title: 'Pôle Restauration',
@@ -24,8 +24,9 @@ export const POLES_SEO = {
     roles: ['Directeur de Restauration', "Maître d'hôtel", 'Serveur', 'Barman / Barmaid', 'Cuisinier'],
     seoTitle: 'Formation Cuisine, Service & Bar Abidjan | Voomnet Formation',
     seoDescription:
-      "Formez-vous à la direction de restauration, au métier de maître d'hôtel, au service, au bar ou à la cuisine en Côte d'Ivoire.",
-    keywords: "formation cuisine Abidjan, cours de mixologie Côte d'Ivoire, devenir maître d'hôtel, serveur hôtesse d'accueil",
+      "École de cuisine et de restauration à Abidjan : formation hôtellerie restauration, cuisinier, barman, serveur, maître d'hôtel et management restauration en Côte d'Ivoire.",
+    keywords:
+      "formation cuisine Abidjan, école de cuisine Abidjan Cocody, école de restauration, formation restauration, formation hôtellerie restauration, CAP cuisine adulte, formation barman, cours de barman, formation management restauration, formation gérant restaurant, restauration collective, maître hôtelier",
   },
   reception: {
     title: 'Pôle Réception / Réservation',
@@ -34,8 +35,9 @@ export const POLES_SEO = {
     roles: ['Réceptionniste', 'Audit de Nuit'],
     seoTitle: "Formation Réceptionniste & Audit de Nuit | Voomnet Formation",
     seoDescription:
-      "Devenez réceptionniste ou auditeur de nuit en Côte d'Ivoire. Maîtrisez la relation client, les réservations et la facturation.",
-    keywords: "formation réceptionniste Côte d'Ivoire, audit de nuit Abidjan, réservation hôtelière, agent d'accueil",
+      "Formation réceptionniste hôtel à Abidjan : accueil, réservation, facturation et audit de nuit. Formation hôtellerie réceptionniste qualifiante en Côte d'Ivoire.",
+    keywords:
+      "formation réceptionniste, formation réceptionniste hôtel, réceptionniste hôtel formation, formation pour réceptionniste hôtel, formation hôtellerie réceptionniste, audit de nuit Abidjan, réservation hôtelière",
   },
   'langues-communication': {
     title: 'Pôle Langues & Communication',
@@ -44,8 +46,8 @@ export const POLES_SEO = {
     roles: ["Anglais Professionnel du Tourisme et de l'Hôtellerie"],
     seoTitle: "Anglais Professionnel Tourisme & Hôtellerie | Voomnet Formation",
     seoDescription:
-      "Progressez en anglais du niveau débutant au niveau professionnel avec une spécialisation tourisme et hôtellerie en Côte d'Ivoire.",
+      "Anglais professionnel pour la formation en tourisme et hôtellerie à Abidjan : du niveau débutant au niveau professionnel, hospitality training en Côte d'Ivoire.",
     keywords:
-      "anglais professionnel tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, cours anglais débutant intermédiaire professionnel",
+      "anglais professionnel tourisme Abidjan, anglais hôtellerie Côte d'Ivoire, formation en tourisme et hôtellerie, hospitality training, hospitality school, cours anglais débutant intermédiaire professionnel",
   },
 };

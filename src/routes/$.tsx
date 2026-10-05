@@ -21,7 +21,7 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
   "/": {
     title: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire",
     description:
-      "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
+      "VOOMNET, école hôtelière à Abidjan : formation qualifiante en hôtellerie restauration, école de cuisine, réception et tourisme en Côte d'Ivoire. Formation pour adulte, stages garantis.",
     keywords: DEFAULT_KEYWORDS,
   },
   "/formations": {
@@ -125,7 +125,7 @@ function metaFor(pathname: string) {
   return {
     title: "VOOMNET FORMATION — Institut d'Excellence Hôtellerie & Restauration",
     description:
-      "Des formations professionnelles en hôtellerie, restauration, réception et anglais du tourisme avec double certification internationale.",
+      "École de formation en tourisme et hôtellerie en Côte d'Ivoire : formation hôtellerie restauration, cuisine, réceptionniste, barman et anglais à Abidjan. Double certification.",
     keywords: DEFAULT_KEYWORDS,
   };
 }

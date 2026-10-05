@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
+          "VOOMNET, école hôtelière à Abidjan : formation qualifiante en hôtellerie restauration, école de cuisine, réception et tourisme en Côte d'Ivoire. Formation pour adulte, stages garantis.",
       },
       {
         name: "keywords",
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
+          "VOOMNET, école hôtelière à Abidjan : formation qualifiante en hôtellerie restauration, école de cuisine, réception et tourisme en Côte d'Ivoire. Formation pour adulte, stages garantis.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },

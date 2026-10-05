@@ -14,8 +14,8 @@ export const METIER_SEO = {
     shortDesc: "Direction stratégique, management des équipes et pilotage de la performance d'un établissement hôtelier.",
     price: 799000,
     seoTitle: "Formation Directeur d'Hôtel à Abidjan | Voomnet Formation",
-    seoDescription: "Formez-vous à la direction hôtelière à Abidjan : stratégie, management, gestion financière et excellence de l'expérience client.",
-    keywords: "formation directeur hôtel Abidjan, management hôtelier Côte d'Ivoire, direction établissement hôtelier",
+    seoDescription: "Formation en gestion hôtelière à Abidjan : direction d'hôtel, management, finances et expérience client. École hôtelière qualifiante en Côte d'Ivoire.",
+    keywords: "formation directeur hôtel Abidjan, gestion hôtelière, formation en gestion hôtelière, gestion hôtelière et restauration, école hôtelière Abidjan",
   },
   gouvernante: {
     title: 'Gouvernante générale',
@@ -26,7 +26,7 @@ export const METIER_SEO = {
     seoTitle: 'Formation Gouvernante Hôtellerie Restauration - Abidjan',
     seoDescription:
       "Formation gouvernante générale Abidjan : gestion hôtelière, nettoyage professionnel, service client, protocole étiquette. Certificat reconnu, stages hôtels. Inscrivez-vous !",
-    keywords: "formation gouvernante générale Abidjan, gouvernante hôtel Côte d'Ivoire, gestion équipe d'étage, standards hôteliers de luxe",
+    keywords: "formation gouvernante générale Abidjan, formation gouvernante hôtel, gouvernante hôtel Côte d'Ivoire, formation hôtelière, gestion équipe d'étage",
   },
   'valet-femme-chambre': {
     title: 'Valet / Femme de chambre',
@@ -44,8 +44,8 @@ export const METIER_SEO = {
     shortDesc: "Pilotage financier, management des équipes et développement commercial d'un établissement de restauration.",
     price: 699000,
     seoTitle: 'Formation Directeur de Restauration à Abidjan | Voomnet Formation',
-    seoDescription: "Formez-vous à la direction de restauration à Abidjan : rentabilité, management des équipes, expérience client et développement commercial.",
-    keywords: "formation directeur restauration Abidjan, management restaurant Côte d'Ivoire, gestion restaurant",
+    seoDescription: "Formation management restauration et gérant de restaurant à Abidjan : rentabilité, équipes, restauration collective et expérience client.",
+    keywords: "formation directeur restauration Abidjan, formation management restauration, formation gérant restaurant, restaurant management training programs, formation restauration collective",
   },
   'serveur-hotesse': {
     title: "Serveur",
@@ -64,8 +64,8 @@ export const METIER_SEO = {
     price: 499000,
     seoTitle: "Formation Hôtellerie Restauration Abidjan | Maître d'Hôtel",
     seoDescription:
-      "Devenez maître d'hôtel à Abidjan : meilleures formation et certificat reconnu. Inscrivez-vous.",
-    keywords: "formation maître d'hôtel Abidjan, devenir maître d'hôtel Côte d'Ivoire, gestion de salle restaurant, accueil VIP art de la table",
+      "Devenez maître d'hôtel à Abidjan : formation hôtellerie restauration qualifiante, gestion de salle et accueil haut de gamme. Certificat reconnu.",
+    keywords: "formation maître d'hôtel Abidjan, maître hôtelier, formation hôtellerie restauration, devenir maître d'hôtel Côte d'Ivoire, gestion de salle restaurant, accueil VIP art de la table",
   },
   cuisinier: {
     title: 'Cuisinier',
@@ -74,8 +74,8 @@ export const METIER_SEO = {
     price: 499000,
     seoTitle: 'Formation Cuisinier à Abidjan | Voomnet Formation',
     seoDescription:
-      "Formez-vous à la cuisine professionnelle à Abidjan. Maîtrisez les préparations, les cuissons, le dressage, l'hygiène et l'organisation du poste.",
-    keywords: "formation cuisine Abidjan, école de cuisine Côte d'Ivoire, techniques culinaires, stage garanti cuisine",
+      "École de cuisine à Abidjan Cocody : formation cuisine et pâtisserie, chef cuisinier pour adulte, alternative au CAP cuisine. Cours de cuisine qualifiants.",
+    keywords: "formation cuisine Abidjan, école de cuisine Abidjan Cocody, école de formation cuisine Abidjan, cours de cuisine Abidjan, CAP cuisine adulte, formation chef cuisinier pour adulte, formation en cuisine et pâtisserie, école de cuisine prix en Côte d'Ivoire",
   },
   'bar-mixology': {
     title: 'Barman / Barmaid',
@@ -85,7 +85,7 @@ export const METIER_SEO = {
     seoTitle: 'Formation Barman / Barmaid Abidjan | Voomnet Formation',
     seoDescription:
       "Trouvez la meilleure formation barman et mixologie à Abidjan. Devenez un expert des cocktails grâce à nos cours et certifiants en Côte d'Ivoire.",
-    keywords: "formation barman Abidjan, cours de mixologie Côte d'Ivoire, technique de cocktails, gestion de bar de luxe",
+    keywords: "formation barman Abidjan, barman formation, cours de barman, cours de mixologie Côte d'Ivoire, technique de cocktails, gestion de bar de luxe",
   },
   receptionniste: {
     title: "Réceptionniste",
@@ -94,8 +94,8 @@ export const METIER_SEO = {
     price: 299000,
     seoTitle: "Formation Réceptionniste & agent d'Accueil à Abidjan",
     seoDescription:
-      "Formez-vous aux métiers de Réceptionniste à Abidjan. Obtenez une certification internationale.",
-    keywords: "formation réceptionniste Abidjan, agent d'accueil hôtel Côte d'Ivoire, logiciel de réservation hôtelier, facturation check-in",
+      "Formation réceptionniste hôtel à Abidjan : accueil, réservation et facturation. Formation hôtellerie réceptionniste avec certification internationale.",
+    keywords: "formation réceptionniste Abidjan, formation réceptionniste hôtel, réceptionniste hôtel formation, formation pour réceptionniste hôtel, réceptionniste, agent d'accueil hôtel Côte d'Ivoire, logiciel de réservation hôtelier, facturation check-in",
   },
   'audit-nuit': {
     title: 'Audit de Nuit',
