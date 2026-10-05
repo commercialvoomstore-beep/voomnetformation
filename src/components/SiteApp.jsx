@@ -1524,26 +1524,22 @@ const Home = ({ setCurrentPage }) => (
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#032b5f] mb-6" style={{ fontFamily: "'Butler', serif" }}>Modalités de paiement</h2>
           <div className="w-20 h-px bg-[#C9A44C] mx-auto mb-6"></div>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed text-justify sm:text-center">
-            Un paiement en deux fois est proposé pour chaque formation, afin d'accompagner sereinement votre projet professionnel.
+            Inscription de 99 000 FCFA, puis le montant restant de la formation est réglé en deux versements de 50 %.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center mb-5">
-              <CreditCard className="w-8 h-8" />
-            </div>
-            <div className="text-5xl font-black text-[#7C3AED] mb-3">70%</div>
-            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début de la formation</div>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#C9A44C]/15 text-[#032b5f] flex items-center justify-center mb-5">
-              <CreditCard className="w-8 h-8" />
-            </div>
-            <div className="text-5xl font-black text-[#032b5f] mb-3">30%</div>
-            <div className="text-[#032b5f] font-bold uppercase tracking-wider text-sm">Avant le début du stage</div>
-          </div>
-        </div>
+        <ol className="grid sm:grid-cols-3 gap-6">
+          {PAYMENT_STEPS.map((step) => (
+            <li key={step.label} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col items-center text-center gap-3">
+              <div className="w-16 h-16 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] flex items-center justify-center">
+                <CreditCard className="w-8 h-8" aria-hidden="true" />
+              </div>
+              <div className="text-xs font-bold uppercase tracking-widest text-[#C9A44C]">{step.label}</div>
+              <div className="text-3xl md:text-4xl font-black text-[#032b5f]">{step.value}</div>
+              <div className="text-gray-600 text-sm leading-relaxed">{step.note}</div>
+            </li>
+          ))}
+        </ol>
 
         <div className="mt-10 text-center">
           <button
@@ -1640,13 +1636,13 @@ const Home = ({ setCurrentPage }) => (
                 {pole.icon}
               </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-7 pr-20">
-                <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
-                <p className="text-gray-200 text-sm leading-relaxed line-clamp-2">{pole.description}</p>
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="text-xl font-bold text-white mb-2 text-balance" style={{ fontFamily: "'Butler', serif" }}>{pole.title}</h3>
+                <p className="text-gray-200 text-sm leading-relaxed line-clamp-3">{pole.description}</p>
               </div>
 
-              <div className="absolute bottom-5 right-5 w-11 h-11 rounded-full bg-[#C9A44C] flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
-                <ChevronRight className="w-4 h-4" />
+              <div className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#C9A44C] flex items-center justify-center text-[#032b5f] shadow-lg group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300">
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </div>
             </div>
           ))}
@@ -2465,14 +2461,11 @@ const MetierPage = ({ metier, pole, setCurrentPage }) => (
 
             <div className="mt-6 pt-6 border-t border-gray-100">
               <div className="text-sm font-bold text-[#032b5f] mb-3">Modalités de paiement</div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="w-9 h-9 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] font-black text-sm flex items-center justify-center shrink-0">70%</span>
-                <span className="text-gray-600 text-sm">avant le début de la formation</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-[#C9A44C]/15 text-[#032b5f] font-black text-sm flex items-center justify-center shrink-0">30%</span>
-                <span className="text-gray-600 text-sm">avant le début du stage</span>
-              </div>
+              <ul className="flex flex-col gap-2 text-sm text-gray-600">
+                <li><span className="font-bold text-[#032b5f]">Inscription :</span> 99 000 FCFA</li>
+                <li><span className="font-bold text-[#7C3AED]">50 %</span> du montant restant au démarrage des cours</li>
+                <li><span className="font-bold text-[#7C3AED]">50 %</span> du montant restant avant le stage</li>
+              </ul>
             </div>
 
             <button 
