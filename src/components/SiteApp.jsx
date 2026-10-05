@@ -1975,6 +1975,34 @@ const formatFcfa = (n) =>
     ? `${n.toLocaleString('fr-FR').replace(/\u202f|\s/g, ' ')} FCFA`
     : 'Sur demande';
 
+const PAYMENT_STEPS = [
+  { label: "Frais d'inscription", value: '99 000 FCFA', note: "À régler lors du dépôt du dossier d'inscription." },
+  { label: '1er versement', value: '50 %', note: 'Du montant restant de la formation, au démarrage des cours.' },
+  { label: '2e versement', value: '50 %', note: 'Du montant restant, à régler avant le début du stage.' },
+];
+
+const PaymentTerms = ({ compact = false }) => (
+  <section aria-labelledby="modalites-paiement" className="bg-[#032b5f] text-white rounded-2xl shadow-lg overflow-hidden">
+    <div className={compact ? 'p-8' : 'p-8 md:p-10'}>
+      <div className="flex items-center gap-3 mb-6">
+        <CreditCard className="w-6 h-6 text-[#C9A44C]" aria-hidden="true" />
+        <h2 id="modalites-paiement" className="text-xl md:text-2xl font-extrabold uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>
+          Modalités de paiement
+        </h2>
+      </div>
+      <ol className={`grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-3'}`}>
+        {PAYMENT_STEPS.map((step) => (
+          <li key={step.label} className="flex flex-col gap-1 rounded-xl border border-white/15 bg-white/5 p-5">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A44C]">{step.label}</span>
+            <span className="text-3xl font-black">{step.value}</span>
+            <span className="text-sm text-gray-200 leading-relaxed">{step.note}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
+
 const Tarifs = ({ setCurrentPage }) => {
   // Chaque formation de "Métiers" (management, agents de maîtrise et langues)
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
@@ -1996,7 +2024,8 @@ const Tarifs = ({ setCurrentPage }) => {
         description="Cliquez sur une formation pour découvrir son programme complet et déposer votre candidature."
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-12">
+        <PaymentTerms />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {items.map(({ pole, role, price }) => (
             <button
@@ -2903,6 +2932,7 @@ const Contact = ({ setCurrentPage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1 space-y-8">
+            <PaymentTerms compact />
             <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
               <h3 className="text-xl font-extrabold text-[#032b5f] mb-6 uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>Nos Coordonnées</h3>
               <div className="space-y-6">
