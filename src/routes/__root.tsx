@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Dix formations professionnelles en hôtellerie, restauration et réception. Double certification internationale. Candidatures ouvertes en Afrique de l'Ouest.",
+          "VOOMNET, école hôtelière à Abidjan : formation qualifiante en hôtellerie, restauration, cuisine et tourisme en Côte d'Ivoire. Formation hôtellerie pour adulte, double certification.",
       },
       { name: "author", content: "VOOMNET Formation" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Former l'élite africaine de l'hospitalité : hébergement, restauration et réception. Double certification internationale.",
+          "École de formation en tourisme et hôtellerie en Côte d'Ivoire : hôtellerie restauration, école de cuisine à Abidjan, réception et bar. Double certification internationale.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "VOOMNET Formation" },
@@ -122,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           legalName: "VOOMNET Formation",
           alternateName: "Institut d'Excellence Hôtellerie & Restauration",
           description:
-            "VOOMNET Formation est un institut de formation professionnelle en hôtellerie et restauration basé à Abidjan, Côte d'Ivoire, délivrant une double certification internationale reconnue et accompagnant ses diplômés vers l'emploi dans les métiers de l'hébergement, de la restauration et de la réception.",
+            "VOOMNET Formation est une école hôtelière et un centre de formation qualifiante en hôtellerie, restauration, cuisine et tourisme basé à Abidjan, Côte d'Ivoire, délivrant une double certification internationale reconnue et accompagnant ses diplômés vers l'emploi dans les métiers de l'hébergement, de la restauration et de la réception.",
           url: "https://www.voomnetformation.ci",
           logo: "https://www.voomnetformation.ci/favicon.png",
           image: "https://www.voomnetformation.ci/og-image.jpg",

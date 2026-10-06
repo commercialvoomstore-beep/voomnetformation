@@ -19,15 +19,15 @@ const DEFAULT_KEYWORDS =
 
 const TITLES: Record<string, { title: string; description: string; keywords: string }> = {
   "/": {
-    title: "Formation Professionnelle Hôtellerie et Restauration - Côte d'Ivoire",
+    title: "École de Formation Hôtellerie et Restauration à Abidjan",
     description:
-      "Découvrez notre formation professionnelle en hôtellerie et restauration en Côte d'Ivoire. Stages garantis, certifiés et reconnus. Inscrivez-vous dès aujourd'hui !",
+      "École de formation en hôtellerie et restauration à Abidjan, Côte d'Ivoire : cuisine, service, réception et management, pour étudiants et professionnels.",
     keywords: DEFAULT_KEYWORDS,
   },
   "/formations": {
-    title: "Nos formations en hôtellerie et restauration à Abidjan",
+    title: "École de Formation Hôtellerie : Tous nos Programmes à Abidjan",
     description:
-      "Des formations certifiantes en Côte d'Ivoire, réparties entre hébergement, restauration, réception et anglais professionnel. Boostez votre carrière grâce à nos stages garantis.",
+      "Nos formations en hôtellerie et restauration à Abidjan, Côte d'Ivoire : cuisine, service, réception, hébergement, management. Demandez le programme.",
     keywords: "formation certifiante hôtellerie, pôle de formation, cours hôtellerie Côte d'Ivoire, stage garanti",
   },
   "/metiers": {
@@ -38,15 +38,15 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
       "management hôtelier Côte d'Ivoire, postes de direction restauration, agent de maîtrise hôtellerie, hôtels partenaires Abidjan",
   },
   "/metiers/management": {
-    title: "Formation Management Hôtelier | Voomnet Formation Abidjan",
+    title: "École de Formation Management et Direction à Abidjan",
     description:
-      "Accédez aux postes de direction en hôtellerie et restauration. Formation management, leadership et gestion d'établissement à Abidjan.",
+      "Accédez aux postes de management et de direction en hôtellerie-restauration à Abidjan, Côte d'Ivoire. Parcours en leadership et gestion d'exploitation.",
     keywords: "management hôtelier Côte d'Ivoire, formation direction hôtel, leadership restauration Abidjan",
   },
   "/metiers/agents-maitrise": {
-    title: "Formation Agent de Maîtrise Hôtellerie | Voomnet Formation",
+    title: "École de Formation Agent de Maîtrise Hôtelier à Abidjan",
     description:
-      "Devenez agent de maîtrise ou technicien hôtelier qualifié. Formation encadrement d'équipe et expertise technique à Abidjan, Côte d'Ivoire.",
+      "Devenez agent de maîtrise ou technicien en hôtellerie-restauration à Abidjan, Côte d'Ivoire. Formation pratique : encadrement, techniques métier, stage.",
     keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
   "/metiers/langues-communication": {
@@ -56,9 +56,9 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords: "formation anglais Abidjan, anglais débutant Côte d'Ivoire, anglais tourisme hôtellerie, anglais professionnel",
   },
   "/tarifs": {
-    title: "Coût des Formations en Hôtellerie & Restauration à Abidjan",
+    title: "École de Formation Hôtelière à Abidjan : Coût et Tarifs",
     description:
-      "Consultez nos tarifs de formation en hôtellerie et restauration à Abidjan. Frais accessibles en FCFA, financement possible et stage garanti.",
+      "Découvrez le coût de la formation hôtelière à Abidjan, Côte d'Ivoire : tarifs par métier, frais d'inscription et modalités de paiement. Inscrivez-vous.",
     keywords:
       "tarifs formation hôtellerie Abidjan, prix formation restauration Côte d'Ivoire, frais de scolarité hôtellerie, financement formation",
   },
@@ -125,7 +125,7 @@ function metaFor(pathname: string) {
   return {
     title: "VOOMNET FORMATION — Institut d'Excellence Hôtellerie & Restauration",
     description:
-      "Des formations professionnelles en hôtellerie, restauration, réception et anglais du tourisme avec double certification internationale.",
+      "École de formation en tourisme et hôtellerie en Côte d'Ivoire : formation hôtellerie restauration, cuisine, réceptionniste, barman et anglais à Abidjan. Double certification.",
     keywords: DEFAULT_KEYWORDS,
   };
 }
