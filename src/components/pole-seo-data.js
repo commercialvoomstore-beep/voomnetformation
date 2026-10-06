@@ -11,9 +11,8 @@ export const POLES_SEO = {
     description:
       "Maîtrisez l'art de l'étage : propreté irréprochable, confort des résidents, gestion des stocks et supervision d'équipe selon les standards hôteliers internationaux.",
     roles: ["Directeur d'Hôtel", 'Gouvernant / Gouvernante', 'Valet / Femme de chambre'],
-    seoTitle: "Formation Gouvernante & Métiers de l'Étage | Voomnet Formation",
-    seoDescription:
-      "École hôtelière à Abidjan : formation gouvernante hôtel, gestion hôtelière, directeur d'hôtel, valet et femme de chambre. Formation qualifiante en hôtellerie en Côte d'Ivoire.",
+    seoTitle: "École de Formation Métiers de l'Hébergement à Abidjan",
+    seoDescription: "Formez-vous aux métiers de l'hébergement hôtelier à Abidjan, Côte d'Ivoire : femme de chambre, valet, gouvernante, étages. Inscrivez-vous.",
     keywords:
       "formation gouvernante générale Abidjan, formation gouvernante hôtel, gestion hôtelière, formation en gestion hôtelière, école hôtelière Abidjan, femme de chambre Côte d'Ivoire, métiers de l'étage",
   },
@@ -33,9 +32,8 @@ export const POLES_SEO = {
     description:
       "Devenez l'ambassadeur de l'établissement : accueil, réservation, facturation et audit de nuit.",
     roles: ['Réceptionniste', 'Audit de Nuit'],
-    seoTitle: "Formation Réceptionniste & Audit de Nuit | Voomnet Formation",
-    seoDescription:
-      "Formation réceptionniste hôtel à Abidjan : accueil, réservation, facturation et audit de nuit. Formation hôtellerie réceptionniste qualifiante en Côte d'Ivoire.",
+    seoTitle: "École de Formation Réservation et Front Office à Abidjan",
+    seoDescription: "Maîtrisez la réservation et le front office hôtelier à Abidjan, Côte d'Ivoire : logiciels de réservation, plannings, vente. Découvrez le programme.",
     keywords:
       "formation réceptionniste, formation réceptionniste hôtel, réceptionniste hôtel formation, formation pour réceptionniste hôtel, formation hôtellerie réceptionniste, audit de nuit Abidjan, réservation hôtelière",
   },
