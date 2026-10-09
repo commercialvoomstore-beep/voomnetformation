@@ -3,9 +3,12 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
+import { Check, ChevronDown } from "lucide-react";
 import {
   DICTIONARIES,
   LANGUAGES,
@@ -217,14 +220,45 @@ export function Translated({ children }: { children: ReactNode }) {
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0]!;
+
+  const toggle = () => {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    const rect = buttonRef.current?.getBoundingClientRect();
+    if (rect) {
+      const width = Math.min(260, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+      setPos({ top: rect.bottom + 8, left, width });
+    }
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("resize", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <div className={`relative ${className}`} data-no-translate>
       <button
+        ref={buttonRef}
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 min-[380px]:gap-1.5 xl:gap-2 px-1.5 min-[380px]:px-2 xl:px-3 py-1.5 min-[380px]:py-2 rounded-lg min-[380px]:rounded-xl border border-gray-200 bg-white text-[10px] min-[380px]:text-xs sm:text-sm font-bold text-[#032b5f] hover:border-[#7C3AED] transition-colors"
+        onClick={toggle}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className="flex h-10 items-center gap-1.5 px-2 xl:px-3 rounded-xl border border-[#032b5f]/20 bg-white text-xs sm:text-sm font-bold text-[#032b5f] shadow-sm hover:border-[#C9A44C] transition-colors"
         aria-label={`Langue : ${current.code.toUpperCase()} ${current.label}`}
       >
         <img
@@ -232,43 +266,55 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           srcSet={`https://flagcdn.com/w80/${current.cc}.png 2x`}
           alt=""
           aria-hidden="true"
-          loading="lazy"
-          className="h-3 w-4 min-[380px]:h-3.5 min-[380px]:w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
+          className="h-4 w-6 shrink-0 rounded-[2px] object-cover shadow-sm"
         />
-        <span className="hidden min-[380px]:inline lg:hidden xl:inline uppercase">{current.code}</span>
+        <span className="uppercase">{current.code}</span>
         <span className="hidden xl:inline">{current.label}</span>
+        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-[#032b5f]/60 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-2 w-48 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50">
-            {LANGUAGES.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                onClick={() => {
-                  setLang(l.code);
-                  setOpen(false);
-                }}
-                className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 hover:bg-slate-50 ${
-                  l.code === lang ? "text-[#7C3AED] font-bold" : "text-gray-700"
-                }`}
-              >
-                <img
-                  src={`https://flagcdn.com/w40/${l.cc}.png`}
-                  srcSet={`https://flagcdn.com/w80/${l.cc}.png 2x`}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-sm"
-                />
-                <span className="uppercase">{l.code}</span>
-                <span>{l.label}</span>
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+      {open && pos && typeof document !== "undefined" &&
+        createPortal(
+          <div data-no-translate>
+            <div className="fixed inset-0 z-[90] bg-black/20" onClick={() => setOpen(false)} />
+            <div
+              role="listbox"
+              aria-label="Langue"
+              style={{ top: pos.top, left: pos.left, width: pos.width }}
+              className="fixed z-[100] max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#032b5f]/10 bg-white py-2 shadow-2xl"
+            >
+              {LANGUAGES.map((l) => {
+                const active = l.code === lang;
+                return (
+                  <button
+                    key={l.code}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => {
+                      setLang(l.code);
+                      setOpen(false);
+                    }}
+                    className={`flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-left text-sm sm:text-base hover:bg-slate-50 ${
+                      active ? "bg-[#C9A44C]/10 font-bold text-[#032b5f]" : "text-gray-700"
+                    }`}
+                  >
+                    <img
+                      src={`https://flagcdn.com/w40/${l.cc}.png`}
+                      srcSet={`https://flagcdn.com/w80/${l.cc}.png 2x`}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-6 shrink-0 rounded-[2px] object-cover shadow-sm"
+                    />
+                    <span className="flex-1">{l.label}</span>
+                    <span className="text-xs uppercase text-gray-400">{l.code}</span>
+                    {active && <Check className="h-4 w-4 shrink-0 text-[#C9A44C]" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

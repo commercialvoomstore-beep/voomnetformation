@@ -1189,7 +1189,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       </div>
 
 
-          <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+          <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl transition-all duration-300 ${isMenuOpen ? 'max-h-[calc(100dvh-100px)] overflow-y-auto overscroll-contain py-4' : 'max-h-0 overflow-hidden'}`}>
         <div className="px-4 space-y-2">
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
