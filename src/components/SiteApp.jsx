@@ -1978,12 +1978,12 @@ const PAYMENT_STEPS = [
   { label: '2e versement', value: '50 %', note: 'Du montant restant, à régler avant le début du stage.' },
 ];
 
-const PaymentTerms = ({ compact = false }) => (
-  <section aria-labelledby="modalites-paiement" className="bg-[#032b5f] text-white rounded-2xl shadow-lg overflow-hidden">
+const PaymentTerms = ({ compact = false, headingId = 'modalites-paiement' }) => (
+  <section aria-labelledby={headingId} className="bg-[#032b5f] text-white rounded-2xl shadow-lg overflow-hidden">
     <div className={compact ? 'p-8' : 'p-8 md:p-10'}>
       <div className="flex items-center gap-3 mb-6">
         <CreditCard className="w-6 h-6 text-[#C9A44C]" aria-hidden="true" />
-        <h2 id="modalites-paiement" className="text-xl md:text-2xl font-extrabold uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>
+        <h2 id={headingId} className="text-xl md:text-2xl font-extrabold uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>
           Modalités de paiement
         </h2>
       </div>
@@ -2219,7 +2219,7 @@ const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
         </div>
       </div>
 
-      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du pôle.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
+      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du p��le.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
     </div>
   );
 };
@@ -2921,7 +2921,9 @@ const Contact = ({ setCurrentPage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1 space-y-8">
-            <PaymentTerms compact />
+            <div className="hidden lg:block">
+              <PaymentTerms compact />
+            </div>
             <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
               <h3 className="text-xl font-extrabold text-[#032b5f] mb-6 uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>Nos Coordonnées</h3>
               <div className="space-y-6">
@@ -3098,6 +3100,10 @@ const Contact = ({ setCurrentPage }) => {
                 </button>
 
               </form>
+            </div>
+
+            <div className="mt-8 lg:hidden">
+              <PaymentTerms compact headingId="modalites-paiement-mobile" />
             </div>
           </div>
         </div>
