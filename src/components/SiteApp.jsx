@@ -29,6 +29,7 @@ import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
+import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -2883,19 +2884,14 @@ const Contact = ({ setCurrentPage }) => {
     setFeedback(null);
     const { error } = await supabase.from('candidatures').insert(payload);
 
-    // Also forward the candidature to contact@voomnetformation.ci via Formspree
-    // so the team receives it directly by email, in addition to the database record.
-    try {
-      await fetch('https://formspree.io/f/contact@voomnetformation.ci', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Nouvelle candidature — ${payload.nom} ${payload.prenoms}`,
-          ...payload,
-        }),
-      });
-    } catch (formspreeError) {
-      console.log('[v0] Formspree notification failed:', formspreeError);
+    if (!error) {
+      // Notify contact@voomnetformation.ci through the Microsoft 365 mailbox.
+      // The record is already saved, so a mail failure must not fail the submission.
+      try {
+        await sendCandidatureEmail({ data: payload });
+      } catch (mailError) {
+        console.error('Candidature notification failed:', mailError);
+      }
     }
 
     setSubmitting(false);
