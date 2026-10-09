@@ -29,6 +29,7 @@ import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
+import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -1002,7 +1003,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
 
   const navLinkClass = (active) =>
 
-    `relative h-full flex items-center whitespace-nowrap uppercase text-[9px] xl:text-[10px] 2xl:text-[12px] tracking-[0.01em] xl:tracking-[0.05em] 2xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
+    `relative h-full flex items-center whitespace-nowrap uppercase text-[11px] 2xl:text-[12px] tracking-[0.04em] 2xl:tracking-[0.08em] font-medium transition-colors duration-200 after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#C9A44C] after:origin-left after:transition-transform after:duration-300 ${
       active
         ? 'text-[#032b5f] after:scale-x-100'
         : 'text-[#032b5f]/70 hover:text-[#032b5f] after:scale-x-0 hover:after:scale-x-100'
@@ -1048,7 +1049,7 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center h-full min-w-0 flex-1">
+            <div className="hidden xl:flex items-center h-full min-w-0 flex-1">
               <div className="flex items-center justify-center gap-1 xl:gap-2 2xl:gap-4 h-full min-w-0 flex-1 overflow-visible">
               <button
                 onClick={() => setCurrentPage('home')}
@@ -1154,31 +1155,32 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               </button>
              </div>
 
-                <div className="flex items-center h-full ml-0.5 xl:ml-2 gap-0.5 xl:gap-1.5 pl-1 xl:pl-3 border-l border-[#032b5f]/10 shrink-0">
+                <div className="flex items-center h-full ml-2 gap-2 pl-3 border-l border-[#032b5f]/10 shrink-0">
                  <LanguageSwitcher />
                  <button
                    onClick={() => setCurrentPage('contact')}
-                    className="bg-[#032b5f] text-white px-2 xl:px-4 2xl:px-5 py-2.5 xl:py-3 font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[9px] xl:text-[10px] 2xl:text-xs tracking-[0.02em] xl:tracking-[0.08em] whitespace-nowrap"
+                    className="bg-[#032b5f] text-white px-4 2xl:px-5 py-3 rounded-lg font-semibold hover:bg-[#C9A44C] hover:text-[#032b5f] hover:shadow-lg transition-all duration-300 uppercase text-[11px] 2xl:text-xs tracking-[0.08em] whitespace-nowrap"
                  >
                    S'inscrire
                  </button>
                </div>
             </div>
 
-            <div className="lg:hidden flex items-center gap-0.5 min-[380px]:gap-1 sm:gap-2 shrink-0">
+            <div className="xl:hidden flex items-center gap-1 min-[380px]:gap-1.5 sm:gap-3 shrink-0">
               <LanguageSwitcher />
               <button
                 onClick={() => setCurrentPage('contact')}
-                className="flex items-center justify-center gap-1 bg-[#032b5f] text-white px-1.5 min-[380px]:px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg font-medium hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[8px] sm:text-[10px] tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap shrink-0"
+                className="flex h-10 items-center justify-center gap-1.5 bg-[#032b5f] text-white px-2.5 sm:px-4 rounded-lg font-semibold hover:bg-[#C9A44C] hover:text-[#032b5f] transition-all duration-300 uppercase text-[10px] sm:text-xs tracking-[0.05em] whitespace-nowrap shrink-0"
                 aria-label="S'inscrire"
               >
-                <UserPlus className="w-3.5 h-3.5 min-[380px]:hidden" />
-                <span className="hidden min-[380px]:inline">S'inscrire</span>
+                <UserPlus className="w-4 h-4 sm:hidden" />
+                <span className="hidden sm:inline">S'inscrire</span>
               </button>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-[#032b5f] hover:text-[#C9A44C] p-1 sm:p-2 rounded-xl shrink-0"
-                aria-label="Menu"
+                className="flex h-10 w-10 items-center justify-center text-[#032b5f] hover:text-[#C9A44C] rounded-lg border border-[#032b5f]/15 shrink-0"
+                aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+                aria-expanded={isMenuOpen}
               >
                 {isMenuOpen ? <X className="h-5 w-5 min-[380px]:h-6 min-[380px]:w-6 sm:h-7 sm:w-7" /> : <Menu className="h-5 w-5 min-[380px]:h-6 min-[380px]:w-6 sm:h-7 sm:w-7" />}
               </button>
@@ -1188,8 +1190,8 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
       </div>
 
 
-          <div className={`lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
-        <div className="px-4 space-y-2">
+          <div className={`xl:hidden bg-white border-t border-gray-100 shadow-2xl transition-all duration-300 ${isMenuOpen ? 'max-h-[calc(100dvh-100px)] overflow-y-auto overscroll-contain py-4' : 'max-h-0 overflow-hidden'}`}>
+        <div className="px-4 space-y-2 max-w-2xl mx-auto">
           <a href="tel:+2250501690202" className="flex items-center justify-center w-full bg-[#C9A44C]/10 text-[#032b5f] px-4 py-3 rounded-xl text-base font-bold mb-2 border border-[#C9A44C]/25">
             <Phone className="w-5 h-5 mr-2 text-[#C9A44C]" />
             +225 05 01 69 02 02
@@ -1977,12 +1979,12 @@ const PAYMENT_STEPS = [
   { label: '2e versement', value: '50 %', note: 'Du montant restant, à régler avant le début du stage.' },
 ];
 
-const PaymentTerms = ({ compact = false }) => (
-  <section aria-labelledby="modalites-paiement" className="bg-[#032b5f] text-white rounded-2xl shadow-lg overflow-hidden">
+const PaymentTerms = ({ compact = false, headingId = 'modalites-paiement' }) => (
+  <section aria-labelledby={headingId} className="bg-[#032b5f] text-white rounded-2xl shadow-lg overflow-hidden">
     <div className={compact ? 'p-8' : 'p-8 md:p-10'}>
       <div className="flex items-center gap-3 mb-6">
         <CreditCard className="w-6 h-6 text-[#C9A44C]" aria-hidden="true" />
-        <h2 id="modalites-paiement" className="text-xl md:text-2xl font-extrabold uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>
+        <h2 id={headingId} className="text-xl md:text-2xl font-extrabold uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>
           Modalités de paiement
         </h2>
       </div>
@@ -2218,7 +2220,7 @@ const AnglaisParcoursPage = ({ pole, setCurrentPage }) => {
         </div>
       </div>
 
-      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du pôle.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
+      <RelatedLinks title="Poursuivre votre parcours" setCurrentPage={setCurrentPage} links={[{ page: pole.page || `pole-${pole.id}`, label: `Toutes les formations du ${pole.title}`, desc: 'Retour à la présentation du p��le.' }, { page: 'tarifs', label: 'Coût de la formation', desc: 'Consultez tous les tarifs.' }, { page: 'contact', label: 'Contact & Inscription', desc: 'Choisissez votre niveau dans le formulaire.' }]} />
     </div>
   );
 };
@@ -2883,19 +2885,14 @@ const Contact = ({ setCurrentPage }) => {
     setFeedback(null);
     const { error } = await supabase.from('candidatures').insert(payload);
 
-    // Also forward the candidature to contact@voomnetformation.ci via Formspree
-    // so the team receives it directly by email, in addition to the database record.
-    try {
-      await fetch('https://formspree.io/f/contact@voomnetformation.ci', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Nouvelle candidature — ${payload.nom} ${payload.prenoms}`,
-          ...payload,
-        }),
-      });
-    } catch (formspreeError) {
-      console.log('[v0] Formspree notification failed:', formspreeError);
+    if (!error) {
+      // Notify contact@voomnetformation.ci through the Microsoft 365 mailbox.
+      // The record is already saved, so a mail failure must not fail the submission.
+      try {
+        await sendCandidatureEmail({ data: payload });
+      } catch (mailError) {
+        console.error('Candidature notification failed:', mailError);
+      }
     }
 
     setSubmitting(false);
@@ -2925,7 +2922,9 @@ const Contact = ({ setCurrentPage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1 space-y-8">
-            <PaymentTerms compact />
+            <div className="hidden lg:block">
+              <PaymentTerms compact />
+            </div>
             <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
               <h3 className="text-xl font-extrabold text-[#032b5f] mb-6 uppercase tracking-wide" style={{ fontFamily: "'Butler', serif" }}>Nos Coordonnées</h3>
               <div className="space-y-6">
@@ -3102,6 +3101,10 @@ const Contact = ({ setCurrentPage }) => {
                 </button>
 
               </form>
+            </div>
+
+            <div className="mt-8 lg:hidden">
+              <PaymentTerms compact headingId="modalites-paiement-mobile" />
             </div>
           </div>
         </div>
