@@ -258,19 +258,20 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         onClick={toggle}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex h-10 items-center gap-1.5 px-2 xl:px-3 rounded-xl border border-[#032b5f]/20 bg-white text-xs sm:text-sm font-bold text-[#032b5f] shadow-sm hover:border-[#C9A44C] transition-colors"
+        className={`flex h-10 items-center gap-1.5 px-2 sm:px-3 rounded-lg border-2 bg-white text-xs sm:text-sm font-bold text-[#032b5f] shadow-sm hover:border-[#C9A44C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A44C] transition-colors ${open ? "border-[#C9A44C]" : "border-[#032b5f]/25"}`}
         aria-label={`Langue : ${current.code.toUpperCase()} ${current.label}`}
+        title="Choisir la langue"
       >
         <img
           src={`https://flagcdn.com/w40/${current.cc}.png`}
           srcSet={`https://flagcdn.com/w80/${current.cc}.png 2x`}
           alt=""
           aria-hidden="true"
-          className="h-4 w-6 shrink-0 rounded-[2px] object-cover shadow-sm"
+          className="h-4 w-6 shrink-0 rounded-[2px] object-cover ring-1 ring-black/10"
         />
         <span className="uppercase">{current.code}</span>
-        <span className="hidden xl:inline">{current.label}</span>
-        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-[#032b5f]/60 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <span className="hidden sm:inline font-medium text-[#032b5f]/80">{current.label}</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-[#032b5f] transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && pos && typeof document !== "undefined" &&
         createPortal(
