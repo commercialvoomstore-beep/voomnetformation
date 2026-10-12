@@ -3230,7 +3230,7 @@ const Footer = ({ setCurrentPage }) => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a href="https://youtube.com/@voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="YouTube">
-                <Tiktok className="w-4 h-4" />
+                <Youtube className="w-4 h-4" />
               </a>
             </div>
             <div className="space-y-3">
