@@ -3220,7 +3220,7 @@ const Footer = ({ setCurrentPage }) => {
               Institut d'excellence dédié aux métiers de l'hôtellerie, de la restauration et du tourisme. Nous formons les professionnels de demain à travers une pédagogie exigeante, des certifications reconnues et un accompagnement vers l'emploi.
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
-              <a href="https://www.facebook.com/VoomnetFormation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="Facebook">
+              <a href="https://www.facebook.com/VoomnetFormationAbidjan" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
               <a href="https://instagram.com/voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="Instagram">
@@ -3230,7 +3230,7 @@ const Footer = ({ setCurrentPage }) => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a href="https://youtube.com/@voomnetformation" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-slate-800/60 border border-slate-700/60 text-gray-400 hover:bg-[#7C3AED] hover:text-white hover:border-[#7C3AED] transition-all" aria-label="YouTube">
-                <Youtube className="w-4 h-4" />
+                <Tiktok className="w-4 h-4" />
               </a>
             </div>
             <div className="space-y-3">
