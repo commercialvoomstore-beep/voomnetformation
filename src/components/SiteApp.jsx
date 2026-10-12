@@ -3283,7 +3283,7 @@ const Footer = ({ setCurrentPage }) => {
               <div className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-[#7C3AED] mt-1 shrink-0" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Lundi �� Vendredi</p>
+                  <p className="text-sm font-semibold text-white">Lundi au Vendredi</p>
                   <p className="text-sm text-gray-400">08h00 — 17h00</p>
                 </div>
               </div>
