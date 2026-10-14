@@ -82,7 +82,7 @@ export const sendCandidatureEmail = createServerFn({ method: "POST" })
       const { text, html } = buildMessage(data);
       await transporter.sendMail({
         from: `"VOOMNET Formation" <${user}>`,
-        to: user,
+        to: "contact@voomnetformation.ci",
         replyTo: { name: `${data.prenoms} ${data.nom}`.replace(/["\r\n]/g, " "), address: data.email },
         subject: `Nouvelle candidature - ${data.nom} ${data.prenoms} (${data.specialisation})`.replace(/[\r\n]/g, " "),
         text,
