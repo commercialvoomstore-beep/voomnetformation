@@ -18,20 +18,60 @@ const FIELD_LABELS: Record<string, string> = {
 
 type Candidature = Record<string, string | null | undefined>;
 
+const capitalizeWords = (value: string) =>
+  value
+    .toLocaleLowerCase("fr-FR")
+    .replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, letter: string) => sep + letter.toLocaleUpperCase("fr-FR"));
+
+const SEXE_LABELS: Record<string, string> = { M: "Masculin", F: "Féminin" };
+
+function formatValue(key: string, raw: string): string {
+  const value = raw.trim();
+  switch (key) {
+    case "nom":
+      return value.toLocaleUpperCase("fr-FR");
+    case "prenoms":
+    case "lieu_naissance":
+    case "nationalite":
+    case "ville":
+    case "specialisation":
+      return capitalizeWords(value);
+    case "sexe":
+      return SEXE_LABELS[value.toUpperCase()] ?? value;
+    case "date_naissance": {
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime())
+        ? value
+        : date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    }
+    case "email":
+      return value.toLowerCase();
+    default:
+      return value;
+  }
+}
+
 // Web3Forms free plan only accepts browser submissions, so this runs client-side.
 // The access key is public by design: it can only send to the key owner's mailbox.
 export async function sendCandidatureNotification(data: Candidature) {
   const accessKey = import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"];
   if (!accessKey) throw new Error("VITE_WEB3FORMS_ACCESS_KEY is not configured");
 
+  const formatted: Record<string, string> = {};
+  for (const key of Object.keys(FIELD_LABELS)) {
+    const raw = data[key];
+    if (raw && String(raw).trim()) formatted[key] = formatValue(key, String(raw));
+  }
+
+  const fullName = [formatted["prenoms"], formatted["nom"]].filter(Boolean).join(" ");
   const body: Record<string, string> = {
     access_key: accessKey,
-    subject: `Nouvelle candidature - ${data["nom"]} ${data["prenoms"]} (${data["specialisation"]})`,
-    from_name: "Site VOOMNET Formation",
-    replyto: String(data["email"] ?? ""),
+    subject: `Nouvelle candidature · ${fullName} — ${formatted["specialisation"] ?? "Formation"}`,
+    from_name: "VOOMNET Formation · Candidatures",
+    replyto: formatted["email"] ?? "",
   };
   for (const [key, label] of Object.entries(FIELD_LABELS)) {
-    if (data[key]) body[label] = String(data[key]);
+    if (formatted[key]) body[label] = formatted[key];
   }
 
   const response = await fetch(WEB3FORMS_ENDPOINT, {
