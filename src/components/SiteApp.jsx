@@ -29,7 +29,7 @@ import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import React, { useEffect, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
-import { sendCandidatureEmail } from '@/lib/mail.functions';
+import { sendCandidatureNotification } from '@/lib/web3forms';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -2886,10 +2886,11 @@ const Contact = ({ setCurrentPage }) => {
     const { error } = await supabase.from('candidatures').insert(payload);
 
     if (!error) {
-      // Notify contact@voomnetformation.ci through the Microsoft 365 mailbox.
-      // The record is already saved, so a mail failure must not fail the submission.
+      // Same approach as voomnettechnology.ci: Web3Forms delivers to the mailbox
+      // that owns the access key (contact@voomnetformation.ci). The record is
+      // already saved, so a mail failure must not fail the submission.
       try {
-        await sendCandidatureEmail({ data: payload });
+        await sendCandidatureNotification(payload);
       } catch (mailError) {
         console.error('Candidature notification failed:', mailError);
       }
