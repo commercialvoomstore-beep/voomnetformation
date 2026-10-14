@@ -23,14 +23,70 @@ const candidatureSchema = z.object({
   specialisation: z.string().trim().min(1).max(200),
 });
 
+type Built = ReturnType<typeof buildCandidatureEmail>;
+
 /**
- * Sends the designed candidature email from contact@voomnetformation.ci via
- * Microsoft 365. Never throws: the caller falls back to Web3Forms when
- * `sent` is false (e.g. while SMTP AUTH is still disabled on the mailbox).
+ * Microsoft Graph with an Entra app (client credentials) is unaffected by MFA,
+ * Security defaults and the SMTP AUTH Basic-auth retirement, unlike SMTP.
+ */
+async function sendViaGraph({ html, formatted }: Built): Promise<boolean> {
+  const clientId = process.env["M365_CLIENT_ID"];
+  const clientSecret = process.env["M365_CLIENT_SECRET"];
+  const tenant = process.env["M365_TENANT_ID"] || "voomnetformation.ci";
+  if (!clientId || !clientSecret) return false;
+
+  const tokenRes = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      scope: "https://graph.microsoft.com/.default",
+      grant_type: "client_credentials",
+    }),
+  });
+  if (!tokenRes.ok) {
+    console.error("[mail] Graph token failed:", tokenRes.status, await tokenRes.text());
+    return false;
+  }
+  const { access_token } = (await tokenRes.json()) as { access_token: string };
+
+  const replyEmail = formatted["email"];
+  const sendRes = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(CONTACT_MAILBOX)}/sendMail`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: {
+        subject: candidatureSubject(formatted),
+        body: { contentType: "HTML", content: html },
+        toRecipients: [{ emailAddress: { address: CONTACT_MAILBOX } }],
+        replyTo: replyEmail ? [{ emailAddress: { address: replyEmail, name: formatted["prenoms"] ?? "" } }] : [],
+      },
+      saveToSentItems: false,
+    }),
+  });
+  if (sendRes.status !== 202) {
+    console.error("[mail] Graph sendMail failed:", sendRes.status, await sendRes.text());
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Sends the designed candidature email to contact@voomnetformation.ci via
+ * Microsoft Graph, then SMTP. Never throws: the caller falls back to Web3Forms
+ * when `sent` is false.
  */
 export const sendCandidatureEmail = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => candidatureSchema.parse(input))
   .handler(async ({ data }) => {
+    const built = buildCandidatureEmail(data);
+    try {
+      if (await sendViaGraph(built)) return { sent: true as const };
+    } catch (error) {
+      console.error("[mail] Graph send error:", error instanceof Error ? error.message : error);
+    }
+
     const user = process.env["M365_SMTP_USER"];
     const pass = process.env["M365_SMTP_PASSWORD"];
     if (!user || !pass) {
@@ -48,7 +104,7 @@ export const sendCandidatureEmail = createServerFn({ method: "POST" })
         auth: { user, pass },
       });
 
-      const { html, text, formatted } = buildCandidatureEmail(data);
+      const { html, text, formatted } = built;
       await transporter.sendMail({
         from: { name: "VOOMNET Formation · Candidatures", address: user },
         to: CONTACT_MAILBOX,
