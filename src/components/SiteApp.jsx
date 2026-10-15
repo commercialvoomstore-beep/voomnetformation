@@ -26,7 +26,7 @@ import heroSlide2Img from "@/assets/formations/hero-slide-2.jpg";
 import excellenceManagementImg from "@/assets/formations/excellence-management.jpg";
 import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-restaurant.jpg";
 import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { sendCandidatureNotification } from '@/lib/web3forms';
@@ -3042,14 +3042,8 @@ const Contact = ({ setCurrentPage }) => {
                       <label className="block text-sm font-bold text-gray-700 mb-2">Adresse e-mail</label>
                       <input type="email" name="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="Email" />
                     </div>
-                    <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone principal</label>
-                      <input type="tel" name="telephone" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-bold text-gray-700 mb-2">Numéro de téléphone secondaire</label>
-                      <input type="tel" name="telephone_secondaire" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50 focus:bg-white focus:border-[#7C3AED] outline-none" placeholder="+225..." />
-                    </div>
+                    <PhoneInput name="telephone" label="Numéro de téléphone principal" required />
+                    <PhoneInput name="telephone_secondaire" label="Numéro de téléphone secondaire" />
                   </div>
                 </section>
 
@@ -3146,23 +3140,133 @@ const NATIONALITY_MAP = {
 
 const COUNTRIES = [
 
-  { name: "Côte d'Ivoire", flag: "🇨🇮", code: "CI" },
-  { name: "Bénin", flag: "🇧🇯", code: "BJ" },
-  { name: "Burkina Faso", flag: "🇧🇫", code: "BF" },
-  { name: "Cap-Vert", flag: "🇨🇻", code: "CV" },
-  { name: "Gambie", flag: "🇬🇲", code: "GM" },
-  { name: "Ghana", flag: "🇬🇭", code: "GH" },
-  { name: "Guinée", flag: "🇬🇳", code: "GN" },
-  { name: "Guinée-Bissau", flag: "🇬🇼", code: "GW" },
-  { name: "Liberia", flag: "🇱🇷", code: "LR" },
-  { name: "Mali", flag: "🇲🇱", code: "ML" },
-  { name: "Mauritanie", flag: "🇲🇷", code: "MR" },
-  { name: "Niger", flag: "🇳🇪", code: "NE" },
-  { name: "Nigeria", flag: "🇳🇬", code: "NG" },
-  { name: "Sénégal", flag: "🇸🇳", code: "SN" },
-  { name: "Sierra Leone", flag: "🇸🇱", code: "SL" },
-  { name: "Togo", flag: "🇹🇬", code: "TG" },
+  { name: "Côte d'Ivoire", flag: "🇨🇮", code: "CI", dial: "+225" },
+  { name: "Bénin", flag: "🇧🇯", code: "BJ", dial: "+229" },
+  { name: "Burkina Faso", flag: "🇧🇫", code: "BF", dial: "+226" },
+  { name: "Cap-Vert", flag: "🇨🇻", code: "CV", dial: "+238" },
+  { name: "Gambie", flag: "🇬🇲", code: "GM", dial: "+220" },
+  { name: "Ghana", flag: "🇬🇭", code: "GH", dial: "+233" },
+  { name: "Guinée", flag: "🇬🇳", code: "GN", dial: "+224" },
+  { name: "Guinée-Bissau", flag: "🇬🇼", code: "GW", dial: "+245" },
+  { name: "Liberia", flag: "🇱🇷", code: "LR", dial: "+231" },
+  { name: "Mali", flag: "🇲🇱", code: "ML", dial: "+223" },
+  { name: "Mauritanie", flag: "🇲🇷", code: "MR", dial: "+222" },
+  { name: "Niger", flag: "🇳🇪", code: "NE", dial: "+227" },
+  { name: "Nigeria", flag: "🇳🇬", code: "NG", dial: "+234" },
+  { name: "Sénégal", flag: "🇸🇳", code: "SN", dial: "+221" },
+  { name: "Sierra Leone", flag: "🇸🇱", code: "SL", dial: "+232" },
+  { name: "Togo", flag: "🇹🇬", code: "TG", dial: "+228" },
 ];
+
+const FlagImg = ({ code, name }) => (
+  <img
+    src={`https://flagcdn.com/w40/${code.toLowerCase()}.png`}
+    srcSet={`https://flagcdn.com/w80/${code.toLowerCase()}.png 2x`}
+    alt=""
+    aria-hidden="true"
+    width={22}
+    height={16}
+    loading="lazy"
+    className="w-[22px] h-4 rounded-sm object-cover shadow-sm shrink-0"
+    title={name}
+  />
+);
+
+// The visible input holds only the local number; a hidden input submits "+225 0102030405" under `name`.
+const PhoneInput = ({ name, label, required = false }) => {
+  const [country, setCountry] = useState(COUNTRIES[0]);
+  const [number, setNumber] = useState('');
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+  const inputId = `${name}-input`;
+  const listId = `${name}-countries`;
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const cleaned = number.replace(/[^\d\s]/g, '').trim();
+  const fullValue = cleaned ? `${country.dial} ${cleaned}` : '';
+
+  return (
+    <div>
+      <label htmlFor={inputId} className="block text-sm font-bold text-gray-700 mb-2">{label}</label>
+      <div ref={wrapperRef} className="relative">
+        <div className="flex items-stretch rounded-xl border border-gray-200 bg-slate-50 focus-within:bg-white focus-within:border-[#7C3AED] transition-colors">
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={listId}
+            aria-label={`Indicatif : ${country.name} ${country.dial}`}
+            className="flex items-center gap-2 pl-3 pr-2 border-r border-gray-200 rounded-l-xl hover:bg-slate-100 outline-none focus-visible:bg-slate-100"
+          >
+            <FlagImg code={country.code} name={country.name} />
+            <span className="text-sm font-semibold text-[#032b5f] tabular-nums">{country.dial}</span>
+            <svg className={`w-3.5 h-3.5 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+            </svg>
+          </button>
+          <input
+            id={inputId}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            required={required}
+            value={number}
+            onChange={(e) => setNumber(e.target.value.replace(/[^\d\s]/g, '').slice(0, 20))}
+            className="flex-1 min-w-0 px-4 py-3 bg-transparent outline-none rounded-r-xl"
+            placeholder="01 02 03 04 05"
+          />
+        </div>
+        <input type="hidden" name={name} value={fullValue} />
+
+        {open && (
+          <ul
+            id={listId}
+            role="listbox"
+            aria-label="Choisir l'indicatif du pays"
+            className="absolute z-30 left-0 mt-2 w-72 max-h-72 overflow-y-auto rounded-xl border border-gray-200 bg-white py-1 shadow-xl"
+          >
+            {COUNTRIES.map((c) => {
+              const selected = c.code === country.code;
+              return (
+                <li key={c.code} role="option" aria-selected={selected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCountry(c);
+                      setOpen(false);
+                      document.getElementById(inputId)?.focus();
+                    }}
+                    className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-violet-50 focus-visible:bg-violet-50 outline-none ${selected ? 'bg-violet-50 font-semibold text-[#7C3AED]' : 'text-gray-700'}`}
+                  >
+                    <FlagImg code={c.code} name={c.name} />
+                    <span className="flex-1">{c.name}</span>
+                    <span className="text-gray-500 tabular-nums">{c.dial}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const Footer = ({ setCurrentPage }) => {
   const quickLink = (label, page) => (
