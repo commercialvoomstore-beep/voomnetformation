@@ -2,27 +2,12 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-
-type Candidature = {
-  id: string;
-  nom: string;
-  prenoms: string;
-  date_naissance: string | null;
-  lieu_naissance: string | null;
-  nationalite: string | null;
-  niveau_etude: string | null;
-  sexe: string | null;
-  adresse: string | null;
-  ville: string | null;
-  email: string;
-  telephone: string;
-  telephone_secondaire: string | null;
-  specialisation: string;
-  statut: string;
-  created_at: string;
-};
-
-const STATUTS = ["nouveau", "contacté", "inscrit", "refusé"] as const;
+import {
+  STATUTS,
+  listCandidatures,
+  updateCandidatureStatut,
+  type Candidature,
+} from "@/lib/candidatures.functions";
 
 const SPECIALISATION_LABELS: Record<string, string> = {
   hebergement: "Hébergement",
@@ -53,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminDashboard,
   errorComponent: ({ error }) => (
     <div className="min-h-screen flex items-center justify-center p-8 text-center">
-      <p className="text-sm text-gray-600">{error.message}</p>
+      <p className="text-sm text-gray-600">{(error as Error).message}</p>
     </div>
   ),
 });
@@ -75,14 +60,8 @@ function AdminDashboard() {
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["candidatures"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("candidatures")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as Candidature[];
-    },
+    queryFn: () => listCandidatures(),
+    retry: false,
   });
 
   const rows = data ?? [];
@@ -117,8 +96,12 @@ function AdminDashboard() {
   });
 
   const updateStatut = async (id: string, statut: string) => {
-    const { error } = await supabase.from("candidatures").update({ statut }).eq("id", id);
-    if (!error) queryClient.invalidateQueries({ queryKey: ["candidatures"] });
+    try {
+      await updateCandidatureStatut({ data: { id, statut: statut as (typeof STATUTS)[number] } });
+      queryClient.invalidateQueries({ queryKey: ["candidatures"] });
+    } catch (updateError) {
+      console.error("Status update failed:", updateError);
+    }
   };
 
   const exportCsv = () => {

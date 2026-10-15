@@ -7,7 +7,7 @@ const CONTACT_MAILBOX = "contact@voomnetformation.ci";
 
 const optional = (max: number) => z.string().trim().max(max).nullable().optional();
 
-const candidatureSchema = z.object({
+export const candidatureSchema = z.object({
   nom: z.string().trim().min(1).max(100),
   prenoms: z.string().trim().min(1).max(150),
   email: z.string().trim().email().max(255),
