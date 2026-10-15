@@ -31,6 +31,7 @@ import { useRouter, useRouterState } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
+import { saveCandidature } from '@/lib/candidatures.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -2884,7 +2885,14 @@ const Contact = ({ setCurrentPage }) => {
 
     setSubmitting(true);
     setFeedback(null);
-    const { error } = await supabase.from('candidatures').insert(payload);
+    // Neon is the primary store; Lovable Cloud keeps a copy so either one is enough to accept the submission.
+    const [neonResult, supabaseResult] = await Promise.allSettled([
+      saveCandidature({ data: payload }),
+      supabase.from('candidatures').insert(payload),
+    ]);
+    if (neonResult.status === 'rejected') console.error('Neon save failed:', neonResult.reason);
+    const savedInSupabase = supabaseResult.status === 'fulfilled' && !supabaseResult.value.error;
+    const error = neonResult.status === 'fulfilled' || savedInSupabase ? null : new Error('save failed');
 
     if (!error) {
       // The record is already saved, so a mail failure must not fail the submission.
