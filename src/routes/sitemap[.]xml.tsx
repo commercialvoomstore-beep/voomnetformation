@@ -1,19 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// lastmod is regenerated on every server start so Googlebot always sees a
-// fresh modification date, reinforcing the daily changefreq crawl hint below.
-const LASTMOD = new Date().toISOString().slice(0, 10);
-
+// Pas de <lastmod> : aucune date de modification fiable par page n'existe,
+// et une date régénérée à chaque démarrage induirait Google en erreur.
 const SITE_URL = "https://www.voomnetformation.ci";
 
 const PAGES: Array<[path: string, changefreq: string, priority: string]> = [
-  ["/", "daily", "1.0"],
-  ["/formations", "daily", "0.9"],
+  ["/", "weekly", "1.0"],
+  ["/formations", "weekly", "0.9"],
   ["/formations/hebergement", "weekly", "0.8"],
   ["/formations/restauration", "weekly", "0.8"],
   ["/formations/reception", "weekly", "0.8"],
   ["/formations/langues-communication", "weekly", "0.8"],
-  ["/metiers", "daily", "0.9"],
+  ["/metiers", "weekly", "0.9"],
   ["/metiers/management", "weekly", "0.8"],
   ["/metiers/agents-maitrise", "weekly", "0.8"],
   ["/metiers/langues-communication", "weekly", "0.8"],
@@ -28,20 +26,18 @@ const PAGES: Array<[path: string, changefreq: string, priority: string]> = [
   ["/metier/receptionniste", "weekly", "0.7"],
   ["/metier/audit-nuit", "weekly", "0.7"],
   ["/metier/anglais-tourisme-hotellerie", "weekly", "0.7"],
-  ["/metier/anglais-debutant", "weekly", "0.6"],
-  ["/metier/anglais-intermediaire", "weekly", "0.6"],
   ["/tarifs", "weekly", "0.8"],
   ["/meilleures-ecoles-hotellerie-restauration-cote-ivoire", "weekly", "0.8"],
   ["/a-propos", "weekly", "0.8"],
   ["/faq", "weekly", "0.7"],
-  ["/contact", "daily", "0.9"],
+  ["/contact", "weekly", "0.9"],
 ];
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PAGES.map(
   ([path, changefreq, priority]) =>
-    `  <url><loc>${SITE_URL}${path}</loc><lastmod>${LASTMOD}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`,
+    `  <url><loc>${SITE_URL}${path}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`,
 ).join("\n")}
 </urlset>`;
 
@@ -52,10 +48,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         new Response(SITEMAP, {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
-            // 3-day cache so any CDN/edge cache in front of the site is
-            // forced to refetch the sitemap at least every 3 days, matching
-            // the requested revisit cadence.
-            "Cache-Control": "public, max-age=259200, s-maxage=259200, must-revalidate",
+            // Cache d'une semaine, aligné sur la cadence de visite demandée.
+            "Cache-Control": "public, max-age=604800, s-maxage=604800, must-revalidate",
           },
         }),
     },
