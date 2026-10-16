@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { buildCandidatureEmail } from "./candidature-email";
 import { candidatureSubject } from "./candidature-format";
+import { buildCandidaturePdf, candidaturePdfFilename } from "./candidature-pdf";
 
 const CONTACT_MAILBOX = "contact@voomnetformation.ci";
 
@@ -23,13 +24,23 @@ export const candidatureSchema = z.object({
   specialisation: z.string().trim().min(1).max(200),
 });
 
-type Built = ReturnType<typeof buildCandidatureEmail>;
+type Attachment = { filename: string; content: Uint8Array };
+type Built = ReturnType<typeof buildCandidatureEmail> & { attachment: Attachment | null };
+
+async function buildAttachment(data: z.infer<typeof candidatureSchema>, receivedAt: Date): Promise<Attachment | null> {
+  try {
+    return { filename: candidaturePdfFilename(data), content: await buildCandidaturePdf(data, receivedAt) };
+  } catch (error) {
+    console.error("[mail] PDF generation failed:", error instanceof Error ? error.message : error);
+    return null;
+  }
+}
 
 /**
  * Microsoft Graph with an Entra app (client credentials) is unaffected by MFA,
  * Security defaults and the SMTP AUTH Basic-auth retirement, unlike SMTP.
  */
-async function sendViaGraph({ html, formatted }: Built): Promise<boolean> {
+async function sendViaGraph({ html, formatted, attachment }: Built): Promise<boolean> {
   const clientId = process.env["M365_CLIENT_ID"];
   const clientSecret = process.env["M365_CLIENT_SECRET"];
   const tenant = process.env["M365_TENANT_ID"] || "voomnetformation.ci";
@@ -61,6 +72,16 @@ async function sendViaGraph({ html, formatted }: Built): Promise<boolean> {
         body: { contentType: "HTML", content: html },
         toRecipients: [{ emailAddress: { address: CONTACT_MAILBOX } }],
         replyTo: replyEmail ? [{ emailAddress: { address: replyEmail, name: formatted["prenoms"] ?? "" } }] : [],
+        attachments: attachment
+          ? [
+              {
+                "@odata.type": "#microsoft.graph.fileAttachment",
+                name: attachment.filename,
+                contentType: "application/pdf",
+                contentBytes: Buffer.from(attachment.content).toString("base64"),
+              },
+            ]
+          : [],
       },
       saveToSentItems: false,
     }),
@@ -80,7 +101,8 @@ async function sendViaGraph({ html, formatted }: Built): Promise<boolean> {
 export const sendCandidatureEmail = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => candidatureSchema.parse(input))
   .handler(async ({ data }) => {
-    const built = buildCandidatureEmail(data);
+    const receivedAt = new Date();
+    const built: Built = { ...buildCandidatureEmail(data, receivedAt), attachment: await buildAttachment(data, receivedAt) };
     try {
       if (await sendViaGraph(built)) return { sent: true as const };
     } catch (error) {
@@ -104,7 +126,7 @@ export const sendCandidatureEmail = createServerFn({ method: "POST" })
         auth: { user, pass },
       });
 
-      const { html, text, formatted } = built;
+      const { html, text, formatted, attachment } = built;
       await transporter.sendMail({
         from: { name: "VOOMNET Formation · Candidatures", address: user },
         to: CONTACT_MAILBOX,
@@ -112,6 +134,9 @@ export const sendCandidatureEmail = createServerFn({ method: "POST" })
         subject: candidatureSubject(formatted),
         text,
         html,
+        attachments: attachment
+          ? [{ filename: attachment.filename, content: Buffer.from(attachment.content), contentType: "application/pdf" }]
+          : [],
       });
       return { sent: true as const };
     } catch (error) {
