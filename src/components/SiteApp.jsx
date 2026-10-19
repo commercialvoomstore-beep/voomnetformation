@@ -2078,6 +2078,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
           </span>
         </div>
 
+        {pole.roles.length > 1 && (
         <div className="max-w-3xl bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
           <h2 className="text-[#C9A44C] font-bold uppercase tracking-widest text-xs mb-4">Les métiers de ce pôle</h2>
           <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1">
