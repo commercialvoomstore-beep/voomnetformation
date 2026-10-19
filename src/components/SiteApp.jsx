@@ -2982,8 +2982,8 @@ const Contact = ({ setCurrentPage }) => {
               </h3>
               <ul className="space-y-3 text-sm text-gray-200">
                 <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 2 photos d'identité récentes</li>
+                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie de la pièce d'identité</li>
                 <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 CV</li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-[#C9A44C] mr-2 shrink-0" /> 1 copie du dernier diplôme</li>
               </ul>
             </div>
           </div>
