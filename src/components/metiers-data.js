@@ -13,6 +13,8 @@ import roleAnglaisTourismeImg from '@/assets/formations/role-anglais-tourisme.jp
 
 /** Catalogue unique des formations par métier. */
 
+const byPriceAsc = (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity);
+
 export const MANAGER_METIERS = [
   {
     id: 'directeur-hotel',
@@ -106,7 +108,7 @@ export const MANAGER_METIERS = [
     ],
     price: 499000,
   },
-];
+].sort(byPriceAsc);
 
 export const AGENT_MAITRISE_METIERS = [
   {
@@ -247,7 +249,7 @@ export const AGENT_MAITRISE_METIERS = [
     ],
     price: 499000,
   },
-];
+].sort(byPriceAsc);
 
 export const LANGUES_METIERS = [
   {
@@ -319,9 +321,9 @@ export const LANGUES_METIERS = [
     ],
     price: 299000,
   },
-];
+].sort(byPriceAsc);
 
-export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ...LANGUES_METIERS];
+export const ALL_METIERS = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ...LANGUES_METIERS].sort(byPriceAsc);
 
 export function findMetierById(id) {
   return ALL_METIERS.find((metier) => metier.id === id);
