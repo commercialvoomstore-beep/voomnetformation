@@ -326,7 +326,6 @@ const FORMATIONS = [
         ]
       },
     ]
-  },    ]
   },
   {
     id: 'langues-communication',
