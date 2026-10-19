@@ -83,6 +83,7 @@ const ANGLAIS_PARCOURS = {
   shortDesc: 'Une seule formation progressive : débutant, intermédiaire et professionnel.',
   image: roleAnglaisTourismeImg,
   priceLabel: '199 000 à 299 000 FCFA',
+  minPrice: 199000,
 };
 
 const getMetierPriceLabel = (metier) => metier.priceLabel || formatFcfa(metier.price);
@@ -2006,11 +2007,14 @@ const Tarifs = ({ setCurrentPage }) => {
   // apparaît une seule fois, avec son propre tarif — aucun doublon possible car ALL_METIERS
   // ne contient chaque identifiant de métier qu'une seule fois.
   const catalogueItems = [...MANAGER_METIERS, ...AGENT_MAITRISE_METIERS, ANGLAIS_PARCOURS];
-  const items = catalogueItems.map((m) => ({
-    pole: { id: m.category, title: metierCategoryLabel(m.category) },
-    role: m,
-    price: m.price,
-  }));
+  const items = catalogueItems
+    .map((m) => ({
+      pole: { id: m.category, title: metierCategoryLabel(m.category) },
+      role: m,
+      price: m.price,
+      sortPrice: m.price ?? m.minPrice ?? Infinity,
+    }))
+    .sort((a, b) => a.sortPrice - b.sortPrice);
 
   return (
     <div className="bg-[#FBFAF7]">
