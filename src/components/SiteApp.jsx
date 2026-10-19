@@ -2100,6 +2100,7 @@ const PolePage = ({ pole, setCurrentPage }) => (
             ))}
           </ul>
         </div>
+        )}
       </div>
     </div>
 
