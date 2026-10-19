@@ -7,7 +7,6 @@ import roleValetFemmeChambreImg from '@/assets/formations/role-valet-femme-chamb
 import roleBarMixologyImg from '@/assets/formations/role-bar-mixology.jpg';
 import roleServeurHotesseImg from '@/assets/formations/role-serveur-hotesse.jpg';
 import roleAuditNuitImg from '@/assets/formations/role-audit-nuit.jpg';
-import roleReceptionnisteImg from '@/assets/formations/role-receptionniste.jpg';
 import roleChefCuisineImg from '@/assets/formations/role-chef-cuisine.jpg';
 import roleAnglaisTourismeImg from '@/assets/formations/role-anglais-tourisme.jpg';
 
@@ -182,47 +181,33 @@ export const AGENT_MAITRISE_METIERS = [
   },
   {
     id: 'audit-nuit',
-    title: 'Audit de Nuit',
+    title: "Audit de Nuit / Réceptionniste",
     category: 'agent-maitrise',
-    shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
-    longDesc: 'L’Auditeur de Nuit est le gardien de l’hôtel quand la ville dort : il clôture la journée comptable, veille sur la sécurité des clients et du bâtiment, et assure la continuité du service. Cette formation, rare et très recherchée, vous apprend à contrôler et clôturer les transactions du jour, à établir les rapports de nuit destinés à la direction, à gérer les arrivées et départs nocturnes, à surveiller les accès et à réagir avec sang-froid aux situations d’urgence. Vous maîtriserez les logiciels hôteliers (PMS), les procédures de sécurité et la transmission rigoureuse des informations à l’équipe du matin. Un poste de confiance, aux responsabilités réelles, qui ouvre la voie vers la réception et la comptabilité hôtelière.',
+    shortDesc: "Le premier et le dernier contact du client dans l’établissement. Clôture comptable, sécurité nocturne et traitement des demandes urgentes.",
+    longDesc: "Le Réceptionniste est l’ambassadeur de l’hôtel : premier sourire à l’arrivée, dernière attention au départ, il conditionne l’ensemble de l’expérience client. Cette formation vous rend maître de toutes les facettes du poste : accueil des clientèles nationales et internationales, check-in et check-out, gestion des réservations et des canaux de distribution (OTA, agences, direct), facturation et encaissements, traitement des demandes spéciales et des réclamations. Vous serez formé(e) aux logiciels hôteliers (PMS) les plus répandus, aux techniques de vente de chambres (upselling) et à la coordination avec les étages, la restauration et la conciergerie. Une polyvalence qui fait du réceptionniste le profil le plus recruté de l’hôtellerie. L’Auditeur de Nuit est le gardien de l’hôtel quand la ville dort : il clôture la journée comptable, veille sur la sécurité des clients et du bâtiment, et assure la continuité du service. Cette formation, rare et très recherchée, vous apprend à contrôler et clôturer les transactions du jour, à établir les rapports de nuit destinés à la direction, à gérer les arrivées et départs nocturnes, à surveiller les accès et à réagir avec sang-froid aux situations d’urgence. Vous maîtriserez les logiciels hôteliers (PMS), les procédures de sécurité et la transmission rigoureuse des informations à l’équipe du matin. Un poste de confiance, aux responsabilités réelles, qui ouvre la voie vers la réception et la comptabilité hôtelière.",
     image: roleAuditNuitImg,
     sections: [
-      'Clôture journalière : contrôle et régularisation des transactions',
-      'Établissement des rapports de nuit pour la direction',
-      'Accueil nocturne : arrivées tardives, départs matinaux, demandes urgentes',
-      'Sécurité : surveillance des accès, rondes et gestion des urgences',
-      'Maîtrise des logiciels hôteliers (PMS) et de la facturation',
-      'Transmission des informations et coordination avec les équipes',
+      "Accueil du client : check-in, check-out et relation clientèle internationale",
+      "Gestion des réservations et des canaux de distribution (OTA, agences, direct)",
+      "Maîtrise des logiciels hôteliers (PMS) et de la facturation",
+      "Techniques de vente : upselling et optimisation du remplissage",
+      "Traitement des réclamations et des situations délicates",
+      "Coordination avec les étages, la restauration et la conciergerie",
+      "Clôture journalière : contrôle et régularisation des transactions",
+      "Établissement des rapports de nuit pour la direction",
+      "Accueil nocturne : arrivées tardives, départs matinaux, demandes urgentes",
+      "Sécurité : surveillance des accès, rondes et gestion des urgences",
+      "Transmission des informations et coordination avec les équipes"
     ],
     debouches: [
-      'Auditeur de nuit en hôtel 3 à 5 étoiles',
-      'Réceptionniste de nuit puis réceptionniste de jour',
-      'Évolution vers la comptabilité ou le contrôle de gestion hôtelier',
-      'Postes de confiance dans les grands établissements internationaux',
-    ],
-    price: 299000,
-  },
-  {
-    id: 'receptionniste',
-    title: 'Réceptionniste',
-    category: 'agent-maitrise',
-    shortDesc: 'Le premier et le dernier contact du client dans l’établissement.',
-    longDesc: 'Le Réceptionniste est l’ambassadeur de l’hôtel : premier sourire à l’arrivée, dernière attention au départ, il conditionne l’ensemble de l’expérience client. Cette formation vous rend maître de toutes les facettes du poste : accueil des clientèles nationales et internationales, check-in et check-out, gestion des réservations et des canaux de distribution (OTA, agences, direct), facturation et encaissements, traitement des demandes spéciales et des réclamations. Vous serez formé(e) aux logiciels hôteliers (PMS) les plus répandus, aux techniques de vente de chambres (upselling) et à la coordination avec les étages, la restauration et la conciergerie. Une polyvalence qui fait du réceptionniste le profil le plus recruté de l’hôtellerie.',
-    image: roleReceptionnisteImg,
-    sections: [
-      'Accueil du client : check-in, check-out et relation clientèle internationale',
-      'Gestion des réservations et des canaux de distribution (OTA, agences, direct)',
-      'Maîtrise des logiciels hôteliers (PMS) et de la facturation',
-      'Techniques de vente : upselling et optimisation du remplissage',
-      'Traitement des réclamations et des situations délicates',
-      'Coordination avec les étages, la restauration et la conciergerie',
-    ],
-    debouches: [
-      'Réceptionniste en hôtel 3 à 5 étoiles',
-      'Chef de réception puis directeur des hébergements',
-      'Agent de réservation en hôtel, agence ou centrale de réservation',
-      'Concierge ou guest relations dans les établissements de luxe',
+      "Réceptionniste en hôtel 3 à 5 étoiles",
+      "Auditeur de nuit en hôtel 3 à 5 étoiles",
+      "Réceptionniste de nuit puis réceptionniste de jour",
+      "Chef de réception puis directeur des hébergements",
+      "Agent de réservation en hôtel, agence ou centrale de réservation",
+      "Concierge ou guest relations dans les établissements de luxe",
+      "Évolution vers la comptabilité ou le contrôle de gestion hôtelier",
+      "Postes de confiance dans les grands établissements internationaux"
     ],
     price: 299000,
   },

@@ -31,7 +31,7 @@ export const POLES_SEO = {
     title: 'Pôle Réception / Réservation',
     description:
       "Devenez l'ambassadeur de l'établissement : accueil, réservation, facturation et audit de nuit.",
-    roles: ['Réceptionniste', 'Audit de Nuit'],
+    roles: ["Audit de Nuit / Réceptionniste"],
     seoTitle: "École de Formation Réservation et Front Office à Abidjan",
     seoDescription: "Maîtrisez la réservation et le front office hôtelier à Abidjan, Côte d'Ivoire : logiciels de réservation, plannings, vente. Découvrez le programme.",
     keywords:

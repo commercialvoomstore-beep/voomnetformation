@@ -23,7 +23,6 @@ const PAGES: Array<[path: string, changefreq: string, priority: string]> = [
   ["/metier/serveur-hotesse", "weekly", "0.7"],
   ["/metier/cuisinier", "weekly", "0.7"],
   ["/metier/bar-mixology", "weekly", "0.7"],
-  ["/metier/receptionniste", "weekly", "0.7"],
   ["/metier/audit-nuit", "weekly", "0.7"],
   ["/metier/anglais-tourisme-hotellerie", "weekly", "0.7"],
   ["/tarifs", "weekly", "0.8"],

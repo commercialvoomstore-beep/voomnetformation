@@ -18,7 +18,6 @@ import roleServeurHotesseImg from "@/assets/formations/role-serveur-hotesse.jpg"
 import roleMaitreHotelImg from "@/assets/formations/role-maitre-hotel.jpg";
 import roleCommisCuisineImg from "@/assets/formations/role-commis-cuisine.jpg";
 import roleBarMixologyImg from "@/assets/formations/role-bar-mixology.jpg";
-import roleReceptionnisteImg from "@/assets/formations/role-receptionniste.jpg";
 import roleGouvernanteImg from "@/assets/formations/role-gouvernante.jpg";
 import roleAuditNuitImg from "@/assets/formations/role-audit-nuit.jpg";
 import heroSlide1Img from "@/assets/formations/hero-slide-1.jpg";
@@ -58,6 +57,7 @@ export function pageToPath(page) {
   if (page === 'metier-anglais-debutant' || page === 'metier-anglais-intermediaire') {
     return '/metier/anglais-tourisme-hotellerie';
   }
+  if (page === 'metier-receptionniste') return '/metier/audit-nuit';
   if (page.startsWith('metier-')) return `/metier/${page.slice('metier-'.length)}`;
   return '/';
 }
@@ -67,7 +67,11 @@ export function pathToPage(pathname) {
   const found = Object.keys(PAGE_PATHS).find((key) => PAGE_PATHS[key] === clean);
   if (found) return found;
   if (clean.startsWith('/formations/')) return `pole-${clean.slice('/formations/'.length)}`;
-  if (clean.startsWith('/metier/')) return `metier-${clean.slice('/metier/'.length)}`;
+  if (clean.startsWith('/metier/')) {
+    const slug = clean.slice('/metier/'.length);
+    if (slug === 'receptionniste') return 'metier-audit-nuit';
+    return `metier-${slug}`;
+  }
   return 'home';
 }
 
@@ -166,7 +170,6 @@ const FORMATION_PRICES = {
   'serveur-hotesse': 299000,
   'valet-femme-chambre': 299000,
   'audit-nuit': 299000,
-  receptionniste: 299000,
 };
 
 const FORMATIONS = [
@@ -307,32 +310,23 @@ const FORMATIONS = [
     imagePosition: 'center',
     roles: [
       {
-        id: 'receptionniste',
-        title: 'Réceptionniste',
-        price: FORMATION_PRICES.receptionniste,
-        shortDesc: 'Le premier et le dernier sourire de l\'hôtel, maître de l\'accueil et de l\'administratif.',
-        longDesc: 'Le réceptionniste est le premier contact du client et l\'image de l\'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l\'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l\'hôtellerie de luxe.',
-        image: roleReceptionnisteImg,
-        sections: [
-          "Section 1 — Accueil, check-in/check-out et planning des chambres",
-          "Section 2 — Gestion des réservations et des canaux de distribution",
-          "Section 3 — Supervision de l'équipe et situations délicates"
-        ]
-      },
-      {
         id: 'audit-nuit',
-        title: 'Audit de Nuit',
+        title: "Audit de Nuit / Réceptionniste",
         price: FORMATION_PRICES['audit-nuit'],
-        shortDesc: 'Clôture comptable, sécurité nocturne et traitement des demandes urgentes.',
-        longDesc: 'L\'agent d\'audit de nuit assure la cl��������ture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d\'urgence et transmettre les informations essentielles à l\'équipe du matin avec rigueur et sérénité.',
+        shortDesc: "Le premier et le dernier sourire de l'hôtel, maître de l'accueil et de l'administratif. Clôture comptable, sécurité nocturne et traitement des demandes urgentes.",
+        longDesc: "Le réceptionniste est le premier contact du client et l'image de l'établissement. Cette formation vous permet de maîtriser les logiciels hôteliers (PMS), l'accueil des clients internationaux, le check-in/check-out, la gestion des réservations, la facturation, le traitement des demandes spéciales et la coordination avec les autres services. Vous développerez une polyvalence indispensable pour évoluer dans l'hôtellerie de luxe. L'agent d'audit de nuit assure la clôture journalière des comptes, la sécurité des clients et du bâtiment pendant la nuit, ainsi que le traitement des demandes urgentes. Cette formation vous prépare à gérer les transactions, établir les rapports de nuit, surveiller les accès, réagir aux situations d'urgence et transmettre les informations essentielles à l'équipe du matin avec rigueur et sérénité.",
         image: roleAuditNuitImg,
         sections: [
-          "Section 1 — Clôture journalière et contrôle des transactions",
-          "Section 2 — Sécurité, veille et gestion des situations d'urgence de nuit",
-          "Section 3 — Rapports de nuit et transmission à l'équipe du matin"
+          "Accueil du client : check-in, check-out et relation clientèle internationale",
+          "Gestion des réservations et des canaux de distribution (OTA, agences, direct)",
+          "Maîtrise des logiciels hôteliers (PMS) et de la facturation",
+          "Clôture journalière : contrôle et régularisation des transactions",
+          "Accueil nocturne : arrivées tardives, départs matinaux, demandes urgentes",
+          "Sécurité : surveillance des accès, rondes et gestion des urgences"
         ]
       },
     ]
+  },    ]
   },
   {
     id: 'langues-communication',
@@ -437,24 +431,19 @@ const RESPONSABLE_BAR_ROLE = {
     "Développer les ventes et la fidélisation de la clientèle",
   ],
 };
-const RECEPTIONNISTE_ROLE = {
-  role: "Le réceptionniste est le premier et le dernier contact du client. Il incarne l'image de l'établissement et fluidifie chaque étape du séjour.",
+const AUDIT_NUIT_RECEPTIONNISTE_ROLE = {
+  role: "Le réceptionniste est le premier et le dernier contact du client. Il incarne l'image de l'établissement et fluidifie chaque étape du séjour. L'agent d'audit de nuit garantit la continuité du service et la sécurité de l'établissement durant la nuit, tout en assurant la clôture comptable de la journée.",
   fonctions: [
     "Assurer l'accueil, le check-in et le check-out des clients",
     "Gérer les réservations et les canaux de distribution",
     "Facturer les séjours et traiter les paiements",
     "Répondre aux demandes spéciales et coordonner avec les autres services",
     "Maîtriser les logiciels hôteliers (PMS) et les procédures de sécurité",
-  ],
-};
-const AUDIT_NUIT_ROLE = {
-  role: "L'agent d'audit de nuit garantit la continuité du service et la sécurité de l'établissement durant la nuit, tout en assurant la clôture comptable de la journée.",
-  fonctions: [
     "Clôturer les comptes et transactions de la journée",
     "Assurer l'accueil et la sécurité des clients pendant la nuit",
     "Surveiller les accès et réagir aux situations d'urgence",
     "Établir les rapports de nuit",
-    "Transmettre les informations essentielles à l'équipe du matin",
+    "Transmettre les informations essentielles à l'équipe du matin"
   ],
 };
 const CONCIERGE_ROLE = {
@@ -544,10 +533,10 @@ const ROLE_DETAILS = {
   'bar-mixology': BAR_MIXOLOGY_ROLE,
   'barman-mixologie': BAR_MIXOLOGY_ROLE,
   'responsable-bar-restaurant': RESPONSABLE_BAR_ROLE,
-  receptionniste: RECEPTIONNISTE_ROLE,
-  'receptionniste-metier': RECEPTIONNISTE_ROLE,
-  'audit-nuit': AUDIT_NUIT_ROLE,
-  'night-auditor': AUDIT_NUIT_ROLE,
+  receptionniste: AUDIT_NUIT_RECEPTIONNISTE_ROLE,
+  'receptionniste-metier': AUDIT_NUIT_RECEPTIONNISTE_ROLE,
+  'audit-nuit': AUDIT_NUIT_RECEPTIONNISTE_ROLE,
+  'night-auditor': AUDIT_NUIT_RECEPTIONNISTE_ROLE,
   concierge: CONCIERGE_ROLE,
   'concierge-metier': CONCIERGE_ROLE,
   'chef-de-reception': CHEF_RECEPTION_ROLE,
@@ -709,36 +698,28 @@ const RESPONSABLE_BAR_EXTRA = {
     "Un poste stratégique à la croisée du management et de la créativité",
   ],
 };
-const RECEPTIONNISTE_EXTRA = {
+const AUDIT_NUIT_RECEPTIONNISTE_EXTRA = {
   competences: [
     "Polyvalence pour gérer plusieurs tâches simultanément sans perdre en qualité",
     "Sens de l'écoute et de l'empathie face à des demandes variées",
     "Maîtrise des outils numériques et adaptation rapide aux nouveaux logiciels",
     "Patience et courtoisie même dans les situations tendues",
     "Esprit d'initiative pour résoudre les problèmes sans attendre de consignes",
-  ],
-  publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser.",
-  perspectives: [
-    "Réceptionniste dans des hôtels, resorts et établissements de standing",
-    "Évolution vers Chef de Réception puis Direction Hébergement",
-    "Opportunités dans les chaînes hôtelières internationales",
-    "Un métier polyvalent, porte d'entrée vers de nombreuses carrières hôtelières",
-  ],
-};
-const AUDIT_NUIT_EXTRA = {
-  competences: [
     "Sens de l'organisation pour travailler seul(e) avec efficacité et méthode",
     "Discrétion et calme à toute épreuve, même en situation délicate",
     "Rigueur mathématique et attention aux détails dans les chiffres",
     "Capacité à rester vigilant et opérationnel durant les heures nocturnes",
-    "Esprit de synthèse pour transmettre une information claire à l'équipe du matin",
+    "Esprit de synthèse pour transmettre une information claire à l'équipe du matin"
   ],
-  publicVise: "Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
+  publicVise: "Ce métier convient aux personnes organisées, polyvalentes et à l'aise avec le contact client et les outils informatiques, qu'elles débutent dans l'hôtellerie ou souhaitent s'y professionnaliser. Cette formation s'adresse aux personnes autonomes, rigoureuses et à l'aise avec les chiffres, capables de travailler seules de nuit avec calme et professionnalisme.",
   perspectives: [
+    "Réceptionniste dans des hôtels, resorts et établissements de standing",
     "Agent d'Audit de Nuit dans des hôtels de toutes catégories",
-    "Évolution vers Réceptionniste senior puis Chef de Réception",
+    "Évolution vers Chef de Réception puis Direction Hébergement",
+    "Opportunités dans les chaînes hôtelières internationales",
     "Opportunités dans les établissements ouverts 24h/24",
-    "Un métier recherché pour sa fiabilité et son autonomie",
+    "Un métier polyvalent, porte d'entrée vers de nombreuses carrières hôtelières",
+    "Un métier recherché pour sa fiabilité et son autonomie"
   ],
 };
 const CONCIERGE_EXTRA = {
@@ -871,10 +852,10 @@ const METIER_EXTRA = {
   'bar-mixology': BAR_MIXOLOGY_EXTRA,
   'barman-mixologie': BAR_MIXOLOGY_EXTRA,
   'responsable-bar-restaurant': RESPONSABLE_BAR_EXTRA,
-  receptionniste: RECEPTIONNISTE_EXTRA,
-  'receptionniste-metier': RECEPTIONNISTE_EXTRA,
-  'audit-nuit': AUDIT_NUIT_EXTRA,
-  'night-auditor': AUDIT_NUIT_EXTRA,
+  receptionniste: AUDIT_NUIT_RECEPTIONNISTE_EXTRA,
+  'receptionniste-metier': AUDIT_NUIT_RECEPTIONNISTE_EXTRA,
+  'audit-nuit': AUDIT_NUIT_RECEPTIONNISTE_EXTRA,
+  'night-auditor': AUDIT_NUIT_RECEPTIONNISTE_EXTRA,
   concierge: CONCIERGE_EXTRA,
   'concierge-metier': CONCIERGE_EXTRA,
   'chef-de-reception': CHEF_RECEPTION_EXTRA,
