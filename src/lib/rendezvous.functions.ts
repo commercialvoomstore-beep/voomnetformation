@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { neonSql } from "./neon.server";
+import { notifyBookingMembers } from "./booking-notifications.server";
 
 const BUSINESS_ID = "VOOMNETFORMATION@voomnettechnology.ci";
 
@@ -38,6 +39,7 @@ export const createRendezVous = createServerFn({ method: "POST" })
 
     let bookingsOk = false;
     let bookingsId: string | null = null;
+    let membersNotified = false;
     try {
       const tenant = process.env["M365_TENANT_ID"];
       const clientId = process.env["M365_CLIENT_ID"];
@@ -85,6 +87,9 @@ export const createRendezVous = createServerFn({ method: "POST" })
       if (!apptRes.ok) throw new Error(`appointment ${apptRes.status} ${JSON.stringify(appt).slice(0, 300)}`);
       bookingsOk = true;
       bookingsId = appt.id ?? null;
+      membersNotified = await notifyBookingMembers(tok.access_token, {
+        ...data, bookingId: bookingsId, start, end,
+      });
     } catch (e) {
       console.error("[rendez-vous] Bookings error:", e instanceof Error ? e.message : e);
     }
@@ -95,5 +100,5 @@ export const createRendezVous = createServerFn({ method: "POST" })
       ]).catch((e) => console.error("[rendez-vous] Neon update error:", e));
     }
     if (!row && !bookingsOk) return { ok: false as const, error: "Envoi impossible, réessayez." };
-    return { ok: true as const, booked: bookingsOk };
+    return { ok: true as const, booked: bookingsOk, membersNotified };
   });

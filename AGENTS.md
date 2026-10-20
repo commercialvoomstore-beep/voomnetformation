@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Candidatures and rendez-vous are stored in Neon via src/lib/neon.server.ts (connector gateway on Lovable, DATABASE_URL on Vercel); Lovable Cloud only handles admin auth/roles. Why: the Vercel deployment uses the same Neon data.
+- Booking member notifications use a server-only helper and the existing Microsoft Graph app credentials after successful appointment creation; mail failure never retries or invalidates the booking. Why: calendar access does not imply staff assignment or automatic notifications, and retries could duplicate appointments.
