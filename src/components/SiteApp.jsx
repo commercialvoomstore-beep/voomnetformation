@@ -1744,7 +1744,7 @@ const RendezVous = () => (
         </a>
       </div>
       <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-        <iframe src={BOOKINGS_URL} title="Prise de rendez-vous Voomnet Formation" className="w-full h-[1100px] md:h-[900px] border-0" loading="lazy" />
+        <iframe src={BOOKINGS_URL} title="Prise de rendez-vous Voomnet Formation" className="block w-full h-[1100px] md:h-[1200px] border-0" loading="lazy" />
       </div>
     </div>
   </div>
