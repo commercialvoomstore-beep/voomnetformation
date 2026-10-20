@@ -5,7 +5,7 @@ import { bookingTheme as c } from "./booking-document";
 
 export type FormateurApplication = {
   nom: string; email: string; telephone: string; pays: string; domaine: string; mode: string;
-  experience: number | null; diplomes: string; disponibilite: string; lien_cv: string; presentation: string; cvFile?: string; portfolioFile?: string;
+  experience: number | null; diplomes: string; disponibilite: string; lien_cv: string; portfolioUrl: string; presentation: string; cvFile?: string; portfolioFile?: string;
   receivedAt: Date;
 };
 
@@ -24,6 +24,7 @@ export function formateurRows(a: FormateurApplication): Array<[string, string]> 
     ["CV / LinkedIn", a.lien_cv || "Non fourni"],
     ["Fichier CV", a.cvFile ? `${a.cvFile} (joint)` : "Non fourni"],
     ["Portfolio", a.portfolioFile ? `${a.portfolioFile} (joint)` : "Non fourni"],
+    ["Lien portfolio", a.portfolioUrl || "Non fourni"],
   ];
 }
 
@@ -56,7 +57,7 @@ const highlight = (a: FormateurApplication) => `<tr><td class="inset" style="pad
 
 export function buildFormateurTeamEmail(a: FormateurApplication) {
   const rows = formateurRows(a).map(([k, v]) => {
-    const value = k === "CV / LinkedIn" && v.startsWith("https://") ? `<a href="${esc(v)}" style="color:${c.navy}">${esc(v)}</a>` : esc(v);
+    const value = (k === "CV / LinkedIn" || k === "Lien portfolio") && v.startsWith("https://") ? `<a href="${esc(v)}" style="color:${c.navy}">${esc(v)}</a>` : esc(v);
     return `<tr><td style="padding:13px 0;border-bottom:1px solid ${c.line}"><span style="color:${c.muted};font-size:11px;letter-spacing:.5px;text-transform:uppercase">${esc(k)}</span><span style="display:block;margin-top:4px;color:${c.navy};font-size:15px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word">${value}</span></td></tr>`;
   }).join("");
   return shell("Nouvelle candidature formateur", `${hero("NOUVELLE CANDIDATURE FORMATEUR", esc(a.nom), `souhaite rejoindre l'équipe pédagogique. Candidature reçue le ${esc(receivedLabel(a.receivedAt))}.`)}
