@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { notifyBookingMembers } from "./booking-notifications.server";
+import { rendezVousEnd } from "./rendezvous-time";
 
 const booking = {
   bookingId: "booking-test-id",
@@ -9,7 +10,7 @@ const booking = {
   formation: "Cuisinier",
   message: "Demande de renseignements",
   start: new Date("2026-12-30T09:00:00Z"),
-  end: new Date("2026-12-30T09:30:00Z"),
+  end: rendezVousEnd(new Date("2026-12-30T09:00:00Z")),
 };
 
 describe("Notifications aux membres Bookings", () => {
@@ -28,7 +29,7 @@ describe("Notifications aux membres Bookings", () => {
       "falone.keke@voomnetformation.ci",
     ]);
     expect(payload.message.body.content).toContain("booking-test-id");
-    expect(payload.message.body.content).toContain("09:00 – 09:30 (Abidjan)");
+    expect(payload.message.body.content).toContain("09:00 – 10:30 (Abidjan)");
   });
 
   it("n'envoie pas de notification sans réservation Microsoft créée", async () => {
