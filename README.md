@@ -284,7 +284,7 @@ Un échec d'e-mail ne relance ni n'annule jamais la réservation : le rendez-vou
 ## Multilingue
 
 10 langues : français (source), anglais, espagnol, portugais, arabe, chinois, hindi,
-bengali, russe,ourdou. Détection par pays/IP au premier visitor, choix mémorisé dans
+bengali, russe, ourdou. Détection par pays/IP au premier visiteur, choix mémorisé dans
 `localStorage` (`voomnet.lang`), support RTL pour l'arabe et l'ourdou, formatage protégé
 des prix (`formatFcfa`, « Sur demande » sans tarif connu).
 
@@ -366,7 +366,7 @@ mettre la nouvelle version en ligne.
 - **Présentation de l'e-mail** : passage du texte brut à un e-mail HTML structuré aux
   couleurs du site (tableaux compatibles Outlook), avec pagination du PDF et correction des
   longues lignes.
-- **Base de données** : candidatures et rendez-vous迁移és dans Neon, consultables et
+- **Base de données** : candidatures et rendez-vous déplacés dans Neon, consultables et
   modifiables depuis `/admin` ; Lovable Cloud ne conserve que l'authentification et les rôles ;
   suppression des doublons de candidatures.
 - **Catalogue** : fusion d'Audit de Nuit et Réceptionniste en une seule formation à
