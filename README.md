@@ -300,7 +300,7 @@ Un échec d'e-mail ne relance ni n'annule jamais la réservation : le rendez-vou
   jamais la candidature enregistrée.
 - **Accès** : bouton « Envoyer ma candidature » en bas de l'accueil et de la page À propos, encadré
   d'appel à l'action dédié, et lien dans le pied de page.
-- **Protection** : champhoneypot anti-spam ; page traduite dans les 10 langues du site.
+- **Protection** : champ honeypot anti-spam ; page traduite dans les 10 langues du site.
 
 ---
 
