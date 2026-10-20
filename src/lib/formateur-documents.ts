@@ -62,7 +62,7 @@ ${highlight(a)}
 <tr><td class="inset" style="padding:22px 40px 0"><h2 style="margin:0 0 4px;font-size:17px;color:${c.navy}">Profil du candidat</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows}</table></td></tr>
 ${a.presentation ? `<tr><td class="inset" style="padding:24px 40px 0"><h2 style="margin:0 0 10px;font-size:17px;color:${c.navy}">Présentation</h2><p style="margin:0;padding:16px 18px;background:${c.background};color:${c.navy};font-size:14px;line-height:1.7;overflow-wrap:anywhere">${esc(a.presentation).replace(/\n/g, "<br>")}</p></td></tr>` : ""}
 <tr><td class="inset" style="padding:28px 40px 32px"><table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="${c.navy}" style="padding:14px 24px"><a href="mailto:${esc(a.email)}" style="color:${c.paper};font-size:14px;font-weight:bold;text-decoration:none">Répondre au candidat →</a></td></tr></table>
-<p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:${c.muted}">📎 La fiche de candidature au format PDF est jointe pour votre archivage.</p></td></tr>`);
+<p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:${c.muted}">La fiche de candidature au format PDF est jointe pour votre archivage.</p></td></tr>`);
 }
 
 export function buildFormateurCandidateEmail(a: FormateurApplication) {
