@@ -15,4 +15,4 @@
 - [x] Remplacer les trois entrées d’anglais par une seule entrée de parcours dans Métiers, le pôle Langues et Coût de la formation.
 - [x] Renommer la formation Cuisine en « Formation de Cuisinier(e) » sur tout le site et dans toutes les langues.
 - [x] Conserver « Cuisinier » dans les titres et utiliser « Formation de Cuisinier(e) » uniquement dans les descriptions.
-- [ ] Permettre aux membres ayant accès à Microsoft Bookings de recevoir une notification lors d’un rendez-vous pris sur le site.
+- [x] Permettre aux cinq membres indiqués de recevoir une notification après une réservation Microsoft Bookings réussie (test du formulaire et acceptation Microsoft vérifiés).
