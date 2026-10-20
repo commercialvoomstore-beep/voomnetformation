@@ -187,6 +187,7 @@ Lovable Cloud ne servant qu'à la connexion et aux rôles.
 | `/contact` | Formulaire de contact et pièces à joindre au dossier |
 | `/rendez-vous` | Prise de rendez-vous en ligne |
 | `/faq` | Questions fréquentes (accessible depuis le pied de page) |
+| `/devenir-formateur` | Candidature pour enseigner à l'institut (formulaire complet, CV et portfolio facultatifs) |
 | `/meilleures-ecoles-hotellerie-restauration-cote-ivoire` | Guide des écoles (accessible depuis le pied de page) |
 | `/auth`, `/admin` | Connexion et tableau de bord administrateur |
 
