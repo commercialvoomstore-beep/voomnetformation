@@ -31,6 +31,7 @@ const PAGES: Array<[path: string, changefreq: string, priority: string]> = [
   ["/faq", "weekly", "0.7"],
   ["/contact", "weekly", "0.9"],
   ["/rendez-vous", "weekly", "0.8"],
+  ["/devenir-formateur", "weekly", "0.7"],
 ];
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>

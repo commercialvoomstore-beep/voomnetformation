@@ -83,6 +83,13 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords:
       "rendez-vous Voomnet Formation, prise de rendez-vous école hôtellerie Abidjan, admission formation hôtellerie",
   },
+  "/devenir-formateur": {
+    title: "Devenir formateur | Voomnet Formation Abidjan",
+    description:
+      "Professionnel de l'hôtellerie, de la restauration ou des langues ? Rejoignez l'équipe pédagogique de Voomnet Formation en présentiel ou à distance.",
+    keywords:
+      "devenir formateur hôtellerie, recrutement formateur restauration Abidjan, formateur Voomnet Formation, emploi formateur Afrique de l'Ouest",
+  },
   "/faq": {
     title: "Questions Fréquentes | Voomnet Formation Abidjan",
     description:

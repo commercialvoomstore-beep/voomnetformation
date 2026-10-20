@@ -31,6 +31,7 @@ import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { saveCandidature } from '@/lib/candidatures.functions';
 import { createRendezVous } from '@/lib/rendezvous.functions';
+import { envoyerCandidatureFormateur, FORMATEUR_PAYS, FORMATEUR_DOMAINES, FORMATEUR_MODES } from '@/lib/formateurs.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -47,6 +48,7 @@ export const PAGE_PATHS = {
   about: '/a-propos',
   contact: '/contact',
   'rendez-vous': '/rendez-vous',
+  'devenir-formateur': '/devenir-formateur',
   faq: '/faq',
   'guide-ecoles': '/meilleures-ecoles-hotellerie-restauration-cote-ivoire',
 };
@@ -1793,6 +1795,85 @@ const RendezVous = () => {
   );
 };
 
+const DevenirFormateur = () => {
+  const empty = { nom: '', telephone: '', email: '', pays: "Côte d'Ivoire", domaine: '', mode: '', experience: '', diplomes: '', disponibilite: '', lien_cv: '', presentation: '', consentement: false, website: '' };
+  const [form, setForm] = useState(empty);
+  const [phoneKey, setPhoneKey] = useState(0);
+  const [status, setStatus] = useState({ state: 'idle', msg: '' });
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+  const submit = async (e) => {
+    e.preventDefault();
+    if (form.lien_cv && !form.lien_cv.startsWith('https://')) { setStatus({ state: 'error', msg: 'Le lien CV ou LinkedIn doit commencer par https://' }); return; }
+    if (!form.consentement) { setStatus({ state: 'error', msg: 'Veuillez accepter le traitement de vos données.' }); return; }
+    setStatus({ state: 'loading', msg: '' });
+    try {
+      const res = await envoyerCandidatureFormateur({ data: { ...form, experience: form.experience === '' ? null : Number(form.experience) } });
+      if (res.ok) {
+        setStatus({ state: 'ok', msg: 'Merci ! Votre candidature est bien reçue. Notre équipe vous recontacte rapidement.' });
+        setForm(empty); setPhoneKey((k) => k + 1);
+      } else setStatus({ state: 'error', msg: res.error });
+    } catch {
+      setStatus({ state: 'error', msg: 'Vérifiez les champs puis réessayez.' });
+    }
+  };
+  const input = "w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#C9A44C] focus:ring-2 focus:ring-[#C9A44C]/30 outline-none bg-white";
+  const label = "block text-sm font-semibold text-[#032b5f] mb-1.5";
+  const atouts = [
+    ['Transmettre votre savoir-faire', "Formez la nouvelle génération des métiers de l'hôtellerie et de la restauration."],
+    ['Présentiel ou à distance', 'Intervenez à Abidjan ou en ligne, selon vos disponibilités.'],
+    ['Un réseau en Afrique de l’Ouest', 'Rejoignez une équipe pédagogique présente dans 16 pays de la région.'],
+  ];
+  return (
+    <div className="animate-fade-in bg-slate-50 pb-20">
+      <PageHeader image={excellenceManagementImg} imageAlt="Formateur Voomnet Formation" title="Devenir formateur" description="Vous êtes un professionnel de l'hôtellerie, de la restauration ou des langues ? Partagez votre expertise avec nos apprenants." />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid sm:grid-cols-3 gap-4 mb-10">
+          {atouts.map(([t, d]) => (
+            <div key={t} className="bg-white rounded-2xl border border-slate-200 p-5 border-t-4 border-t-[#C9A44C]">
+              <h3 className="font-bold text-[#032b5f] mb-1">{t}</h3>
+              <p className="text-sm text-slate-600">{d}</p>
+            </div>
+          ))}
+        </div>
+        <form onSubmit={submit} className="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 space-y-5 max-w-3xl mx-auto">
+          <h2 className="text-2xl font-bold text-[#032b5f]" style={{ fontFamily: "'Butler', serif" }}>Votre candidature</h2>
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form.website} onChange={set('website')} />
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>Nom et prénom *</label><input required minLength={2} maxLength={120} className={input} value={form.nom} onChange={set('nom')} /></div>
+            <PhoneInput key={phoneKey} name="formateur_telephone" label="Téléphone / WhatsApp *" required onValueChange={(v) => setForm((f) => ({ ...f, telephone: v }))} />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>E-mail *</label><input required type="email" maxLength={255} className={input} value={form.email} onChange={set('email')} /></div>
+            <div><label className={label}>Pays de résidence *</label>
+              <select required className={input} value={form.pays} onChange={set('pays')}>{FORMATEUR_PAYS.map((p) => <option key={p} value={p}>{p}</option>)}</select></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>Domaine d'enseignement *</label>
+              <select required className={input} value={form.domaine} onChange={set('domaine')}><option value="">— Choisir —</option>{FORMATEUR_DOMAINES.map((p) => <option key={p} value={p}>{p}</option>)}</select></div>
+            <div><label className={label}>Mode de formation *</label>
+              <select required className={input} value={form.mode} onChange={set('mode')}><option value="">— Choisir —</option>{FORMATEUR_MODES.map((p) => <option key={p} value={p}>{p}</option>)}</select></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>Années d'expérience</label><input type="number" min={0} max={60} className={input} value={form.experience} onChange={set('experience')} /></div>
+            <div><label className={label}>Lien CV ou LinkedIn</label><input type="url" maxLength={500} placeholder="https://" className={input} value={form.lien_cv} onChange={set('lien_cv')} /></div>
+          </div>
+          <div><label className={label}>Diplômes et certifications</label><textarea rows={3} maxLength={1000} className={input} value={form.diplomes} onChange={set('diplomes')} /></div>
+          <div><label className={label}>Disponibilités</label><input maxLength={300} className={input} value={form.disponibilite} onChange={set('disponibilite')} /></div>
+          <div><label className={label}>Présentation</label><textarea rows={5} maxLength={1500} className={input} value={form.presentation} onChange={set('presentation')} /></div>
+          <label className="flex items-start gap-3 text-sm text-slate-700">
+            <input type="checkbox" required className="mt-1 w-4 h-4 accent-[#032b5f]" checked={form.consentement} onChange={set('consentement')} />
+            <span>J'accepte que VOOMNET FORMATION traite mes données pour étudier ma candidature. *</span>
+          </label>
+          {status.msg && <p className={`p-4 rounded-xl text-sm font-medium ${status.state === 'ok' ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-700'}`}>{status.msg}</p>}
+          <button type="submit" disabled={status.state === 'loading'} className="w-full bg-[#032b5f] text-white px-6 py-4 rounded-xl font-bold uppercase text-sm tracking-wider hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors disabled:opacity-60">
+            {status.state === 'loading' ? 'Envoi en cours…' : 'Envoyer ma candidature'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <PageHeader
@@ -3458,6 +3539,7 @@ const Footer = ({ setCurrentPage }) => {
               {quickLink('Coût de la formation', 'tarifs')}
               {quickLink('À Propos', 'about')}
               {quickLink('Contact & Inscription', 'contact')}
+              {quickLink('Devenir formateur', 'devenir-formateur')}
               {quickLink('FAQ', 'faq')}
               {quickLink('Meilleures écoles en CI', 'guide-ecoles')}
             </ul>
@@ -3641,6 +3723,7 @@ function SiteContent() {
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
       case 'rendez-vous': return <RendezVous />;
+      case 'devenir-formateur': return <DevenirFormateur />;
       case 'guide-ecoles': return <MeilleuresEcoles setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
