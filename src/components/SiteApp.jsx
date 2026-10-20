@@ -46,6 +46,7 @@ export const PAGE_PATHS = {
   tarifs: '/tarifs',
   about: '/a-propos',
   contact: '/contact',
+  'rendez-vous': '/rendez-vous',
   faq: '/faq',
   'guide-ecoles': '/meilleures-ecoles-hotellerie-restauration-cote-ivoire',
 };
@@ -1136,6 +1137,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
               >
                 Contact
               </button>
+              <button
+                onClick={() => setCurrentPage('rendez-vous')}
+                className={navLinkClass(currentPage === 'rendez-vous')}
+              >
+                Rendez-vous
+              </button>
              </div>
 
                 <div className="flex items-center h-full ml-2 gap-2 pl-3 border-l border-[#032b5f]/10 shrink-0">
@@ -1247,6 +1254,12 @@ const Navigation = ({ currentPage, setCurrentPage, isMenuOpen, setIsMenuOpen }) 
             className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'contact' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
           >
             Contact
+          </button>
+          <button
+            onClick={() => { setCurrentPage('rendez-vous'); setIsMenuOpen(false); }}
+            className={`block w-full text-left px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider ${currentPage === 'rendez-vous' ? 'bg-[#C9A44C]/15 text-[#032b5f]' : 'text-[#032b5f]'}`}
+          >
+            Rendez-vous
           </button>
 
           <button
@@ -1713,6 +1726,30 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
   </div>
 );
 
+const BOOKINGS_URL = 'https://bookings.cloud.microsoft/owa/calendar/VOOMNETFORMATION@voomnettechnology.ci/bookings/';
+
+const RendezVous = () => (
+  <div className="animate-fade-in bg-slate-50 pb-20">
+    <PageHeader
+      image={poleHebergementImg}
+      imageAlt="Prise de rendez-vous Voomnet Formation"
+      title="Prendre rendez-vous"
+      description="Choisissez le jour et l'heure qui vous conviennent pour échanger avec notre équipe d'admissions."
+    />
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <p className="text-slate-600">Réservez votre créneau directement ci-dessous. Vous recevrez une confirmation par e-mail.</p>
+        <a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#032b5f] text-white px-5 py-3 rounded-xl font-bold uppercase text-xs tracking-wider hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors whitespace-nowrap">
+          Ouvrir dans un nouvel onglet
+        </a>
+      </div>
+      <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+        <iframe src={BOOKINGS_URL} title="Prise de rendez-vous Voomnet Formation" className="w-full h-[1100px] md:h-[900px] border-0" loading="lazy" />
+      </div>
+    </div>
+  </div>
+);
+
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
     <PageHeader
@@ -1835,7 +1872,7 @@ const MetiersPage = ({ setCurrentPage }) => {
               Notre équipe d'admissions vous aide à identifier la formation la plus adaptée à votre profil et à vos objectifs professionnels.
             </p>
             <button
-              onClick={() => setCurrentPage('contact')}
+              onClick={() => setCurrentPage('rendez-vous')}
               className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-8 py-4 rounded-xl font-bold hover:bg-white transition-colors uppercase text-sm tracking-wider shadow-xl"
             >
               <Send className="w-4 h-4" /> Prendre rendez-vous
@@ -1888,7 +1925,7 @@ const MetierCategoryPage = ({ category, setCurrentPage }) => {
               Notre équipe d'admissions vous aide à identifier la formation la plus adaptée à votre profil et à vos objectifs professionnels.
             </p>
             <button
-              onClick={() => setCurrentPage('contact')}
+              onClick={() => setCurrentPage('rendez-vous')}
               className="inline-flex items-center gap-2 bg-[#C9A44C] text-[#032b5f] px-8 py-4 rounded-xl font-bold hover:bg-white transition-colors uppercase text-sm tracking-wider shadow-xl"
             >
               <Send className="w-4 h-4" /> Prendre rendez-vous
@@ -3560,6 +3597,7 @@ function SiteContent() {
       case 'about': return <About setCurrentPage={setCurrentPage} />;
       case 'faq': return <FAQ setCurrentPage={setCurrentPage} />;
       case 'contact': return <Contact setCurrentPage={setCurrentPage} />;
+      case 'rendez-vous': return <RendezVous />;
       case 'guide-ecoles': return <MeilleuresEcoles setCurrentPage={setCurrentPage} />;
       default: return <Home setCurrentPage={setCurrentPage} />;
     }
