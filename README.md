@@ -45,7 +45,7 @@ Le serveur de développement démarre sur `http://localhost:8080`.
 | Service | Ce qui y vit | Accès |
 | --- | --- | --- |
 | **Lovable Cloud** | Comptes du tableau de bord, rôles (`user_roles`, `profiles`) | Client généré `src/integrations/supabase/*` |
-| **Neon** | Tables `candidatures` et `rendez_vous` | `src/lib/neon.server.ts` |
+| **Neon** | Tables `candidatures`, `rendez_vous` et `candidatures_formateurs` | `src/lib/neon.server.ts` |
 | **Microsoft 365 Graph** | Calendrier Bookings, envoi des e-mails | Application Entra ID « Site VOOMNET Formation » |
 
 `neonSql()` choisit automatiquement la voie d'accès : passerelle connecteur Lovable
@@ -89,7 +89,7 @@ Lovable Cloud ne servant qu'à la connexion et aux rôles.
 | `auth.tsx` | `/auth` | Connexion / inscription administrateur |
 | `_authenticated/route.tsx` | `/_authenticated/*` | Layout protégé par authentification |
 | `_authenticated/admin.tsx` | `/admin` | Tableau de bord administrateur |
-| `sitemap[.]xml.tsx` | `/sitemap.xml` | Sitemap dynamique, 26 pages, fréquence hebdomadaire |
+| `sitemap[.]xml.tsx` | `/sitemap.xml` | Sitemap dynamique, 27 pages, fréquence hebdomadaire |
 | `robots[.]txt.tsx` | `/robots.txt` | Fichier robots dynamique |
 | `cgi-bin/$.tsx` | `/cgi-bin/*` | Réponse neutre aux sondes automatisées |
 | `$.tsx` | `/*` | Page 404 avec redirections utiles |
@@ -127,6 +127,8 @@ Lovable Cloud ne servant qu'à la connexion et aux rôles.
 | `candidature-email.ts` / `candidature-pdf.ts` | E-mail et PDF de confirmation de candidature |
 | `mail.functions.ts` | Validation et envoi des e-mails (Graph, repli SMTP) |
 | `rendezvous.functions.ts` | Formulaire de rendez-vous : sauvegarde Neon + réservation Bookings |
+| `formateurs.functions.ts` | Candidatures formateur : validation, sauvegarde Neon, e-mails Graph avec pièces jointes |
+| `formateur-documents.ts` | E-mails et PDF A4 des candidatures formateur (logo intégré) |
 | `rendezvous-time.ts` | Durée officielle d'un rendez-vous (1 h 30) |
 | `booking-document.ts` | Données et thème partagés des documents de rendez-vous |
 | `booking-email.ts` | E-mail HTML de notification (tableaux, thème marine/or) |
@@ -185,6 +187,7 @@ Lovable Cloud ne servant qu'à la connexion et aux rôles.
 | `/contact` | Formulaire de contact et pièces à joindre au dossier |
 | `/rendez-vous` | Prise de rendez-vous en ligne |
 | `/faq` | Questions fréquentes (accessible depuis le pied de page) |
+| `/devenir-formateur` | Candidature pour enseigner à l'institut (formulaire complet, CV et portfolio facultatifs) |
 | `/meilleures-ecoles-hotellerie-restauration-cote-ivoire` | Guide des écoles (accessible depuis le pied de page) |
 | `/auth`, `/admin` | Connexion et tableau de bord administrateur |
 
@@ -281,6 +284,26 @@ Un échec d'e-mail ne relance ni n'annule jamais la réservation : le rendez-vou
 
 ---
 
+## Page Devenir formateur
+
+- **Formulaire** : nom, e-mail, téléphone, pays (liste d'Afrique de l'Ouest), domaine (Hébergement,
+  Restauration, Barman, Réception / Réservation, Langues & Communication, Management), mode de
+  formation (Présentiel, Distanciel, Les deux), années d'expérience, diplômes, disponibilité,
+  lien CV, présentation et consentement obligatoire.
+- **CV facultatif** : fichier PDF ou Word, **1,5 Mo maximum**.
+- **Portfolio facultatif** : fichier PDF, Word, JPG ou PNG (1,5 Mo maximum) **ou un simple lien**
+  (Drive, site web…) ; ni l'un ni l'autre n'est obligatoire.
+- **Stockage** : table Neon `candidatures_formateurs`, fichiers enregistrés avec le dossier.
+- **E-mails** : l'équipe reçoit une notification travaillée (logo intégré, profil complet, CV et
+  portfolio joints, bouton de réponse) et le candidat une confirmation avec les étapes suivantes ;
+  un **PDF A4 paginé portant le logo** est joint aux deux messages. Un échec d'e-mail n'annule
+  jamais la candidature enregistrée.
+- **Accès** : bouton « Envoyer ma candidature » en bas de l'accueil et de la page À propos, encadré
+  d'appel à l'action dédié, et lien dans le pied de page.
+- **Protection** : champ honeypot anti-spam ; page traduite dans les 10 langues du site.
+
+---
+
 ## Multilingue
 
 10 langues : français (source), anglais, espagnol, portugais, arabe, chinois, hindi,
@@ -292,7 +315,7 @@ des prix (`formatFcfa`, « Sur demande » sans tarif connu).
 
 ## SEO et performance
 
-- **Sitemap** : 26 URL, `changefreq weekly` pour inviter Google à revenir chaque semaine,
+- **Sitemap** : 27 URL, `changefreq weekly` pour inviter Google à revenir chaque semaine,
   sans fausse date de modification ; servi par `/sitemap.xml` (Cache-Control 1 semaine)
   avec `public/sitemap.xml` en secours. Adresse déclarée : `https://www.voomnetformation.ci`.
 - **Robots**, balises `title` / `description` / Open Graph propres à chaque page,
@@ -357,6 +380,22 @@ mettre la nouvelle version en ligne.
 ---
 
 ## Journal des modifications récentes
+
+- **Page Devenir formateur** : formulaire complet de candidature à l'enseignement, traduit dans
+  les 10 langues, dossiers enregistrés dans Neon (`candidatures_formateurs`) et notifications
+  Microsoft Graph ; lien ajouté au pied de page, au sitemap et à la page 404.
+- **CV et portfolio facultatifs** : le CV accepte un PDF ou Word, le portfolio un fichier
+  (PDF, Word, JPG, PNG) ou un simple lien, chacun limité à 1,5 Mo ; joints aux e-mails de
+  l'équipe et mentionnés dans le PDF d'archivage.
+- **Redesign des e-mails formateur** : logo intégré, mise en page soignée pour l'équipe et
+  confirmation personnalisée au candidat, PDF A4 joint aux deux messages.
+- **Boutons d'accès** : encadré « Devenir formateur » et bouton « Envoyer ma candidature »
+  ajoutés en bas de l'accueil et de la page À propos, le lien du pied de page restant disponible.
+- **Sélecteur d'indicatif téléphonique** : le champ Téléphone / WhatsApp du formulaire de
+  rendez-vous réutilise le sélecteur de pays du formulaire d'inscription (drapeau, +225 par
+  défaut) ; l'indicatif est transmis à Bookings et aux e-mails.
+- **Page Rendez-vous multilingue** : la page et son lien du menu sont traduits dans les 9
+  autres langues du site.
 
 - **Notifications de rendez-vous** : les cinq membres du calendrier reçoivent une alerte
   après chaque réservation acceptée par Microsoft, et un récapitulatif PDF A4 est joint à
