@@ -76,6 +76,13 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     keywords:
       "contact école hôtellerie Abidjan, inscription formation restauration, candidature Voomnet Formation, adresse Voomnet Formation Abidjan",
   },
+  "/rendez-vous": {
+    title: "Prendre rendez-vous | Voomnet Formation Abidjan",
+    description:
+      "Réservez en ligne un rendez-vous avec l'équipe d'admissions de Voomnet Formation à Abidjan pour choisir votre formation en hôtellerie et restauration.",
+    keywords:
+      "rendez-vous Voomnet Formation, prise de rendez-vous école hôtellerie Abidjan, admission formation hôtellerie",
+  },
   "/faq": {
     title: "Questions Fréquentes | Voomnet Formation Abidjan",
     description:
