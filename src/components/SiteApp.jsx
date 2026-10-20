@@ -1763,7 +1763,7 @@ const RendezVous = () => {
         <form onSubmit={submit} className="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 space-y-5">
           <div className="grid sm:grid-cols-2 gap-5">
             <div><label className={label}>Nom et prénom *</label><input required minLength={2} maxLength={120} className={input} value={form.nom} onChange={set('nom')} /></div>
-            <div><label className={label}>Téléphone / WhatsApp *</label><input required type="tel" minLength={6} maxLength={30} className={input} value={form.telephone} onChange={set('telephone')} /></div>
+            <PhoneInput name="rdv_telephone" label="Téléphone / WhatsApp *" required onValueChange={(v) => setForm((f) => ({ ...f, telephone: v }))} />
           </div>
           <div><label className={label}>E-mail *</label><input required type="email" maxLength={255} className={input} value={form.email} onChange={set('email')} /></div>
           <div><label className={label}>Formation souhaitée</label>
@@ -3245,7 +3245,7 @@ const FlagImg = ({ code, name }) => (
 );
 
 // The visible input holds only the local number; a hidden input submits "+225 0102030405" under `name`.
-const PhoneInput = ({ name, label, required = false }) => {
+const PhoneInput = ({ name, label, required = false, onValueChange }) => {
   const [country, setCountry] = useState(COUNTRIES[0]);
   const [number, setNumber] = useState('');
   const [open, setOpen] = useState(false);
@@ -3271,6 +3271,7 @@ const PhoneInput = ({ name, label, required = false }) => {
 
   const cleaned = number.replace(/[^\d\s]/g, '').trim();
   const fullValue = cleaned ? `${country.dial} ${cleaned}` : '';
+  useEffect(() => { onValueChange?.(fullValue); }, [fullValue]);
 
   return (
     <div>
