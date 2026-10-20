@@ -1196,5 +1196,6 @@
   "CV (PDF ou Word)": "简历（PDF 或 Word）",
   "Portfolio (PDF, Word ou image)": "作品集（PDF、Word 或图片）",
   "Facultatif · 1,5 Mo maximum": "可选 · 最大 1.5 MB",
-  "Fichier trop lourd : 1,5 Mo maximum.": "文件过大：最大 1.5 MB。"
+  "Fichier trop lourd : 1,5 Mo maximum.": "文件过大：最大 1.5 MB。",
+  "Lien portfolio (Drive, site web…)": "作品集链接（Drive、网站…）"
 }

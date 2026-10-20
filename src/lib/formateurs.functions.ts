@@ -26,6 +26,7 @@ const schema = z.object({
   diplomes: z.string().trim().max(1000).optional().default(""),
   disponibilite: z.string().trim().max(300).optional().default(""),
   lien_cv: z.string().trim().max(500).refine((v) => !v || v.startsWith("https://"), "https").optional().default(""),
+  portfolio_url: z.string().trim().max(500).refine((v) => !v || v.startsWith("https://"), "https").optional().default(""),
   presentation: z.string().trim().max(1500).optional().default(""),
   consentement: z.literal(true),
   cv: fileSchema(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]),
@@ -72,12 +73,13 @@ export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
     if (data.website) return { ok: true as const }; // bot: pretend success
     try {
       await neonSql(
-        `INSERT INTO candidatures_formateurs (nom, email, telephone, pays, domaine, mode_formation, annees_experience, diplomes, disponibilite, lien_cv, presentation, cv_nom, cv_type, cv_fichier, portfolio_nom, portfolio_type, portfolio_fichier)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,decode($14,'base64'),$15,$16,decode($17,'base64'))`,
+        `INSERT INTO candidatures_formateurs (nom, email, telephone, pays, domaine, mode_formation, annees_experience, diplomes, disponibilite, lien_cv, presentation, cv_nom, cv_type, cv_fichier, portfolio_nom, portfolio_type, portfolio_fichier, portfolio_url)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,decode($14,'base64'),$15,$16,decode($17,'base64'),$18)`,
         [data.nom, data.email, data.telephone, data.pays, data.domaine, data.mode, data.experience ?? null,
           data.diplomes || null, data.disponibilite || null, data.lien_cv || null, data.presentation || null,
           data.cv?.name ?? null, data.cv?.type ?? null, data.cv?.base64 ?? null,
-          data.portfolio?.name ?? null, data.portfolio?.type ?? null, data.portfolio?.base64 ?? null],
+          data.portfolio?.name ?? null, data.portfolio?.type ?? null, data.portfolio?.base64 ?? null,
+          data.portfolio_url || null],
       );
     } catch (e) {
       console.error("[formateur] Neon save error:", e instanceof Error ? e.message : e);
@@ -87,7 +89,7 @@ export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
     try {
       const token = await graphToken();
       if (token) {
-        const app = { ...data, experience: data.experience ?? null, receivedAt: new Date(), cvFile: data.cv?.name ?? "", portfolioFile: data.portfolio?.name ?? "" };
+        const app = { ...data, experience: data.experience ?? null, receivedAt: new Date(), cvFile: data.cv?.name ?? "", portfolioFile: data.portfolio?.name ?? "", portfolioUrl: data.portfolio_url ?? "" };
         const uploads: Attachment[] = [data.cv, data.portfolio].filter((f) => !!f).map((f) => ({ name: f!.name, contentType: f!.type, contentBytes: f!.base64 }));
         const pdf = await buildFormateurPdf(app);
         const files: Attachment[] = [

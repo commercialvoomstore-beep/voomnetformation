@@ -1812,7 +1812,7 @@ const RendezVous = () => {
 };
 
 const DevenirFormateur = () => {
-  const empty = { nom: '', telephone: '', email: '', pays: "Côte d'Ivoire", domaine: '', mode: '', experience: '', diplomes: '', disponibilite: '', lien_cv: '', presentation: '', consentement: false, website: '', cv: null, portfolio: null };
+  const empty = { nom: '', telephone: '', email: '', pays: "Côte d'Ivoire", domaine: '', mode: '', experience: '', diplomes: '', disponibilite: '', lien_cv: '', portfolio_url: '', presentation: '', consentement: false, website: '', cv: null, portfolio: null };
   const [form, setForm] = useState(empty);
   const pickFile = (k) => (e) => {
     const file = e.target.files?.[0];
@@ -1828,6 +1828,7 @@ const DevenirFormateur = () => {
   const submit = async (e) => {
     e.preventDefault();
     if (form.lien_cv && !form.lien_cv.startsWith('https://')) { setStatus({ state: 'error', msg: 'Le lien CV ou LinkedIn doit commencer par https://' }); return; }
+    if (form.portfolio_url && !form.portfolio_url.startsWith('https://')) { setStatus({ state: 'error', msg: 'Le lien portfolio doit commencer par https://' }); return; }
     if (!form.consentement) { setStatus({ state: 'error', msg: 'Veuillez accepter le traitement de vos données.' }); return; }
     setStatus({ state: 'loading', msg: '' });
     try {
@@ -1887,7 +1888,9 @@ const DevenirFormateur = () => {
               <p className="text-xs text-slate-500 mt-1">Facultatif · 1,5 Mo maximum</p></div>
             <div><label className={label}>Portfolio (PDF, Word ou image)</label>
               <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" onChange={pickFile('portfolio')} className={`${input} file:mr-3 file:rounded-lg file:border-0 file:bg-[#032b5f] file:px-3 file:py-1.5 file:text-white file:text-sm text-sm`} />
-              <p className="text-xs text-slate-500 mt-1">Facultatif · 1,5 Mo maximum</p></div>
+              <p className="text-xs text-slate-500 mt-1">Facultatif · 1,5 Mo maximum</p>
+              <label className={label + " mt-3"}>Lien portfolio (Drive, site web…)</label>
+              <input type="url" maxLength={500} placeholder="https://" className={input} value={form.portfolio_url} onChange={set('portfolio_url')} /></div>
           </div>
           <div><label className={label}>Diplômes et certifications</label><textarea rows={3} maxLength={1000} className={input} value={form.diplomes} onChange={set('diplomes')} /></div>
           <div><label className={label}>Disponibilités</label><input maxLength={300} className={input} value={form.disponibilite} onChange={set('disponibilite')} /></div>
