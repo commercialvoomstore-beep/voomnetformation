@@ -27,7 +27,6 @@ import roleDirecteurRestaurantImg from "@/assets/formations/role-directeur-resta
 import roleChefCuisineImg from "@/assets/formations/role-chef-cuisine.jpg";
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter, useRouterState } from '@tanstack/react-router';
-import { supabase } from '@/integrations/supabase/client';
 import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { saveCandidature } from '@/lib/candidatures.functions';
