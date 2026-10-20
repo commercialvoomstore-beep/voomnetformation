@@ -23,8 +23,6 @@ const schema = z.object({
   website: z.string().optional().default(""), // honeypot
 });
 
-// esc kept for future plain-text use
-const _esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 async function graphToken() {
   const tenant = process.env["M365_TENANT_ID"], id = process.env["M365_CLIENT_ID"], secret = process.env["M365_CLIENT_SECRET"];
