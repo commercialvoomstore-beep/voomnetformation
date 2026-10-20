@@ -1705,6 +1705,22 @@ const Home = ({ setCurrentPage }) => (
         </div>
       </div>
     </div>
+  <FormateurCta setCurrentPage={setCurrentPage} />
+  </div>
+);
+
+const FormateurCta = ({ setCurrentPage }) => (
+  <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="rounded-3xl bg-[#032b5f] p-8 sm:p-10 flex flex-col md:flex-row items-center gap-6 justify-between text-center md:text-left shadow-xl">
+      <div>
+        <p className="text-[#C9A44C] text-xs font-bold uppercase tracking-widest mb-2">Rejoignez notre équipe</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2" style={{ fontFamily: "'Butler', serif" }}>Devenir formateur</h2>
+        <p className="text-white/80 text-sm max-w-xl">Vous êtes un professionnel de l'hôtellerie, de la restauration ou des langues ? Partagez votre expertise avec nos apprenants.</p>
+      </div>
+      <button type="button" onClick={() => setCurrentPage('devenir-formateur')} className="shrink-0 bg-[#C9A44C] text-[#032b5f] px-7 py-4 rounded-xl font-bold uppercase text-sm tracking-wider hover:bg-white transition-colors">
+        Envoyer ma candidature
+      </button>
+    </div>
   </div>
 );
 
@@ -2724,6 +2740,7 @@ const About = ({ setCurrentPage }) => (
       </div>
     </div>
 
+    <FormateurCta setCurrentPage={setCurrentPage} />
     <RelatedLinks title="Découvrir VOOMNET FORMATION" setCurrentPage={setCurrentPage} links={CORE_LINKS.filter((l) => ['formations', 'tarifs', 'faq', 'contact'].includes(l.page))} />
   </div>
 );
