@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { neonSql } from "./neon.server";
+import { buildFormateurCandidateEmail, buildFormateurPdf, buildFormateurTeamEmail, formateurPdfFilename, LOGO_CID, logoBase64 } from "./formateur-documents";
 
 export const FORMATEUR_PAYS = ["Côte d'Ivoire", "Bénin", "Burkina Faso", "Cap-Vert", "Gambie", "Ghana", "Guinée", "Guinée-Bissau", "Libéria", "Mali", "Mauritanie", "Niger", "Nigeria", "Sénégal", "Sierra Leone", "Togo"] as const;
 export const FORMATEUR_DOMAINES = ["Hébergement", "Restauration", "Barman", "Réception / Réservation", "Langues & Communication", "Management"] as const;
@@ -22,7 +23,6 @@ const schema = z.object({
   website: z.string().optional().default(""), // honeypot
 });
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 async function graphToken() {
   const tenant = process.env["M365_TENANT_ID"], id = process.env["M365_CLIENT_ID"], secret = process.env["M365_CLIENT_SECRET"];
@@ -35,7 +35,9 @@ async function graphToken() {
   return r.ok ? ((await r.json()) as { access_token: string }).access_token : null;
 }
 
-async function sendMail(token: string, to: string, subject: string, html: string, replyTo?: { address: string; name: string }) {
+type Attachment = { name: string; contentType: string; contentBytes: string; isInline?: boolean; contentId?: string };
+
+async function sendMail(token: string, to: string, subject: string, html: string, attachments: Attachment[], replyTo?: { address: string; name: string }) {
   const r = await fetch("https://graph.microsoft.com/v1.0/users/contact%40voomnetformation.ci/sendMail", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -43,16 +45,16 @@ async function sendMail(token: string, to: string, subject: string, html: string
       message: {
         subject,
         body: { contentType: "HTML", content: html },
+        attachments: attachments.map((x) => ({ "@odata.type": "#microsoft.graph.fileAttachment", ...x })),
         toRecipients: [{ emailAddress: { address: to } }],
         ...(replyTo ? { replyTo: [{ emailAddress: replyTo }] } : {}),
       },
       saveToSentItems: true,
     }),
   });
+  if (r.status !== 202) console.error("[formateur] Graph sendMail rejected:", r.status);
   return r.status === 202;
 }
-
-const wrap = (title: string, inner: string) => `<table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f8;font-family:Arial,sans-serif"><tr><td align="center" style="padding:24px"><table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px"><tr><td style="background:#032b5f;color:#ffffff;padding:20px 28px;font-size:20px;font-weight:bold">VOOMNET FORMATION<div style="color:#C9A44C;font-size:12px;font-weight:normal;margin-top:4px">${title}</div></td></tr><tr><td style="padding:24px 28px;color:#1f2937;font-size:14px;line-height:1.6">${inner}</td></tr></table></td></tr></table>`;
 
 export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
   .inputValidator((d) => schema.parse(d))
@@ -73,16 +75,14 @@ export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
     try {
       const token = await graphToken();
       if (token) {
-        const rows: Array<[string, string]> = [
-          ["Nom", data.nom], ["E-mail", data.email], ["Téléphone", data.telephone], ["Pays", data.pays],
-          ["Domaine", data.domaine], ["Mode", data.mode], ["Expérience", data.experience != null ? `${data.experience} an(s)` : "—"],
-          ["Diplômes", data.diplomes || "—"], ["Disponibilités", data.disponibilite || "—"], ["CV / LinkedIn", data.lien_cv || "—"],
-          ["Présentation", data.presentation || "—"],
+        const app = { ...data, experience: data.experience ?? null, receivedAt: new Date() };
+        const pdf = await buildFormateurPdf(app);
+        const files: Attachment[] = [
+          { name: "logo-voomnet.png", contentType: "image/png", contentBytes: logoBase64(), isInline: true, contentId: LOGO_CID },
+          { name: formateurPdfFilename(app), contentType: "application/pdf", contentBytes: Buffer.from(pdf).toString("base64") },
         ];
-        const table = `<table width="100%" cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#596579;width:140px;border-bottom:1px solid #dde4ec;vertical-align:top">${k}</td><td style="border-bottom:1px solid #dde4ec;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table>`;
-        await sendMail(token, "contact@voomnetformation.ci", `Nouvelle candidature formateur — ${data.nom}`, wrap("Nouvelle candidature formateur", table), { address: data.email, name: data.nom });
-        await sendMail(token, data.email, "Votre candidature formateur — VOOMNET FORMATION",
-          wrap("Candidature reçue", `<p>Bonjour ${esc(data.nom)},</p><p>Merci pour votre candidature comme formateur en <b>${esc(data.domaine)}</b>. Notre équipe l'examine et revient vers vous rapidement.</p><p>L'équipe VOOMNET FORMATION</p>`));
+        await sendMail(token, "contact@voomnetformation.ci", `Nouvelle candidature formateur — ${data.nom}`, buildFormateurTeamEmail(app), files, { address: data.email, name: data.nom });
+        await sendMail(token, data.email, "Votre candidature formateur — VOOMNET FORMATION", buildFormateurCandidateEmail(app), files);
       }
     } catch {
       console.error("[formateur] Email notification failed");
