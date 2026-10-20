@@ -31,6 +31,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { saveCandidature } from '@/lib/candidatures.functions';
+import { createRendezVous } from '@/lib/rendezvous.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -1728,27 +1729,70 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
 
 const BOOKINGS_URL = 'https://bookings.cloud.microsoft/owa/calendar/VOOMNETFORMATION@voomnettechnology.ci/bookings/';
 
-const RendezVous = () => (
-  <div className="animate-fade-in bg-slate-50 pb-20">
-    <PageHeader
-      image={poleHebergementImg}
-      imageAlt="Prise de rendez-vous Voomnet Formation"
-      title="Prendre rendez-vous"
-      description="Choisissez le jour et l'heure qui vous conviennent pour échanger avec notre équipe d'admissions."
-    />
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <p className="text-slate-600">Réservez votre créneau directement ci-dessous. Vous recevrez une confirmation par e-mail.</p>
-        <a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#032b5f] text-white px-5 py-3 rounded-xl font-bold uppercase text-xs tracking-wider hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors whitespace-nowrap">
-          Ouvrir dans un nouvel onglet
-        </a>
-      </div>
-      <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-        <iframe src={BOOKINGS_URL} title="Prise de rendez-vous Voomnet Formation" className="block w-full h-[1100px] md:h-[1200px] border-0" loading="lazy" />
+const RendezVous = () => {
+  const [form, setForm] = useState({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '09:00', message: '' });
+  const [status, setStatus] = useState({ state: 'idle', msg: '' });
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const heures = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','14:00','14:30','15:00','15:30','16:00','16:30','17:00'];
+  const today = new Date().toISOString().slice(0, 10);
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus({ state: 'loading', msg: '' });
+    try {
+      const res = await createRendezVous({ data: form });
+      if (res.ok) {
+        setStatus({ state: 'ok', msg: res.booked
+          ? 'Votre rendez-vous est enregistré. Une confirmation vous est envoyée par e-mail.'
+          : 'Votre demande est bien reçue. Notre équipe vous contacte rapidement pour confirmer.' });
+        setForm({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '09:00', message: '' });
+      } else setStatus({ state: 'error', msg: res.error });
+    } catch {
+      setStatus({ state: 'error', msg: 'Vérifiez les champs puis réessayez.' });
+    }
+  };
+  const input = "w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#C9A44C] focus:ring-2 focus:ring-[#C9A44C]/30 outline-none bg-white";
+  const label = "block text-sm font-semibold text-[#032b5f] mb-1.5";
+  return (
+    <div className="animate-fade-in bg-slate-50 pb-20">
+      <PageHeader
+        image={poleHebergementImg}
+        imageAlt="Prise de rendez-vous Voomnet Formation"
+        title="Prendre rendez-vous"
+        description="Choisissez le jour et l'heure qui vous conviennent pour échanger avec notre équipe d'admissions."
+      />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <form onSubmit={submit} className="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 space-y-5">
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>Nom et prénom *</label><input required minLength={2} maxLength={120} className={input} value={form.nom} onChange={set('nom')} /></div>
+            <div><label className={label}>Téléphone / WhatsApp *</label><input required type="tel" minLength={6} maxLength={30} className={input} value={form.telephone} onChange={set('telephone')} /></div>
+          </div>
+          <div><label className={label}>E-mail *</label><input required type="email" maxLength={255} className={input} value={form.email} onChange={set('email')} /></div>
+          <div><label className={label}>Formation souhaitée</label>
+            <select className={input} value={form.formation} onChange={set('formation')}>
+              <option value="">— Choisir —</option>
+              {ALL_METIERS.map(m => <option key={m.id} value={m.title}>{m.title}</option>)}
+            </select>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>Date *</label><input required type="date" min={today} className={input} value={form.date} onChange={set('date')} /></div>
+            <div><label className={label}>Heure *</label>
+              <select required className={input} value={form.heure} onChange={set('heure')}>
+                {heures.map(h => <option key={h} value={h}>{h}</option>)}
+              </select>
+            </div>
+          </div>
+          <div><label className={label}>Remarques ou questions</label><textarea rows={4} maxLength={1000} className={input} value={form.message} onChange={set('message')} /></div>
+          {status.msg && (
+            <p className={`p-4 rounded-xl text-sm font-medium ${status.state === 'ok' ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-700'}`}>{status.msg}</p>
+          )}
+          <button type="submit" disabled={status.state === 'loading'} className="w-full bg-[#032b5f] text-white px-6 py-4 rounded-xl font-bold uppercase text-sm tracking-wider hover:bg-[#C9A44C] hover:text-[#032b5f] transition-colors disabled:opacity-60">
+            {status.state === 'loading' ? 'Envoi en cours…' : 'Confirmer mon rendez-vous'}
+          </button>
+        </form>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Formations = ({ setCurrentPage }) => (
   <div className="animate-fade-in bg-slate-50 pb-20">
