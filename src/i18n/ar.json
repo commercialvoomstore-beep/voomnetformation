@@ -1193,5 +1193,9 @@
   "Présentiel": "حضوري",
   "Distanciel": "عن بُعد",
   "Les deux": "كلاهما",
-  "Rejoignez notre équipe": "انضم إلى فريقنا"
+  "Rejoignez notre équipe": "انضم إلى فريقنا",
+  "CV (PDF ou Word)": "السيرة الذاتية (PDF أو Word)",
+  "Portfolio (PDF, Word ou image)": "ملف الأعمال (PDF أو Word أو صورة)",
+  "Facultatif · 1,5 Mo maximum": "اختياري · 1.5 ميغابايت كحد أقصى",
+  "Fichier trop lourd : 1,5 Mo maximum.": "الملف كبير جدًا: 1.5 ميغابايت كحد أقصى."
 }

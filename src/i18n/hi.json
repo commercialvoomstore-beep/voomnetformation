@@ -1192,5 +1192,9 @@
   "Présentiel": "कक्षा में",
   "Distanciel": "ऑनलाइन",
   "Les deux": "दोनों",
-  "Rejoignez notre équipe": "हमारी टीम से जुड़ें"
+  "Rejoignez notre équipe": "हमारी टीम से जुड़ें",
+  "CV (PDF ou Word)": "CV (PDF या Word)",
+  "Portfolio (PDF, Word ou image)": "पोर्टफोलियो (PDF, Word या चित्र)",
+  "Facultatif · 1,5 Mo maximum": "वैकल्पिक · अधिकतम 1.5 MB",
+  "Fichier trop lourd : 1,5 Mo maximum.": "फ़ाइल बहुत बड़ी है: अधिकतम 1.5 MB।"
 }

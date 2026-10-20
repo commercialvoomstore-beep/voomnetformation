@@ -31,7 +31,7 @@ import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { saveCandidature } from '@/lib/candidatures.functions';
 import { createRendezVous } from '@/lib/rendezvous.functions';
-import { envoyerCandidatureFormateur, FORMATEUR_PAYS, FORMATEUR_DOMAINES, FORMATEUR_MODES } from '@/lib/formateurs.functions';
+import { envoyerCandidatureFormateur, MAX_FILE_BYTES, FORMATEUR_PAYS, FORMATEUR_DOMAINES, FORMATEUR_MODES } from '@/lib/formateurs.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
 import { FAQS } from './faq-data';
@@ -1812,8 +1812,16 @@ const RendezVous = () => {
 };
 
 const DevenirFormateur = () => {
-  const empty = { nom: '', telephone: '', email: '', pays: "Côte d'Ivoire", domaine: '', mode: '', experience: '', diplomes: '', disponibilite: '', lien_cv: '', presentation: '', consentement: false, website: '' };
+  const empty = { nom: '', telephone: '', email: '', pays: "Côte d'Ivoire", domaine: '', mode: '', experience: '', diplomes: '', disponibilite: '', lien_cv: '', presentation: '', consentement: false, website: '', cv: null, portfolio: null };
   const [form, setForm] = useState(empty);
+  const pickFile = (k) => (e) => {
+    const file = e.target.files?.[0];
+    if (!file) { setForm((f) => ({ ...f, [k]: null })); return; }
+    if (file.size > MAX_FILE_BYTES) { e.target.value = ''; setStatus({ state: 'error', msg: 'Fichier trop lourd : 1,5 Mo maximum.' }); return; }
+    const reader = new FileReader();
+    reader.onload = () => setForm((f) => ({ ...f, [k]: { name: file.name, type: file.type, base64: String(reader.result).split(',')[1] || '' } }));
+    reader.readAsDataURL(file);
+  };
   const [phoneKey, setPhoneKey] = useState(0);
   const [status, setStatus] = useState({ state: 'idle', msg: '' });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
@@ -1826,7 +1834,7 @@ const DevenirFormateur = () => {
       const res = await envoyerCandidatureFormateur({ data: { ...form, experience: form.experience === '' ? null : Number(form.experience) } });
       if (res.ok) {
         setStatus({ state: 'ok', msg: 'Merci ! Votre candidature est bien reçue. Notre équipe vous recontacte rapidement.' });
-        setForm(empty); setPhoneKey((k) => k + 1);
+        setForm(empty); setPhoneKey((k) => k + 1); e.target.reset();
       } else setStatus({ state: 'error', msg: res.error });
     } catch {
       setStatus({ state: 'error', msg: 'Vérifiez les champs puis réessayez.' });
@@ -1872,6 +1880,14 @@ const DevenirFormateur = () => {
           <div className="grid sm:grid-cols-2 gap-5">
             <div><label className={label}>Années d'expérience</label><input type="number" min={0} max={60} className={input} value={form.experience} onChange={set('experience')} /></div>
             <div><label className={label}>Lien CV ou LinkedIn</label><input type="url" maxLength={500} placeholder="https://" className={input} value={form.lien_cv} onChange={set('lien_cv')} /></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label className={label}>CV (PDF ou Word)</label>
+              <input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={pickFile('cv')} className={`${input} file:mr-3 file:rounded-lg file:border-0 file:bg-[#032b5f] file:px-3 file:py-1.5 file:text-white file:text-sm text-sm`} />
+              <p className="text-xs text-slate-500 mt-1">Facultatif · 1,5 Mo maximum</p></div>
+            <div><label className={label}>Portfolio (PDF, Word ou image)</label>
+              <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" onChange={pickFile('portfolio')} className={`${input} file:mr-3 file:rounded-lg file:border-0 file:bg-[#032b5f] file:px-3 file:py-1.5 file:text-white file:text-sm text-sm`} />
+              <p className="text-xs text-slate-500 mt-1">Facultatif · 1,5 Mo maximum</p></div>
           </div>
           <div><label className={label}>Diplômes et certifications</label><textarea rows={3} maxLength={1000} className={input} value={form.diplomes} onChange={set('diplomes')} /></div>
           <div><label className={label}>Disponibilités</label><input maxLength={300} className={input} value={form.disponibilite} onChange={set('disponibilite')} /></div>

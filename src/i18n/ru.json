@@ -1192,5 +1192,9 @@
   "Présentiel": "Очно",
   "Distanciel": "Дистанционно",
   "Les deux": "Оба варианта",
-  "Rejoignez notre équipe": "Присоединяйтесь к нам"
+  "Rejoignez notre équipe": "Присоединяйтесь к нам",
+  "CV (PDF ou Word)": "Резюме (PDF или Word)",
+  "Portfolio (PDF, Word ou image)": "Портфолио (PDF, Word или изображение)",
+  "Facultatif · 1,5 Mo maximum": "Необязательно · не более 1,5 МБ",
+  "Fichier trop lourd : 1,5 Mo maximum.": "Файл слишком большой: не более 1,5 МБ."
 }

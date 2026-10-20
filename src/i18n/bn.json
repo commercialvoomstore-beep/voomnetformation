@@ -1192,5 +1192,9 @@
   "Présentiel": "সরাসরি",
   "Distanciel": "অনলাইন",
   "Les deux": "উভয়",
-  "Rejoignez notre équipe": "আমাদের দলে যোগ দিন"
+  "Rejoignez notre équipe": "আমাদের দলে যোগ দিন",
+  "CV (PDF ou Word)": "CV (PDF বা Word)",
+  "Portfolio (PDF, Word ou image)": "পোর্টফোলিও (PDF, Word বা ছবি)",
+  "Facultatif · 1,5 Mo maximum": "ঐচ্ছিক · সর্বোচ্চ 1.5 MB",
+  "Fichier trop lourd : 1,5 Mo maximum.": "ফাইলটি খুব বড়: সর্বোচ্চ 1.5 MB।"
 }

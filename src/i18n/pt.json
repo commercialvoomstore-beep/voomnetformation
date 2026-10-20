@@ -1192,5 +1192,9 @@
   "Présentiel": "Presencial",
   "Distanciel": "À distância",
   "Les deux": "Ambos",
-  "Rejoignez notre équipe": "Junte-se à nossa equipa"
+  "Rejoignez notre équipe": "Junte-se à nossa equipa",
+  "CV (PDF ou Word)": "CV (PDF ou Word)",
+  "Portfolio (PDF, Word ou image)": "Portefólio (PDF, Word ou imagem)",
+  "Facultatif · 1,5 Mo maximum": "Opcional · 1,5 MB no máximo",
+  "Fichier trop lourd : 1,5 Mo maximum.": "Ficheiro demasiado grande: 1,5 MB no máximo."
 }
