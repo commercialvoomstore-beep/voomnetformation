@@ -16,3 +16,4 @@
 - [x] Renommer la formation Cuisine en « Formation de Cuisinier(e) » sur tout le site et dans toutes les langues.
 - [x] Conserver « Cuisinier » dans les titres et utiliser « Formation de Cuisinier(e) » uniquement dans les descriptions.
 - [x] Permettre aux cinq membres indiqués de recevoir une notification après une réservation Microsoft Bookings réussie (test du formulaire et acceptation Microsoft vérifiés).
+- [x] Soigner l’e-mail de rendez-vous et joindre un récapitulatif PDF (présentation contrôlée, longues lignes corrigées, envoi aux cinq membres accepté par Microsoft).

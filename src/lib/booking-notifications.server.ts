@@ -1,4 +1,7 @@
 // Server-only: notify the requested members without assigning them to the appointment.
+import { buildBookingEmail } from "./booking-email";
+import { buildBookingPdf } from "./booking-pdf";
+import { bookingPdfFilename, type BookingNotification } from "./booking-document";
 const NOTIFICATION_SENDER = "contact@voomnetformation.ci";
 const NOTIFICATION_RECIPIENTS = [
   "audrey.tade@voomnetformation.ci",
@@ -8,17 +11,6 @@ const NOTIFICATION_RECIPIENTS = [
   "falone.keke@voomnetformation.ci",
 ];
 
-type BookingNotification = {
-  bookingId: string | null;
-  nom: string;
-  email: string;
-  telephone: string;
-  formation: string;
-  message: string;
-  start: Date;
-  end: Date;
-};
-
 /** Graph 202 means accepted for sending, not confirmed delivery to recipients. */
 export async function notifyBookingMembers(
   accessToken: string,
@@ -27,28 +19,8 @@ export async function notifyBookingMembers(
 ): Promise<boolean> {
   if (!booking.bookingId) return false;
 
-  const formatDate = new Intl.DateTimeFormat("fr-FR", {
-    dateStyle: "full", timeZone: "Africa/Abidjan",
-  });
-  const formatTime = new Intl.DateTimeFormat("fr-FR", {
-    hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan",
-  });
-  const text = [
-    "Un nouveau rendez-vous a été réservé sur le site VOOMNET FORMATION.",
-    "",
-    `Nom : ${booking.nom}`,
-    `Date : ${formatDate.format(booking.start)}`,
-    `Horaire : ${formatTime.format(booking.start)} – ${formatTime.format(booking.end)} (Abidjan)`,
-    `E-mail : ${booking.email}`,
-    `Téléphone : ${booking.telephone}`,
-    booking.formation ? `Formation : ${booking.formation}` : "",
-    booking.message ? `Message : ${booking.message}` : "",
-    "",
-    `Référence Microsoft Bookings : ${booking.bookingId}`,
-    "Consulter le calendrier : https://bookings.cloud.microsoft/bookings/homepage",
-  ].filter((line) => line !== "").join("\n");
-
   try {
+    const pdf = await buildBookingPdf(booking);
     const response = await fetcher(
       `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(NOTIFICATION_SENDER)}/sendMail`,
       {
@@ -57,7 +29,13 @@ export async function notifyBookingMembers(
         body: JSON.stringify({
           message: {
             subject: "Nouveau rendez-vous — VOOMNET FORMATION",
-            body: { contentType: "Text", content: text },
+            body: { contentType: "HTML", content: buildBookingEmail(booking) },
+            attachments: [{
+              "@odata.type": "#microsoft.graph.fileAttachment",
+              name: bookingPdfFilename(booking),
+              contentType: "application/pdf",
+              contentBytes: Buffer.from(pdf).toString("base64"),
+            }],
             toRecipients: NOTIFICATION_RECIPIENTS.map((address) => ({ emailAddress: { address } })),
             replyTo: [{ emailAddress: { address: booking.email, name: booking.nom } }],
           },
