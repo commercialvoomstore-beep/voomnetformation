@@ -71,6 +71,45 @@ export type Database = {
         }
         Relationships: []
       }
+      rendez_vous: {
+        Row: {
+          bookings_id: string | null
+          bookings_status: string
+          created_at: string
+          date_souhaitee: string
+          email: string
+          formation: string | null
+          id: string
+          message: string | null
+          nom: string
+          telephone: string
+        }
+        Insert: {
+          bookings_id?: string | null
+          bookings_status?: string
+          created_at?: string
+          date_souhaitee: string
+          email: string
+          formation?: string | null
+          id?: string
+          message?: string | null
+          nom: string
+          telephone: string
+        }
+        Update: {
+          bookings_id?: string | null
+          bookings_status?: string
+          created_at?: string
+          date_souhaitee?: string
+          email?: string
+          formation?: string | null
+          id?: string
+          message?: string | null
+          nom?: string
+          telephone?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
