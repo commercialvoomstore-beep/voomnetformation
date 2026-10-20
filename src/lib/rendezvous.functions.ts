@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { neonSql } from "./neon.server";
 import { notifyBookingMembers } from "./booking-notifications.server";
+import { rendezVousEnd } from "./rendezvous-time";
 
 const BUSINESS_ID = "VOOMNETFORMATION@voomnettechnology.ci";
 
@@ -23,7 +24,7 @@ export const createRendezVous = createServerFn({ method: "POST" })
     if (isNaN(start.getTime()) || start.getTime() < Date.now()) {
       return { ok: false as const, error: "Date invalide ou passée." };
     }
-    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const end = rendezVousEnd(start);
 
     let row: { id: string } | null = null;
     try {
