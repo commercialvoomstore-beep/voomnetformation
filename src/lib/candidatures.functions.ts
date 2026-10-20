@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { candidatureSchema } from "./mail.functions";
+import { neonSql } from "./neon.server";
 
 export const STATUTS = ["nouveau", "contacté", "inscrit", "refusé"] as const;
 
@@ -24,13 +25,6 @@ export type Candidature = {
   statut: string;
   created_at: string;
 };
-
-async function getSql() {
-  const url = process.env["DATABASE_URL"];
-  if (!url) throw new Error("DATABASE_URL is not configured");
-  const { neon } = await import("@neondatabase/serverless");
-  return neon(url);
-}
 
 /**
  * Admin access still relies on the existing Supabase login and its `user_roles`
@@ -65,31 +59,27 @@ const requireAdmin = createMiddleware({ type: "function" }).server(async ({ next
 export const saveCandidature = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => candidatureSchema.parse(input))
   .handler(async ({ data }) => {
-    const sql = await getSql();
-    const [row] = await sql`
-      INSERT INTO candidatures (
-        nom, prenoms, date_naissance, lieu_naissance, nationalite, niveau_etude, sexe,
-        adresse, ville, email, telephone, telephone_secondaire, specialisation
-      ) VALUES (
-        ${data.nom}, ${data.prenoms}, ${data.date_naissance || null}, ${data.lieu_naissance ?? null},
-        ${data.nationalite ?? null}, ${data.niveau_etude ?? null}, ${data.sexe ?? null},
-        ${data.adresse ?? null}, ${data.ville ?? null}, ${data.email}, ${data.telephone},
-        ${data.telephone_secondaire ?? null}, ${data.specialisation}
-      )
-      RETURNING id`;
+    const [row] = await neonSql(
+      `INSERT INTO candidatures (nom, prenoms, date_naissance, lieu_naissance, nationalite, niveau_etude, sexe,
+        adresse, ville, email, telephone, telephone_secondaire, specialisation)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id`,
+      [data.nom, data.prenoms, data.date_naissance || null, data.lieu_naissance ?? null,
+        data.nationalite ?? null, data.niveau_etude ?? null, data.sexe ?? null,
+        data.adresse ?? null, data.ville ?? null, data.email, data.telephone,
+        data.telephone_secondaire ?? null, data.specialisation],
+    );
     return { id: row?.["id"] as string };
   });
 
 export const listCandidatures = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
   .handler(async () => {
-    const sql = await getSql();
-    const rows = await sql`
-      SELECT id, nom, prenoms, to_char(date_naissance, 'YYYY-MM-DD') AS date_naissance,
+    const rows = await neonSql(
+      `SELECT id, nom, prenoms, to_char(date_naissance, 'YYYY-MM-DD') AS date_naissance,
         lieu_naissance, nationalite, niveau_etude, sexe, adresse, ville, email, telephone,
         telephone_secondaire, specialisation, statut, created_at
-      FROM candidatures
-      ORDER BY created_at DESC`;
+       FROM candidatures ORDER BY created_at DESC LIMIT 2000`,
+    );
     return rows.map((r) => ({
       ...r,
       created_at: new Date(r["created_at"] as string).toISOString(),
@@ -102,7 +92,6 @@ export const updateCandidatureStatut = createServerFn({ method: "POST" })
     z.object({ id: z.string().uuid(), statut: z.enum(STATUTS) }).parse(input),
   )
   .handler(async ({ data }) => {
-    const sql = await getSql();
-    await sql`UPDATE candidatures SET statut = ${data.statut} WHERE id = ${data.id}`;
+    await neonSql("UPDATE candidatures SET statut = $1 WHERE id = $2", [data.statut, data.id]);
     return { ok: true as const };
   });

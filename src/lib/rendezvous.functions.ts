@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { neonSql } from "./neon.server";
 
 const BUSINESS_ID = "VOOMNETFORMATION@voomnettechnology.ci";
 
@@ -23,16 +24,17 @@ export const createRendezVous = createServerFn({ method: "POST" })
     }
     const end = new Date(start.getTime() + 30 * 60 * 1000);
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row } = await supabaseAdmin
-      .from("rendez_vous")
-      .insert({
-        nom: data.nom, email: data.email, telephone: data.telephone,
-        formation: data.formation || null, date_souhaitee: start.toISOString(),
-        message: data.message || null,
-      })
-      .select("id")
-      .single();
+    let row: { id: string } | null = null;
+    try {
+      const rows = await neonSql(
+        `INSERT INTO rendez_vous (nom, email, telephone, formation, date_souhaitee, message)
+         VALUES ($1,$2,$3,$4,$5::timestamptz,$6) RETURNING id`,
+        [data.nom, data.email, data.telephone, data.formation || null, start.toISOString(), data.message || null],
+      );
+      row = rows[0] ? { id: String(rows[0]["id"]) } : null;
+    } catch (e) {
+      console.error("[rendez-vous] Neon save error:", e instanceof Error ? e.message : e);
+    }
 
     let bookingsOk = false;
     let bookingsId: string | null = null;
@@ -88,9 +90,9 @@ export const createRendezVous = createServerFn({ method: "POST" })
     }
 
     if (row?.id) {
-      await supabaseAdmin.from("rendez_vous")
-        .update({ bookings_status: bookingsOk ? "booked" : "failed", bookings_id: bookingsId })
-        .eq("id", row.id);
+      await neonSql("UPDATE rendez_vous SET bookings_status = $1, bookings_id = $2 WHERE id = $3", [
+        bookingsOk ? "booked" : "failed", bookingsId, row.id,
+      ]).catch((e) => console.error("[rendez-vous] Neon update error:", e));
     }
     if (!row && !bookingsOk) return { ok: false as const, error: "Envoi impossible, réessayez." };
     return { ok: true as const, booked: bookingsOk };
