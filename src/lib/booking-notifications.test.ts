@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { notifyBookingMembers } from "./booking-notifications.server";
 import { rendezVousEnd } from "./rendezvous-time";
+import { PDFDocument } from "pdf-lib";
 
 const booking = {
   bookingId: "booking-test-id",
@@ -36,6 +37,21 @@ describe("Notifications aux membres Bookings", () => {
     const fetcher = vi.fn<typeof fetch>();
     expect(await notifyBookingMembers("test-token", { ...booking, bookingId: null }, fetcher)).toBe(false);
     expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("joint un PDF A4 de sauvegarde au rendez-vous envoyé", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 202 }));
+    await notifyBookingMembers("test-token", booking, fetcher);
+    const call = fetcher.mock.calls[0];
+    if (!call) throw new Error("E-mail non envoyé");
+    const payload = JSON.parse(String(call[1]?.body));
+    expect(payload.message.attachments).toHaveLength(1);
+    const attachment = payload.message.attachments[0];
+    expect(attachment.contentType).toBe("application/pdf");
+    expect(attachment.name).toBe("Rendez-vous-2026-12-30-Candidat-test.pdf");
+    const pdf = await PDFDocument.load(Buffer.from(attachment.contentBytes, "base64"));
+    expect(pdf.getPageCount()).toBe(1);
+    expect(pdf.getPage(0).getSize().width).toBeCloseTo(595.28);
   });
 
   it("ne relance pas une réservation si Microsoft refuse l'e-mail", async () => {
