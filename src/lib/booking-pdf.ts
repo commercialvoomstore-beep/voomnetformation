@@ -13,7 +13,7 @@ export async function buildBookingPdf(booking: BookingNotification): Promise<Uin
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const logo = await pdf.embedPng(Buffer.from(logoDataUrl.split(",")[1] ?? "", "base64"));
-  const c = Object.fromEntries(Object.entries(bookingTheme).map(([key, value]) => [key, color(value)]));
+  const c = { navy: color(bookingTheme.navy), gold: color(bookingTheme.gold), muted: color(bookingTheme.muted) };
   let page = pdf.addPage([595.28, 841.89]);
   let y = 0;
   let count = 0;
@@ -36,9 +36,14 @@ export async function buildBookingPdf(booking: BookingNotification): Promise<Uin
     const font = heavy ? bold : regular;
     for (const paragraph of value.split(/\r?\n/)) {
       let current = "";
-      for (const char of printable(paragraph)) {
-        if (font.widthOfTextAtSize(current + char, size) > 507) { line(current, size, heavy); current = char; }
-        else current += char;
+      for (const word of printable(paragraph).split(/\s+/)) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (font.widthOfTextAtSize(candidate, size) <= 507) { current = candidate; continue; }
+        if (current) { line(current, size, heavy); current = ""; }
+        for (const char of word) {
+          if (font.widthOfTextAtSize(current + char, size) > 507) { line(current, size, heavy); current = ""; }
+          current += char;
+        }
       }
       line(current, size, heavy);
     }

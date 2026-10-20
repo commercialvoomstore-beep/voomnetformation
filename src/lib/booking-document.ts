@@ -19,10 +19,11 @@ export function bookingDetails(booking: BookingNotification) {
   const time = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" });
   const hours = `${time.format(booking.start)} – ${time.format(booking.end)} (Abidjan)`;
   const duration = `${Math.round((booking.end.getTime() - booking.start.getTime()) / 60000)} minutes`;
-  return { date, hours, duration, rows: [
+  const rows: Array<[string, string]> = [
     ["Nom et prénom", booking.nom], ["E-mail", booking.email], ["Téléphone", booking.telephone],
     ["Formation souhaitée", booking.formation || "Non précisée"],
-  ] };
+  ];
+  return { date, hours, duration, rows };
 }
 
 export function bookingPdfFilename(booking: BookingNotification) {
