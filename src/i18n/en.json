@@ -1192,5 +1192,9 @@
   "Présentiel": "On-site",
   "Distanciel": "Remote",
   "Les deux": "Both",
-  "Rejoignez notre équipe": "Join our team"
+  "Rejoignez notre équipe": "Join our team",
+  "CV (PDF ou Word)": "CV (PDF or Word)",
+  "Portfolio (PDF, Word ou image)": "Portfolio (PDF, Word or image)",
+  "Facultatif · 1,5 Mo maximum": "Optional · 1.5 MB maximum",
+  "Fichier trop lourd : 1,5 Mo maximum.": "File too large: 1.5 MB maximum."
 }

@@ -5,7 +5,7 @@ import { bookingTheme as c } from "./booking-document";
 
 export type FormateurApplication = {
   nom: string; email: string; telephone: string; pays: string; domaine: string; mode: string;
-  experience: number | null; diplomes: string; disponibilite: string; lien_cv: string; presentation: string;
+  experience: number | null; diplomes: string; disponibilite: string; lien_cv: string; presentation: string; cvFile?: string; portfolioFile?: string;
   receivedAt: Date;
 };
 
@@ -22,6 +22,8 @@ export function formateurRows(a: FormateurApplication): Array<[string, string]> 
     ["Années d'expérience", a.experience != null ? `${a.experience} an${a.experience > 1 ? "s" : ""}` : "Non précisé"],
     ["Diplômes et certifications", a.diplomes || "Non précisé"], ["Disponibilités", a.disponibilite || "Non précisé"],
     ["CV / LinkedIn", a.lien_cv || "Non fourni"],
+    ["Fichier CV", a.cvFile ? `${a.cvFile} (joint)` : "Non fourni"],
+    ["Portfolio", a.portfolioFile ? `${a.portfolioFile} (joint)` : "Non fourni"],
   ];
 }
 

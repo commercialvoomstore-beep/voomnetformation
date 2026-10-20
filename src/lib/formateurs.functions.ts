@@ -7,6 +7,14 @@ export const FORMATEUR_PAYS = ["Côte d'Ivoire", "Bénin", "Burkina Faso", "Cap-
 export const FORMATEUR_DOMAINES = ["Hébergement", "Restauration", "Barman", "Réception / Réservation", "Langues & Communication", "Management"] as const;
 export const FORMATEUR_MODES = ["Présentiel", "Distanciel", "Les deux"] as const;
 
+// Optional uploads, kept small so the team email with attachments stays under Microsoft's 4 MB sendMail limit.
+export const MAX_FILE_BYTES = 1.5 * 1024 * 1024;
+const fileSchema = (types: string[]) => z.object({
+  name: z.string().trim().min(1).max(200),
+  type: z.string().refine((t) => types.includes(t), "type"),
+  base64: z.string().max(Math.ceil(MAX_FILE_BYTES / 3) * 4 + 4).regex(/^[A-Za-z0-9+/=]+$/),
+}).nullable().optional().default(null);
+
 const schema = z.object({
   nom: z.string().trim().min(2).max(120),
   telephone: z.string().trim().min(6).max(30),
@@ -20,6 +28,8 @@ const schema = z.object({
   lien_cv: z.string().trim().max(500).refine((v) => !v || v.startsWith("https://"), "https").optional().default(""),
   presentation: z.string().trim().max(1500).optional().default(""),
   consentement: z.literal(true),
+  cv: fileSchema(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]),
+  portfolio: fileSchema(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png"]),
   website: z.string().optional().default(""), // honeypot
 });
 
@@ -62,10 +72,12 @@ export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
     if (data.website) return { ok: true as const }; // bot: pretend success
     try {
       await neonSql(
-        `INSERT INTO candidatures_formateurs (nom, email, telephone, pays, domaine, mode_formation, annees_experience, diplomes, disponibilite, lien_cv, presentation)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+        `INSERT INTO candidatures_formateurs (nom, email, telephone, pays, domaine, mode_formation, annees_experience, diplomes, disponibilite, lien_cv, presentation, cv_nom, cv_type, cv_fichier, portfolio_nom, portfolio_type, portfolio_fichier)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,decode($14,'base64'),$15,$16,decode($17,'base64'))`,
         [data.nom, data.email, data.telephone, data.pays, data.domaine, data.mode, data.experience ?? null,
-          data.diplomes || null, data.disponibilite || null, data.lien_cv || null, data.presentation || null],
+          data.diplomes || null, data.disponibilite || null, data.lien_cv || null, data.presentation || null,
+          data.cv?.name ?? null, data.cv?.type ?? null, data.cv?.base64 ?? null,
+          data.portfolio?.name ?? null, data.portfolio?.type ?? null, data.portfolio?.base64 ?? null],
       );
     } catch (e) {
       console.error("[formateur] Neon save error:", e instanceof Error ? e.message : e);
@@ -75,13 +87,14 @@ export const envoyerCandidatureFormateur = createServerFn({ method: "POST" })
     try {
       const token = await graphToken();
       if (token) {
-        const app = { ...data, experience: data.experience ?? null, receivedAt: new Date() };
+        const app = { ...data, experience: data.experience ?? null, receivedAt: new Date(), cvFile: data.cv?.name ?? "", portfolioFile: data.portfolio?.name ?? "" };
+        const uploads: Attachment[] = [data.cv, data.portfolio].filter((f) => !!f).map((f) => ({ name: f!.name, contentType: f!.type, contentBytes: f!.base64 }));
         const pdf = await buildFormateurPdf(app);
         const files: Attachment[] = [
           { name: "logo-voomnet.png", contentType: "image/png", contentBytes: logoBase64(), isInline: true, contentId: LOGO_CID },
           { name: formateurPdfFilename(app), contentType: "application/pdf", contentBytes: Buffer.from(pdf).toString("base64") },
         ];
-        await sendMail(token, "contact@voomnetformation.ci", `Nouvelle candidature formateur — ${data.nom}`, buildFormateurTeamEmail(app), files, { address: data.email, name: data.nom });
+        await sendMail(token, "contact@voomnetformation.ci", `Nouvelle candidature formateur — ${data.nom}`, buildFormateurTeamEmail(app), [...files, ...uploads], { address: data.email, name: data.nom });
         await sendMail(token, data.email, "Votre candidature formateur — VOOMNET FORMATION", buildFormateurCandidateEmail(app), files);
       }
     } catch {
