@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Candidatures and rendez-vous are stored in Neon via src/lib/neon.server.ts (connector gateway on Lovable, DATABASE_URL on Vercel); Lovable Cloud only handles admin auth/roles. Why: the Vercel deployment uses the same Neon data.
