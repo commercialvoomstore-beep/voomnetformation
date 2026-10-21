@@ -8,9 +8,9 @@ describe("Rendez-vous en présentiel", () => {
 
   it("transmet les instructions de présentiel dans le champ envoyé au demandeur", () => {
     const payload = JSON.parse(JSON.stringify(inPersonBooking));
-    expect(payload.additionalInformation).toBe(inPersonBooking.additionalInformation);
-    expect(payload.additionalInformation).not.toBeUndefined();
-    expect(payload.serviceLocation.displayName).toBe(inPersonBooking.serviceLocation.displayName);
+    expect(typeof payload.additionalInformation).toBe("string");
+    expect(payload.additionalInformation.trim().length).toBeGreaterThan(0);
+    expect(payload).not.toHaveProperty("serviceNotes");
     expect(payload).not.toHaveProperty("joinWebUrl");
   });
 });
