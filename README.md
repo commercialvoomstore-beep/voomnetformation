@@ -262,6 +262,9 @@ seconde barre de défilement.
 5. Les cinq membres concernés reçoivent une notification : e-mail HTML mis en forme
    (thème marine `#032b5f` / or `#C9A44C`, lisible dans Outlook) avec en pièce jointe un
    **récapitulatif PDF A4 paginé** portant le logo et la référence du rendez-vous.
+   L'e-mail et le PDF mentionnent l'adresse du centre — **Cocody Angré 9ème tranche star 14 –
+   lot 320 ilot 15, 01 BP Abidjan 01, 12797** — avec un lien Google Maps
+   (`https://maps.app.goo.gl/UNgfRNC2MFDieoE47`).
 6. Le statut (`booked` / `failed`) et la référence Microsoft sont réécrits dans Neon.
 
 Un échec d'e-mail ne relance ni n'annule jamais la réservation : le rendez-vous reste acquis.
@@ -380,6 +383,12 @@ mettre la nouvelle version en ligne.
 ---
 
 ## Journal des modifications récentes
+
+- **Adresse de VOOMNET FORMATION dans les e-mails et PDF** : Cocody Angré 9ème tranche
+  star 14 – lot 320 ilot 15, 01 BP Abidjan 01, 12797, avec un lien Google Maps
+  (`https://maps.app.goo.gl/UNgfRNC2MFDieoE47`) ; présente dans la notification de
+  rendez-vous (e-mail + PDF), les e-mails formateur (équipe et candidat, e-mail + PDF),
+  et les e-mails et PDF de candidature.
 
 - **Page Devenir formateur** : formulaire complet de candidature à l'enseignement, traduit dans
   les 10 langues, dossiers enregistrés dans Neon (`candidatures_formateurs`) et notifications

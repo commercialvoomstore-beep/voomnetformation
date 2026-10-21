@@ -96,7 +96,7 @@ function drawFooter(page: PDFPage, fonts: Fonts) {
   page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: 44, color: NAVY });
   page.drawRectangle({ x: 0, y: 44, width: PAGE_W, height: 1.5, color: GOLD });
   drawCentered(page, "VOOMNET FORMATION", 25, fonts.serifBold, 10, WHITE, 3);
-  drawCentered(page, "contact@voomnetformation.ci  ·  voomnetformation.ci", 12, fonts.sans, 8, GOLD, 0.6);
+  drawCentered(page, "contact@voomnetformation.ci  ·  voomnetformation.ci  ·  Cocody Angré 9ème tranche star 14 – lot 320 ilot 15, 01 BP Abidjan 01, 12797", 12, fonts.sans, 7, GOLD, 0.6);
 }
 
 /** A4 candidature sheet matching the notification email's navy / gold design. */

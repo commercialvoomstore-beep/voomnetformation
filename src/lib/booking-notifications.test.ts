@@ -31,6 +31,9 @@ describe("Notifications aux membres Bookings", () => {
     ]);
     expect(payload.message.body.content).toContain("booking-test-id");
     expect(payload.message.body.content).toContain("09:00 – 10:30 (Abidjan)");
+    expect(payload.message.body.content).toContain("Cocody Angré 9ème tranche star 14 – lot 320 ilot 15");
+    expect(payload.message.body.content).toContain("01 BP Abidjan 01, 12797");
+    expect(payload.message.body.content).toContain("https://maps.app.goo.gl/UNgfRNC2MFDieoE47");
   });
 
   it("n'envoie pas de notification sans réservation Microsoft créée", async () => {

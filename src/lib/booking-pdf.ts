@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import logoDataUrl from "../assets/logo-voomnet-pdf.png?inline";
-import { bookingDetails, bookingTheme, type BookingNotification } from "./booking-document";
+import { bookingDetails, bookingTheme, VOOMNET_ADDRESS, type BookingNotification } from "./booking-document";
 
 const color = (hex: string) => rgb(parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255);
 // Same WinAnsi font convention as the existing candidature PDF, including French accents.
@@ -23,6 +23,7 @@ export async function buildBookingPdf(booking: BookingNotification): Promise<Uin
     page.drawText("RÉCAPITULATIF DE RENDEZ-VOUS", { x: 290, y: 787, size: 10, font: bold, color: c.navy });
     page.drawRectangle({ x: 44, y: 741, width: 507, height: 3, color: c.gold });
     page.drawText("VOOMNET FORMATION · contact@voomnetformation.ci", { x: 44, y: 31, size: 8, font: regular, color: c.muted });
+    page.drawText(printable(VOOMNET_ADDRESS), { x: 44, y: 20, size: 8, font: regular, color: c.muted });
     page.drawText(`Page ${count}`, { x: 516, y: 31, size: 8, font: regular, color: c.muted });
     y = 712;
   };

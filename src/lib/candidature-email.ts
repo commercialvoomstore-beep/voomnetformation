@@ -156,6 +156,8 @@ export function buildCandidatureEmail(data: Candidature, receivedAt = new Date()
       <div style="font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED};padding-top:10px;">
         Message envoyé automatiquement depuis le formulaire de candidature de
         <a href="https://www.voomnetformation.ci" style="color:${NAVY};text-decoration:none;border-bottom:1px solid ${GOLD};">voomnetformation.ci</a>.<br>
+        Cocody Angré 9ème tranche star 14 – lot 320 ilot 15 · 01 BP Abidjan 01, 12797 ·
+        <a href="https://maps.app.goo.gl/UNgfRNC2MFDieoE47" style="color:${NAVY};text-decoration:none;border-bottom:1px solid ${GOLD};">Itinéraire Google Maps</a>.<br>
         Répondez directement à cet email pour écrire au candidat.
       </div>
     </td></tr>

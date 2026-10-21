@@ -1,7 +1,7 @@
 // Shared rendering for trainer-application emails (Outlook-safe tables) and the archive PDF.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import logoDataUrl from "../assets/logo-voomnet-pdf.png?inline";
-import { bookingTheme as c } from "./booking-document";
+import { bookingTheme as c, VOOMNET_ADDRESS, VOOMNET_MAPS_URL } from "./booking-document";
 
 export type FormateurApplication = {
   nom: string; email: string; telephone: string; pays: string; domaine: string; mode: string;
@@ -42,7 +42,8 @@ const shell = (title: string, body: string) => `<!doctype html><html lang="fr"><
 <tr><td style="height:4px;line-height:4px;font-size:0;background:${c.gold}">&nbsp;</td></tr>
 ${body}
 <tr><td class="inset" bgcolor="${c.navy}" style="padding:24px 40px;color:#cfd8e6;font-size:12px;line-height:1.7">
-<strong style="color:${c.paper};font-size:13px;letter-spacing:1px">VOOMNET FORMATION</strong><br>Institut d'excellence · Hôtellerie · Restauration · Tourisme<br>Abidjan, Côte d'Ivoire · +225 05 01 69 02 02<br>
+<strong style="color:${c.paper};font-size:13px;letter-spacing:1px">VOOMNET FORMATION</strong><br>Institut d'excellence · Hôtellerie · Restauration · Tourisme<br>${VOOMNET_ADDRESS}<br>
+<a href="${VOOMNET_MAPS_URL}" style="color:${c.gold};text-decoration:none">Itinéraire Google Maps</a> · Abidjan, Côte d'Ivoire · +225 05 01 69 02 02<br>
 <a href="https://www.voomnetformation.ci" style="color:${c.gold};text-decoration:none">www.voomnetformation.ci</a> &nbsp;·&nbsp; <a href="mailto:contact@voomnetformation.ci" style="color:${c.gold};text-decoration:none">contact@voomnetformation.ci</a></td></tr>
 </table></td></tr></table></body></html>`;
 
@@ -102,6 +103,7 @@ export async function buildFormateurPdf(a: FormateurApplication): Promise<Uint8A
     page.drawText(rec, { x: 551 - regular.widthOfTextAtSize(rec, 8), y: 776, size: 8, font: regular, color: k.muted });
     page.drawRectangle({ x: X, y: 741, width: W, height: 3, color: k.gold });
     page.drawText("VOOMNET FORMATION · contact@voomnetformation.ci · www.voomnetformation.ci", { x: X, y: 31, size: 8, font: regular, color: k.muted });
+    page.drawText(printable(VOOMNET_ADDRESS), { x: X, y: 20, size: 8, font: regular, color: k.muted });
     page.drawText(`Page ${count}`, { x: 516, y: 31, size: 8, font: regular, color: k.muted });
     y = 712;
   };
