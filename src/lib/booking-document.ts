@@ -14,6 +14,9 @@ export const bookingTheme = {
   background: "#f2f5f8", muted: "#596579", line: "#dde4ec", pale: "#edf3fa",
 };
 
+export const VOOMNET_ADDRESS = "Cocody Angré 9ème tranche star 14 – lot 320 ilot 15, 01 BP Abidjan 01, 12797";
+export const VOOMNET_MAPS_URL = "https://maps.app.goo.gl/UNgfRNC2MFDieoE47";
+
 export function bookingDetails(booking: BookingNotification) {
   const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "Africa/Abidjan" }).format(booking.start);
   const time = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" });
