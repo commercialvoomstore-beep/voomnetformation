@@ -20,6 +20,7 @@ export function bookingDetails(booking: BookingNotification) {
   const hours = `${time.format(booking.start)} – ${time.format(booking.end)} (Abidjan)`;
   const duration = `${Math.round((booking.end.getTime() - booking.start.getTime()) / 60000)} minutes`;
   const rows: Array<[string, string]> = [
+    ["Modalité du rendez-vous", "En présentiel (pas de visioconférence)"],
     ["Nom et prénom", booking.nom], ["E-mail", booking.email], ["Téléphone", booking.telephone],
     ["Formation souhaitée", booking.formation || "Non précisée"],
   ];

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { neonSql } from "./neon.server";
 import { notifyBookingMembers } from "./booking-notifications.server";
 import { rendezVousEnd } from "./rendezvous-time";
+import { inPersonBooking } from "./booking-meeting";
 
 const BUSINESS_ID = "VOOMNETFORMATION@voomnettechnology.ci";
 
@@ -71,6 +72,7 @@ export const createRendezVous = createServerFn({ method: "POST" })
         method: "POST",
         headers: auth,
         body: JSON.stringify({
+          ...inPersonBooking,
           serviceId: service.id,
           serviceName: service.displayName,
           customerTimeZone: "Africa/Abidjan",
