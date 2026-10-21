@@ -384,6 +384,12 @@ mettre la nouvelle version en ligne.
 
 ## Journal des modifications récentes
 
+- **Adresse de VOOMNET FORMATION dans les e-mails et PDF** : Cocody Angré 9ème tranche
+  star 14 – lot 320 ilot 15, 01 BP Abidjan 01, 12797, avec un lien Google Maps
+  (`https://maps.app.goo.gl/UNgfRNC2MFDieoE47`) ; présente dans la notification de
+  rendez-vous (e-mail + PDF), les e-mails formateur (équipe et candidat, e-mail + PDF),
+  et les e-mails et PDF de candidature.
+
 - **Page Devenir formateur** : formulaire complet de candidature à l'enseignement, traduit dans
   les 10 langues, dossiers enregistrés dans Neon (`candidatures_formateurs`) et notifications
   Microsoft Graph ; lien ajouté au pied de page, au sitemap et à la page 404.
