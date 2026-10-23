@@ -30,7 +30,8 @@ import { useRouter, useRouterState } from '@tanstack/react-router';
 import { sendCandidatureNotification } from '@/lib/web3forms';
 import { sendCandidatureEmail } from '@/lib/mail.functions';
 import { saveCandidature } from '@/lib/candidatures.functions';
-import { createRendezVous } from '@/lib/rendezvous.functions';
+import { createRendezVous, getTakenSlots } from '@/lib/rendezvous.functions';
+import { rendezVousSlots, isWeekend } from '@/lib/rendezvous-time';
 import { envoyerCandidatureFormateur, MAX_FILE_BYTES, FORMATEUR_PAYS, FORMATEUR_DOMAINES, FORMATEUR_MODES } from '@/lib/formateurs.functions';
 import { LanguageProvider, LanguageSwitcher, Translated } from '@/i18n/LanguageProvider';
 import { ALL_METIERS, MANAGER_METIERS, AGENT_MAITRISE_METIERS, LANGUES_METIERS } from './metiers-data';
@@ -1747,11 +1748,28 @@ const PageHeader = ({ image, imageAlt = '', eyebrow, title, description, childre
 const BOOKINGS_URL = 'https://bookings.cloud.microsoft/owa/calendar/VOOMNETFORMATION@voomnettechnology.ci/bookings/';
 
 const RendezVous = () => {
-  const [form, setForm] = useState({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '09:00', message: '' });
+  const [form, setForm] = useState({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '', message: '' });
   const [status, setStatus] = useState({ state: 'idle', msg: '' });
+  const [taken, setTaken] = useState([]);
+  const [dateError, setDateError] = useState('');
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const heures = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','14:00','14:30','15:00','15:30','16:00','16:30','17:00'];
+  const heures = rendezVousSlots();
   const today = new Date().toISOString().slice(0, 10);
+  const nowHM = new Date().toISOString().slice(11, 16);
+  const isPast = (h) => form.date === today && h <= nowHM;
+  const loadTaken = (date) => getTakenSlots({ data: { date } }).then((r) => setTaken(r.taken)).catch(() => setTaken([]));
+  const onDate = (e) => {
+    const date = e.target.value;
+    setTaken([]);
+    if (date && isWeekend(date)) {
+      setDateError('Les rendez-vous ne sont pas possibles le samedi ni le dimanche. Choisissez un jour du lundi au vendredi.');
+      setForm((f) => ({ ...f, date: '', heure: '' }));
+      return;
+    }
+    setDateError('');
+    setForm((f) => ({ ...f, date, heure: '' }));
+    if (date) loadTaken(date);
+  };
   const submit = async (e) => {
     e.preventDefault();
     setStatus({ state: 'loading', msg: '' });
@@ -1761,7 +1779,8 @@ const RendezVous = () => {
         setStatus({ state: 'ok', msg: res.booked
           ? 'Votre rendez-vous est enregistré. Une confirmation vous est envoyée par e-mail.'
           : 'Votre demande est bien reçue. Notre équipe vous contacte rapidement pour confirmer.' });
-        setForm({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '09:00', message: '' });
+        setForm({ nom: '', email: '', telephone: '', formation: '', date: '', heure: '', message: '' });
+        setTaken([]);
       } else setStatus({ state: 'error', msg: res.error });
     } catch {
       setStatus({ state: 'error', msg: 'Vérifiez les champs puis réessayez.' });
@@ -1791,10 +1810,16 @@ const RendezVous = () => {
             </select>
           </div>
           <div className="grid sm:grid-cols-2 gap-5">
-            <div><label className={label}>Date *</label><input required type="date" min={today} className={input} value={form.date} onChange={set('date')} /></div>
-            <div><label className={label}>Heure *</label>
-              <select required className={input} value={form.heure} onChange={set('heure')}>
-                {heures.map(h => <option key={h} value={h}>{h}</option>)}
+            <div><label className={label}>Date * (lundi – vendredi)</label><input required type="date" min={today} className={input} value={form.date} onChange={onDate} />
+              {dateError && <p className="mt-1.5 text-sm text-red-600">{dateError}</p>}
+            </div>
+            <div><label className={label}>Heure * (9 h – 16 h, 15 min)</label>
+              <select required disabled={!form.date} className={`${input} disabled:bg-slate-100`} value={form.heure} onChange={set('heure')}>
+                <option value="">{form.date ? '— Choisir —' : 'Choisissez d’abord une date'}</option>
+                {heures.map(h => {
+                  const off = taken.includes(h) || isPast(h);
+                  return <option key={h} value={h} disabled={off} className={off ? 'text-slate-400' : ''}>{h}{taken.includes(h) ? ' — indisponible' : ''}</option>;
+                })}
               </select>
             </div>
           </div>

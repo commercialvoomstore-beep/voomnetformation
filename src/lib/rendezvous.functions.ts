@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { neonSql } from "./neon.server";
 import { notifyBookingMembers } from "./booking-notifications.server";
-import { rendezVousEnd } from "./rendezvous-time";
+import { rendezVousEnd, isWeekend, isValidSlot } from "./rendezvous-time";
 import { inPersonBooking } from "./booking-meeting";
 
 const BUSINESS_ID = "VOOMNETFORMATION@voomnettechnology.ci";
@@ -17,6 +17,23 @@ const schema = z.object({
   message: z.string().trim().max(1000).optional().default(""),
 });
 
+async function takenSlots(date: string): Promise<string[]> {
+  const rows = await neonSql(
+    `SELECT to_char(date_souhaitee AT TIME ZONE 'UTC', 'HH24:MI') AS h FROM rendez_vous
+     WHERE date_souhaitee >= $1::timestamptz AND date_souhaitee < ($1::timestamptz + interval '1 day')
+       AND coalesce(bookings_status, '') <> 'failed'`,
+    [`${date}T00:00:00Z`],
+  );
+  return rows.map((r) => String(r["h"]));
+}
+
+export const getTakenSlots = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).parse(d))
+  .handler(async ({ data }) => {
+    try { return { taken: await takenSlots(data.date) }; }
+    catch (e) { console.error("[rendez-vous] taken slots error:", e instanceof Error ? e.message : e); return { taken: [] as string[] }; }
+  });
+
 export const createRendezVous = createServerFn({ method: "POST" })
   .inputValidator((d) => schema.parse(d))
   .handler(async ({ data }) => {
@@ -24,6 +41,15 @@ export const createRendezVous = createServerFn({ method: "POST" })
     const start = new Date(`${data.date}T${data.heure}:00Z`);
     if (isNaN(start.getTime()) || start.getTime() < Date.now()) {
       return { ok: false as const, error: "Date invalide ou passée." };
+    }
+    if (isWeekend(data.date)) return { ok: false as const, error: "Aucun rendez-vous le samedi ni le dimanche." };
+    if (!isValidSlot(data.heure)) return { ok: false as const, error: "Les rendez-vous sont possibles de 9 h à 16 h." };
+    try {
+      if ((await takenSlots(data.date)).includes(data.heure)) {
+        return { ok: false as const, error: "Ce créneau est déjà pris, choisissez une autre heure." };
+      }
+    } catch (e) {
+      console.error("[rendez-vous] slot check error:", e instanceof Error ? e.message : e);
     }
     const end = rendezVousEnd(start);
 
