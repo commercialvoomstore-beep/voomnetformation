@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { rendezVousEnd } from "./rendezvous-time";
+import { rendezVousEnd, rendezVousSlots, isWeekend, isValidSlot } from "./rendezvous-time";
 
-describe("Durée des rendez-vous", () => {
-  it("crée un rendez-vous de 1 h 30 : 09:00 à 10:30", () => {
+describe("Règles des rendez-vous", () => {
+  it("dure 15 minutes : 09:00 à 09:15", () => {
     const start = new Date("2026-12-30T09:00:00Z");
-    const end = rendezVousEnd(start);
-    expect(end.toISOString()).toBe("2026-12-30T10:30:00.000Z");
-    expect(end.getTime() - start.getTime()).toBe(90 * 60 * 1000);
+    expect(rendezVousEnd(start).toISOString()).toBe("2026-12-30T09:15:00.000Z");
+  });
+  it("créneaux de 09:00 à 15:45 (fin 16:00)", () => {
+    const s = rendezVousSlots();
+    expect(s[0]).toBe("09:00");
+    expect(s[s.length - 1]).toBe("15:45");
+    expect(isValidSlot("08:45")).toBe(false);
+    expect(isValidSlot("16:00")).toBe(false);
+  });
+  it("samedi et dimanche interdits", () => {
+    expect(isWeekend("2026-10-24")).toBe(true);
+    expect(isWeekend("2026-10-25")).toBe(true);
+    expect(isWeekend("2026-10-26")).toBe(false);
   });
 });

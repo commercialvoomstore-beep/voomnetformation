@@ -30,7 +30,7 @@ describe("Notifications aux membres Bookings", () => {
       "falone.keke@voomnetformation.ci",
     ]);
     expect(payload.message.body.content).toContain("booking-test-id");
-    expect(payload.message.body.content).toContain("09:00 – 10:30 (Abidjan)");
+    expect(payload.message.body.content).toContain("09:00 – 09:15 (Abidjan)");
     expect(payload.message.body.content).toContain("Cocody Angré 9ème tranche star 14 – lot 320 ilot 15");
     expect(payload.message.body.content).toContain("01 BP Abidjan 01, 12797");
     expect(payload.message.body.content).toContain("https://maps.app.goo.gl/UNgfRNC2MFDieoE47");

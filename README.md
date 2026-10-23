@@ -129,7 +129,7 @@ Lovable Cloud ne servant qu'à la connexion et aux rôles.
 | `rendezvous.functions.ts` | Formulaire de rendez-vous : sauvegarde Neon + réservation Bookings |
 | `formateurs.functions.ts` | Candidatures formateur : validation, sauvegarde Neon, e-mails Graph avec pièces jointes |
 | `formateur-documents.ts` | E-mails et PDF A4 des candidatures formateur (logo intégré) |
-| `rendezvous-time.ts` | Durée officielle d'un rendez-vous (1 h 30) |
+| `rendezvous-time.ts` | Durée officielle d'un rendez-vous (15 min) |
 | `booking-document.ts` | Données et thème partagés des documents de rendez-vous |
 | `booking-email.ts` | E-mail HTML de notification (tableaux, thème marine/or) |
 | `booking-pdf.ts` | Récapitulatif PDF A4 paginé, avec logo |
@@ -257,7 +257,7 @@ seconde barre de défilement.
 2. La demande est enregistrée dans la table Neon `rendez_vous`.
 3. Le serveur obtient un jeton Microsoft Graph (`client_credentials`), récupère le service
    du calendrier `VOOMNETFORMATION@voomnettechnology.ci` puis crée le rendez-vous,
-   **d'une durée de 1 h 30** (`rendezVousEnd()`), fuseau `Africa/Abidjan`.
+   **d'une durée de 15 min** (`rendezVousEnd()`), fuseau `Africa/Abidjan`.
 4. Microsoft envoie la confirmation au candidat.
 5. Les cinq membres concernés reçoivent une notification : e-mail HTML mis en forme
    (thème marine `#032b5f` / or `#C9A44C`, lisible dans Outlook) avec en pièce jointe un
@@ -409,7 +409,7 @@ mettre la nouvelle version en ligne.
 - **Notifications de rendez-vous** : les cinq membres du calendrier reçoivent une alerte
   après chaque réservation acceptée par Microsoft, et un récapitulatif PDF A4 est joint à
   l'e-mail.
-- **Durée des rendez-vous** : alignée sur le service Bookings, soit 1 h 30, via un helper
+- **Durée des rendez-vous** : alignée sur le service Bookings, soit 15 min, via un helper
   de timing unique partagé entre le calendrier et l'e-mail.
 - **Présentation de l'e-mail** : passage du texte brut à un e-mail HTML structuré aux
   couleurs du site (tableaux compatibles Outlook), avec pagination du PDF et correction des
