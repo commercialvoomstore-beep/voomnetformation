@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Charte TalentHôtel CI — toutes les couleurs passent par ces jetons */
+@theme {
+  --color-primaire: #0f3d3e;
+  --color-primaire-700: #0b2f30;
+  --color-primaire-50: #e7efef;
+  --color-accent: #c8873c;
+  --color-accent-600: #b0742f;
+  --color-accent-50: #faf1e6;
+  --color-fond: #faf8f5;
+  --color-surface: #ffffff;
+  --color-creme: #f5efe6;
+  --color-texte: #1c1b19;
+  --color-texte-doux: #5c5a55;
+  --color-bordure: #e6e1d9;
+  --color-succes: #1f7a4c;
+  --color-succes-50: #e6f3ec;
+  --color-ambre: #b4720a;
+  --color-ambre-50: #fbf0dc;
+  --color-erreur: #a32c2c;
+  --color-erreur-50: #f8e7e7;
+  --color-info: #2a5d8a;
+  --color-info-50: #e4eef7;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-carte: 12px;
+  --radius-champ: 8px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-fond);
+    color: var(--color-texte);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .carte {
+    @apply rounded-[12px] border border-bordure bg-surface;
+  }
+  .champ {
+    @apply w-full rounded-[8px] border border-bordure bg-surface px-3 py-2.5 text-[15px] text-texte placeholder:text-texte-doux/60 focus:border-primaire focus:ring-2 focus:ring-primaire/15 focus:outline-none disabled:bg-fond disabled:text-texte-doux;
+  }
+  .etiquette {
+    @apply mb-1.5 block text-sm font-medium text-texte;
+  }
+  .lien {
+    @apply font-medium text-primaire underline decoration-primaire/30 underline-offset-4 hover:decoration-primaire;
+  }
+}

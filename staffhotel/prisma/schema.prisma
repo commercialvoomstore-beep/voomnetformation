@@ -1,0 +1,663 @@
+// StaffHôtel — plateforme de placement en hôtellerie-restauration (Abidjan)
+// Schéma Prisma V1 (MVP). Noms de modèles en PascalCase côté code,
+// tables et colonnes en snake_case côté PostgreSQL (Neon).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL") // connexion non poolée Neon, pour les migrations
+}
+
+// ─────────────────────────────────────────────────────────────
+// ÉNUMÉRATIONS
+// ─────────────────────────────────────────────────────────────
+
+enum Role {
+  CANDIDAT
+  EMPLOYEUR
+  CONSEILLER
+  ADMIN
+}
+
+enum StatutCompte {
+  EN_ATTENTE // inscrit, téléphone/e-mail non vérifié, ou employeur non validé
+  ACTIF
+  SUSPENDU
+}
+
+enum CanalVerification {
+  SMS
+  EMAIL
+}
+
+enum StatutVerification {
+  NON_VERIFIE
+  EN_COURS
+  VERIFIE
+  REFUSE
+}
+
+enum NiveauExperience {
+  DEBUTANT // < 1 an
+  JUNIOR // 1–3 ans
+  CONFIRME // 3–7 ans
+  EXPERT // > 7 ans
+}
+
+enum Disponibilite {
+  IMMEDIATE
+  SOUS_15_JOURS
+  SOUS_1_MOIS
+  EN_POSTE // en poste, à l'écoute
+  NON_DISPONIBLE
+}
+
+enum TypeDocument {
+  CNI
+  PASSEPORT
+  CV
+  DIPLOME
+  ATTESTATION_TRAVAIL
+  CASIER_JUDICIAIRE
+  CERTIFICAT_MEDICAL
+  PHOTO
+  AUTRE
+}
+
+enum StatutControleDocument {
+  A_CONTROLER
+  VALIDE
+  REFUSE
+}
+
+enum TypeEtablissement {
+  HOTEL
+  RESTAURANT
+  TRAITEUR
+  EVENEMENTIEL
+  BAR_LOUNGE
+  RESIDENCE_HOTELIERE
+  AUTRE
+}
+
+enum StatutValidation {
+  EN_ATTENTE
+  VALIDE
+  REFUSE
+}
+
+enum TypeContrat {
+  CDI
+  CDD
+  STAGE
+  EXTRA
+}
+
+enum Urgence {
+  NORMALE
+  URGENTE // affiché « Urgent »
+}
+
+// Pipeline de placement d'une demande de personnel (colonnes du kanban)
+enum StatutPipeline {
+  DEMANDE_RECUE
+  VALIDEE
+  RECHERCHE_EN_COURS
+  CANDIDATS_PROPOSES
+  ENTRETIEN_PLANIFIE
+  ENTRETIEN_EFFECTUE
+  OFFRE_FAITE
+  PLACEMENT_CONFIRME
+  PERIODE_ESSAI
+  PLACEMENT_DEFINITIF
+  CLOTURE
+}
+
+// Statut d'un candidat donné sur une demande donnée
+enum StatutProposition {
+  PRESELECTIONNE // interne agence, invisible pour l'employeur
+  PROPOSE // visible par l'employeur, coordonnées masquées
+  ACCORDE // l'agence a donné son accord : coordonnées visibles
+  ENTRETIEN_PLANIFIE
+  ENTRETIEN_EFFECTUE
+  OFFRE_FAITE
+  RETENU // → donne lieu à un Placement
+  ECARTE_PAR_EMPLOYEUR
+  RETIRE_PAR_AGENCE
+  DESISTEMENT_CANDIDAT
+}
+
+enum StatutCandidature {
+  ENVOYEE // « En attente »
+  EN_ETUDE
+  PRESELECTIONNEE // l'agence l'a convertie en Proposition
+  NON_RETENUE
+  RETIREE // retirée par le candidat
+}
+
+enum ResultatEntretien {
+  EN_ATTENTE
+  FAVORABLE
+  DEFAVORABLE
+  ABSENT
+}
+
+enum StatutPlacement {
+  CONFIRME
+  PERIODE_ESSAI
+  DEFINITIF
+  ROMPU_PERIODE_ESSAI
+  TERMINE
+}
+
+enum StatutFacture {
+  A_PAYER
+  PAYEE
+  ANNULEE
+}
+
+enum MoyenPaiement {
+  WAVE
+  ORANGE_MONEY
+  MTN_MOMO
+  MOOV_MONEY
+  VIREMENT
+  ESPECES
+  CHEQUE
+}
+
+enum TypeNotification {
+  COMPTE_VALIDE
+  PROFIL_VERIFIE
+  NOUVELLE_DEMANDE
+  CANDIDAT_PROPOSE
+  COORDONNEES_ACCORDEES
+  ENTRETIEN_PLANIFIE
+  PLACEMENT_CONFIRME
+  NOUVELLE_OFFRE
+  CANDIDATURE_MISE_A_JOUR
+  SYSTEME
+}
+
+// ─────────────────────────────────────────────────────────────
+// RÉFÉRENTIELS
+// ─────────────────────────────────────────────────────────────
+
+model Metier {
+  id          String  @id @default(cuid())
+  slug        String  @unique // ex. « serveur », utilisé par /metiers/[slug]
+  libelle     String // « Serveur(se) »
+  description String?
+  icone       String? // nom d'icône (lucide)
+  ordre       Int     @default(0)
+  actif       Boolean @default(true)
+
+  candidats   Candidat[]
+  demandes    DemandePersonnel[]
+  experiences Experience[]
+
+  @@map("metiers")
+}
+
+model Ville {
+  id        String     @id @default(cuid())
+  nom       String     @unique // « Abidjan », « Grand-Bassam », « Yamoussoukro »…
+  ordre     Int        @default(0)
+  quartiers Quartier[]
+
+  candidats  Candidat[]
+  employeurs Employeur[]
+  demandes   DemandePersonnel[]
+
+  @@map("villes")
+}
+
+model Quartier {
+  id      String @id @default(cuid())
+  nom     String // « Plateau », « Cocody », « Marcory », « Treichville »…
+  villeId String @map("ville_id")
+  ville   Ville  @relation(fields: [villeId], references: [id])
+
+  candidats  Candidat[]
+  employeurs Employeur[]
+  demandes   DemandePersonnel[]
+
+  @@unique([villeId, nom])
+  @@map("quartiers")
+}
+
+// ─────────────────────────────────────────────────────────────
+// COMPTES
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id                String       @id @default(cuid())
+  role              Role
+  telephone         String?      @unique // format E.164, ex. +2250700000000
+  email             String?      @unique
+  motDePasseHash    String       @map("mot_de_passe_hash")
+  statut            StatutCompte @default(EN_ATTENTE)
+  telephoneVerifie  DateTime?    @map("telephone_verifie")
+  emailVerifie      DateTime?    @map("email_verifie")
+  derniereConnexion DateTime?    @map("derniere_connexion")
+  createdAt         DateTime     @default(now()) @map("created_at")
+  updatedAt         DateTime     @updatedAt @map("updated_at")
+
+  candidat   Candidat?
+  employeur  Employeur?
+  conseiller Conseiller?
+
+  codesVerification CodeVerification[]
+  notifications     Notification[]
+  journal           JournalActivite[]
+  historiqueStatuts HistoriqueStatut[] @relation("AuteurHistorique")
+
+  @@index([role, statut])
+  @@map("users")
+}
+
+// Code envoyé à l'inscription (simulé en V1 : affiché dans les logs de dev)
+model CodeVerification {
+  id         String            @id @default(cuid())
+  userId     String            @map("user_id")
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  canal      CanalVerification
+  codeHash   String            @map("code_hash")
+  tentatives Int               @default(0)
+  expireAt   DateTime          @map("expire_at")
+  utiliseAt  DateTime?         @map("utilise_at")
+  createdAt  DateTime          @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("codes_verification")
+}
+
+// Profil agence (conseiller ou administrateur)
+model Conseiller {
+  userId   String  @id @map("user_id")
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nom      String
+  prenom   String
+  photoUrl String? @map("photo_url")
+
+  candidatsVerifies Candidat[]         @relation("VerifiePar")
+  employeursValides Employeur[]        @relation("ValidePar")
+  demandesSuivies   DemandePersonnel[] @relation("ConseillerDemande")
+  propositions      Proposition[]
+  notes             NoteInterne[]
+  accords           Proposition[]      @relation("AccordePar")
+
+  @@map("conseillers")
+}
+
+// ─────────────────────────────────────────────────────────────
+// CANDIDATS
+// ─────────────────────────────────────────────────────────────
+
+model Candidat {
+  userId              String             @id @map("user_id")
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nom                 String
+  prenom              String
+  sexe                String? // « F » / « M »
+  dateNaissance       DateTime?          @map("date_naissance") @db.Date
+  photoUrl            String?            @map("photo_url")
+  villeId             String?            @map("ville_id")
+  ville               Ville?             @relation(fields: [villeId], references: [id])
+  quartierId          String?            @map("quartier_id")
+  quartier            Quartier?          @relation(fields: [quartierId], references: [id])
+  metiers             Metier[] // métiers recherchés (relation n–n)
+  niveau              NiveauExperience?
+  langues             String[] // ex. ["Français", "Anglais", "Dioula"]
+  competences         String[]
+  disponibilite       Disponibilite      @default(IMMEDIATE)
+  typesContrat        TypeContrat[]      @map("types_contrat") // contrats acceptés
+  telephoneContact    String?            @map("telephone_contact") // MASQUÉ côté employeur tant que non accordé
+  whatsapp            String? //           idem
+  // Visible UNIQUEMENT par conseiller/admin — jamais par l'employeur
+  pretentionSalariale Int?               @map("pretention_salariale") // FCFA / mois
+  presentation        String?
+  etapeProfil         Int                @default(1) @map("etape_profil") // étape du formulaire multi-étapes
+  tauxCompletion      Int                @default(0) @map("taux_completion") // 0–100, recalculé à chaque sauvegarde
+  statutVerification  StatutVerification @default(NON_VERIFIE) @map("statut_verification")
+  dateVerification    DateTime?          @map("date_verification")
+  verifieParId        String?            @map("verifie_par_id")
+  verifiePar          Conseiller?        @relation("VerifiePar", fields: [verifieParId], references: [userId])
+  createdAt           DateTime           @default(now()) @map("created_at")
+  updatedAt           DateTime           @updatedAt @map("updated_at")
+
+  experiences  Experience[]
+  formations   Formation[]
+  documents    Document[]
+  candidatures Candidature[]
+  propositions Proposition[]
+  notes        NoteInterne[]
+
+  @@index([statutVerification])
+  @@index([villeId, quartierId])
+  @@map("candidats")
+}
+
+model Experience {
+  id                 String    @id @default(cuid())
+  candidatId         String    @map("candidat_id")
+  candidat           Candidat  @relation(fields: [candidatId], references: [userId], onDelete: Cascade)
+  metierId           String?   @map("metier_id")
+  metier             Metier?   @relation(fields: [metierId], references: [id])
+  poste              String
+  etablissement      String
+  ville              String?
+  dateDebut          DateTime  @map("date_debut") @db.Date
+  dateFin            DateTime? @map("date_fin") @db.Date // null = poste actuel
+  description        String?
+  // Prise de références par l'agence
+  referenceNom       String?   @map("reference_nom")
+  referenceTelephone String?   @map("reference_telephone")
+  referenceVerifiee  Boolean   @default(false) @map("reference_verifiee")
+
+  @@index([candidatId])
+  @@map("experiences")
+}
+
+model Formation {
+  id            String   @id @default(cuid())
+  candidatId    String   @map("candidat_id")
+  candidat      Candidat @relation(fields: [candidatId], references: [userId], onDelete: Cascade)
+  intitule      String // « CAP Cuisine », « BT Hôtellerie »…
+  etablissement String
+  annee         Int?
+  diplomeObtenu Boolean  @default(true) @map("diplome_obtenu")
+
+  @@index([candidatId])
+  @@map("formations")
+}
+
+model Document {
+  id             String                 @id @default(cuid())
+  candidatId     String                 @map("candidat_id")
+  candidat       Candidat               @relation(fields: [candidatId], references: [userId], onDelete: Cascade)
+  type           TypeDocument
+  nomFichier     String                 @map("nom_fichier")
+  fichierUrl     String                 @map("fichier_url") // clé de stockage (local en dev, S3 plus tard)
+  tailleOctets   Int                    @map("taille_octets")
+  mimeType       String                 @map("mime_type")
+  statutControle StatutControleDocument @default(A_CONTROLER) @map("statut_controle")
+  motifRefus     String?                @map("motif_refus")
+  controleAt     DateTime?              @map("controle_at")
+  createdAt      DateTime               @default(now()) @map("created_at")
+
+  @@index([candidatId, type])
+  @@map("documents")
+}
+
+// ─────────────────────────────────────────────────────────────
+// EMPLOYEURS ET DEMANDES
+// ─────────────────────────────────────────────────────────────
+
+model Employeur {
+  userId           String            @id @map("user_id")
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nomEtablissement String            @map("nom_etablissement")
+  type             TypeEtablissement
+  logoUrl          String?           @map("logo_url")
+  description      String?
+  adresse          String?
+  villeId          String?           @map("ville_id")
+  ville            Ville?            @relation(fields: [villeId], references: [id])
+  quartierId       String?           @map("quartier_id")
+  quartier         Quartier?         @relation(fields: [quartierId], references: [id])
+  rccm             String? // registre du commerce
+  contactNom       String            @map("contact_nom")
+  contactFonction  String?           @map("contact_fonction")
+  contactTelephone String            @map("contact_telephone")
+  contactEmail     String?           @map("contact_email")
+  statutValidation StatutValidation  @default(EN_ATTENTE) @map("statut_validation")
+  motifRefus       String?           @map("motif_refus")
+  valideAt         DateTime?         @map("valide_at")
+  valideParId      String?           @map("valide_par_id")
+  validePar        Conseiller?       @relation("ValidePar", fields: [valideParId], references: [userId])
+  tauxCommission   Decimal?          @map("taux_commission") @db.Decimal(5, 2) // % du salaire, négocié par client
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  demandes DemandePersonnel[]
+
+  @@index([statutValidation])
+  @@map("employeurs")
+}
+
+// Une demande de personnel. Si `publiee` = true, elle apparaît aussi
+// comme offre publique sur /offres (les candidats peuvent y postuler).
+model DemandePersonnel {
+  id                 String         @id @default(cuid())
+  reference          String         @unique // ex. « DP-2025-0142 »
+  employeurId        String         @map("employeur_id")
+  employeur          Employeur      @relation(fields: [employeurId], references: [userId])
+  metierId           String         @map("metier_id")
+  metier             Metier         @relation(fields: [metierId], references: [id])
+  intitule           String // « Réceptionniste de nuit »
+  nombrePostes       Int            @default(1) @map("nombre_postes")
+  contrat            TypeContrat
+  dureeContrat       String?        @map("duree_contrat") // pour CDD / extra
+  villeId            String         @map("ville_id")
+  ville              Ville          @relation(fields: [villeId], references: [id])
+  quartierId         String?        @map("quartier_id")
+  quartier           Quartier?      @relation(fields: [quartierId], references: [id])
+  horaires           String? //       « Nuit 22h–6h, 5j/7 »
+  salaireMin         Int?           @map("salaire_min") // FCFA / mois
+  salaireMax         Int?           @map("salaire_max")
+  avantages          String[] //      ["Repas", "Transport", "Logement"]
+  description        String?
+  profilRecherche    String?        @map("profil_recherche")
+  dateDebutSouhaitee DateTime?      @map("date_debut_souhaitee") @db.Date
+  urgence            Urgence        @default(NORMALE)
+  statut             StatutPipeline @default(DEMANDE_RECUE)
+  statutChangeAt     DateTime       @default(now()) @map("statut_change_at")
+  publiee            Boolean        @default(false) // visible sur /offres
+  publieeAt          DateTime?      @map("publiee_at")
+  conseillerId       String?        @map("conseiller_id") // conseiller en charge
+  conseiller         Conseiller?    @relation("ConseillerDemande", fields: [conseillerId], references: [userId])
+  createdAt          DateTime       @default(now()) @map("created_at")
+  updatedAt          DateTime       @updatedAt @map("updated_at")
+
+  propositions Proposition[]
+  candidatures Candidature[]
+  historique   HistoriqueStatut[]
+  notes        NoteInterne[]
+
+  @@index([statut])
+  @@index([employeurId, statut])
+  @@index([publiee, metierId, villeId])
+  @@map("demandes_personnel")
+}
+
+// Candidature spontanée d'un candidat sur une offre publiée.
+// (Ajout par rapport au cahier des charges : nécessaire pour « Postuler »
+// et « Mes candidatures ».)
+model Candidature {
+  id         String            @id @default(cuid())
+  demandeId  String            @map("demande_id")
+  demande    DemandePersonnel  @relation(fields: [demandeId], references: [id])
+  candidatId String            @map("candidat_id")
+  candidat   Candidat          @relation(fields: [candidatId], references: [userId], onDelete: Cascade)
+  statut     StatutCandidature @default(ENVOYEE)
+  message    String?
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+
+  proposition Proposition? // si l'agence la transforme en proposition
+
+  @@unique([demandeId, candidatId]) // une seule candidature par offre
+  @@index([candidatId])
+  @@map("candidatures")
+}
+
+// ─────────────────────────────────────────────────────────────
+// PIPELINE DE PLACEMENT
+// ─────────────────────────────────────────────────────────────
+
+// Un candidat proposé par l'agence sur une demande
+model Proposition {
+  id            String            @id @default(cuid())
+  demandeId     String            @map("demande_id")
+  demande       DemandePersonnel  @relation(fields: [demandeId], references: [id])
+  candidatId    String            @map("candidat_id")
+  candidat      Candidat          @relation(fields: [candidatId], references: [userId])
+  conseillerId  String            @map("conseiller_id")
+  conseiller    Conseiller        @relation(fields: [conseillerId], references: [userId])
+  candidatureId String?           @unique @map("candidature_id")
+  candidature   Candidature?      @relation(fields: [candidatureId], references: [id])
+  statut        StatutProposition @default(PRESELECTIONNE)
+  // Règle métier : coordonnées visibles par l'employeur uniquement si accordeAt != null
+  accordeAt     DateTime?         @map("accorde_at")
+  accordeParId  String?           @map("accorde_par_id")
+  accordePar    Conseiller?       @relation("AccordePar", fields: [accordeParId], references: [userId])
+  motifEcart    String?           @map("motif_ecart")
+  date          DateTime          @default(now()) // date de la proposition
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  entretiens Entretien[]
+  placement  Placement?
+  historique HistoriqueStatut[]
+
+  @@unique([demandeId, candidatId])
+  @@index([candidatId])
+  @@map("propositions")
+}
+
+model Entretien {
+  id            String            @id @default(cuid())
+  propositionId String            @map("proposition_id")
+  proposition   Proposition       @relation(fields: [propositionId], references: [id], onDelete: Cascade)
+  date          DateTime
+  lieu          String
+  modalite      String? //          « Sur place », « Visio », « Essai en cuisine »
+  resultat      ResultatEntretien @default(EN_ATTENTE)
+  commentaire   String? //          retour de l'employeur
+  createdAt     DateTime          @default(now()) @map("created_at")
+
+  @@index([propositionId])
+  @@index([date])
+  @@map("entretiens")
+}
+
+model Placement {
+  id              String          @id @default(cuid())
+  propositionId   String          @unique @map("proposition_id")
+  proposition     Proposition     @relation(fields: [propositionId], references: [id])
+  dateDebut       DateTime        @map("date_debut") @db.Date
+  salaireConvenu  Int             @map("salaire_convenu") // FCFA / mois
+  statut          StatutPlacement @default(CONFIRME)
+  finPeriodeEssai DateTime?       @map("fin_periode_essai") @db.Date
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  factures   Facture[]
+  historique HistoriqueStatut[]
+
+  @@index([statut])
+  @@map("placements")
+}
+
+// Traçabilité : CHAQUE changement de statut (demande, proposition ou
+// placement) crée une ligne ici — le champ `statut` de l'entité n'est
+// qu'un cache de la dernière ligne.
+model HistoriqueStatut {
+  id            String            @id @default(cuid())
+  entite        String //            "DEMANDE" | "PROPOSITION" | "PLACEMENT"
+  demandeId     String?           @map("demande_id")
+  demande       DemandePersonnel? @relation(fields: [demandeId], references: [id])
+  propositionId String?           @map("proposition_id")
+  proposition   Proposition?      @relation(fields: [propositionId], references: [id])
+  placementId   String?           @map("placement_id")
+  placement     Placement?        @relation(fields: [placementId], references: [id])
+  ancienStatut  String?           @map("ancien_statut")
+  nouveauStatut String            @map("nouveau_statut")
+  auteurId      String            @map("auteur_id")
+  auteur        User              @relation("AuteurHistorique", fields: [auteurId], references: [id])
+  commentaire   String?
+  createdAt     DateTime          @default(now()) @map("created_at")
+
+  @@index([demandeId, createdAt])
+  @@index([propositionId, createdAt])
+  @@index([placementId, createdAt])
+  @@map("historique_statuts")
+}
+
+// ─────────────────────────────────────────────────────────────
+// FACTURATION (sans paiement réel en V1)
+// ─────────────────────────────────────────────────────────────
+
+model Facture {
+  id                String         @id @default(cuid())
+  numero            String         @unique // « FAC-2025-0031 »
+  placementId       String         @map("placement_id")
+  placement         Placement      @relation(fields: [placementId], references: [id])
+  montant           Int // FCFA HT
+  tva               Int            @default(0) // FCFA
+  statut            StatutFacture  @default(A_PAYER)
+  moyenPaiement     MoyenPaiement? @map("moyen_paiement")
+  referencePaiement String?        @map("reference_paiement")
+  dateEmission      DateTime       @default(now()) @map("date_emission")
+  dateEcheance      DateTime?      @map("date_echeance")
+  payeeAt           DateTime?      @map("payee_at")
+
+  @@index([statut])
+  @@map("factures")
+}
+
+// ─────────────────────────────────────────────────────────────
+// NOTIFICATIONS, NOTES, JOURNAL
+// ─────────────────────────────────────────────────────────────
+
+model Notification {
+  id          String           @id @default(cuid())
+  userId      String           @map("user_id")
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        TypeNotification
+  titre       String
+  contenu     String
+  lien        String? //         URL interne vers la page concernée
+  lu          Boolean          @default(false)
+  emailEnvoye Boolean          @default(false) @map("email_envoye")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  @@index([userId, lu, createdAt])
+  @@map("notifications")
+}
+
+// Notes internes agence — jamais visibles par le candidat ni l'employeur
+model NoteInterne {
+  id           String            @id @default(cuid())
+  conseillerId String            @map("conseiller_id")
+  conseiller   Conseiller        @relation(fields: [conseillerId], references: [userId])
+  candidatId   String?           @map("candidat_id")
+  candidat     Candidat?         @relation(fields: [candidatId], references: [userId], onDelete: Cascade)
+  demandeId    String?           @map("demande_id")
+  demande      DemandePersonnel? @relation(fields: [demandeId], references: [id], onDelete: Cascade)
+  contenu      String
+  createdAt    DateTime          @default(now()) @map("created_at")
+
+  @@index([candidatId])
+  @@index([demandeId])
+  @@map("notes_internes")
+}
+
+model JournalActivite {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id") // null = action système
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String //  « CANDIDAT_VERIFIE », « EMPLOYEUR_VALIDE », « CONNEXION »…
+  cibleType String?  @map("cible_type")
+  cibleId   String?  @map("cible_id")
+  details   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@index([cibleType, cibleId])
+  @@map("journal_activite")
+}

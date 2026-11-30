@@ -1,0 +1,79 @@
+# TalentHôtel CI — plateforme de placement en hôtellerie-restauration
+
+MVP de la plateforme de mise en relation entre employeurs (hôtels, restaurants, traiteurs, événementiel)
+et candidats vérifiés, à Abidjan. Nom provisoire du projet : StaffHôtel. Le nom affiché se change dans `src/lib/config.ts`.
+
+**Stack** : Next.js 16 (App Router, TypeScript) · Tailwind CSS 4 · Prisma 6 + PostgreSQL (compatible Neon) ·
+next-auth 4 (identifiants + sessions JWT) · police Inter.
+
+## Installation en local
+
+Prérequis : Node.js 20 ou plus, et une base PostgreSQL (locale, Docker ou Neon).
+
+```bash
+cd staffhotel
+npm install
+cp .env.example .env        # puis renseignez DATABASE_URL, DIRECT_URL et NEXTAUTH_SECRET
+npm run db:migrate          # crée les tables
+npm run db:seed             # charge les données de démonstration
+npm run dev                 # http://localhost:3000
+```
+
+PostgreSQL avec Docker, si besoin :
+
+```bash
+docker run -d --name staffhotel-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=staffhotel -p 5432:5432 postgres:16
+```
+
+Avec cette base, l'URL à mettre dans `.env` est `postgresql://postgres:postgres@localhost:5432/staffhotel`.
+
+Pour repartir de zéro : `npm run db:reset` (supprime tout, rejoue les migrations et le seed).
+
+## Comptes de démonstration
+
+Mot de passe commun : **`Demo2025!`** (connexion par e-mail ou par téléphone).
+
+| Compte | Rôle |
+|---|---|
+| `admin@talenthotel.ci` | Administrateur |
+| `conseiller@talenthotel.ci` | Conseiller agence |
+| `employeur@talenthotel.ci` | Employeur validé (Hôtel Lagune Plateau) |
+| `cheztantie@resto.ci` | Employeur **en attente de validation** |
+| `candidat@talenthotel.ci` | Candidate vérifiée (Awa Koné) |
+
+Les établissements de démonstration sont fictifs. Les quartiers sont ceux d'Abidjan.
+
+## Vérification du téléphone (simulée)
+
+Aucun SMS n'est envoyé en V1. À l'inscription, le code à 6 chiffres est affiché dans le terminal de `npm run dev` :
+
+```
+🔐 [SMS simulé] Code de vérification pour +2250700000000 : 123456
+```
+
+Les e-mails de notification sont écrits de la même façon (`📧 [e-mail simulé]`). Pour brancher un vrai fournisseur,
+modifiez `envoyerEmail` dans `src/lib/notifications.ts` et `envoyerCode` dans `src/lib/verification.ts`.
+
+## Avancement
+
+| Étape | Contenu | État |
+|---|---|---|
+| 1 | Schéma Prisma, migration, seed | ✅ |
+| 2 | Pages publiques, inscription / connexion / vérification, protection des routes par rôle | ✅ |
+| 3 | Espace candidat (profil en étapes, offres, candidatures) | à venir |
+| 4 | Espace employeur (demandes, candidats proposés) | à venir |
+| 5 | Back-office (validations, pipeline kanban, historique) | à venir |
+
+## Organisation
+
+Voir [`STRUCTURE.md`](./STRUCTURE.md). Points clés :
+
+- `src/proxy.ts` : redirection par rôle sur `/candidat`, `/employeur`, `/admin`. Dans Next.js 16, `middleware.ts` s'appelle `proxy.ts`. Chaque page revérifie aussi le rôle avec `exigerRole()`.
+- `src/lib/offres.ts` : une offre publique est une demande `publiee` d'un employeur **validé**, encore ouverte. Seuls des champs publics sont lus.
+- `prisma/schema.prisma` : modèle de données complet, commenté.
+
+## Déploiement (Vercel + Neon)
+
+1. Créez une base Neon. Mettez l'URL **poolée** dans `DATABASE_URL` et l'URL **directe** dans `DIRECT_URL`.
+2. Dans Vercel, réglez le dossier racine sur `staffhotel` et ajoutez les variables de `.env.example`, avec un vrai `NEXTAUTH_SECRET` et `NEXTAUTH_URL` égal à l'URL publique.
+3. Commande de build : `prisma migrate deploy && next build`.
