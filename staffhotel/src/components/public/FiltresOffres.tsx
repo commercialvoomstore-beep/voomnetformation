@@ -1,4 +1,4 @@
-import { Filter } from "lucide-react";
+import { ChevronDown, Filter } from "lucide-react";
 import type { FiltresOffres as F } from "@/lib/offres";
 import { Bouton } from "@/components/ui";
 
@@ -9,13 +9,35 @@ type Props = {
   villes: { id: string; nom: string }[];
 };
 
-/** Formulaire GET : fonctionne sans JavaScript, l'URL reste partageable. */
-export function FiltresOffres({ action, filtres, metiers, villes }: Props) {
+/**
+ * Formulaire GET : fonctionne sans JavaScript, l'URL reste partageable.
+ * Sur mobile, les filtres sont repliés pour laisser les offres visibles.
+ */
+export function FiltresOffres(props: Props) {
+  const nbActifs = (props.filtres.metiers?.length ?? 0) + (props.filtres.ville ? 1 : 0) + (props.filtres.contrat ? 1 : 0) + (props.filtres.urgent ? 1 : 0);
   return (
-    <form action={action} className="carte overflow-hidden">
-      <div className="flex items-center gap-2 bg-primaire px-4 py-3 font-semibold text-white">
-        <Filter className="size-4" aria-hidden /> Filtrer les offres
+    <>
+      <details className="carte group overflow-hidden lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 bg-primaire px-4 py-3 font-semibold text-white [&::-webkit-details-marker]:hidden">
+          <Filter className="size-4" aria-hidden /> Filtrer les offres
+          {nbActifs > 0 && <span className="rounded-full bg-accent px-2 text-xs">{nbActifs}</span>}
+          <ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <Corps {...props} prefixe="m-" />
+      </details>
+      <div className="carte hidden overflow-hidden lg:block">
+        <div className="flex items-center gap-2 bg-primaire px-4 py-3 font-semibold text-white">
+          <Filter className="size-4" aria-hidden /> Filtrer les offres
+        </div>
+        <Corps {...props} prefixe="" />
       </div>
+    </>
+  );
+}
+
+function Corps({ action, filtres, metiers, villes, prefixe }: Props & { prefixe: string }) {
+  return (
+    <form action={action}>
       <div className="space-y-6 p-4">
         <fieldset>
           <legend className="mb-2 font-semibold">Métier</legend>
@@ -37,8 +59,8 @@ export function FiltresOffres({ action, filtres, metiers, villes }: Props) {
         </fieldset>
 
         <div>
-          <label htmlFor="ville" className="mb-2 block font-semibold">Ville</label>
-          <select id="ville" name="ville" defaultValue={filtres.ville ?? ""} className="champ">
+          <label htmlFor={`${prefixe}ville`} className="mb-2 block font-semibold">Ville</label>
+          <select id={`${prefixe}ville`} name="ville" defaultValue={filtres.ville ?? ""} className="champ">
             <option value="">Toutes les villes</option>
             {villes.map((v) => <option key={v.id} value={v.id}>{v.nom}</option>)}
           </select>
@@ -62,6 +84,7 @@ export function FiltresOffres({ action, filtres, metiers, villes }: Props) {
         </label>
 
         <input type="hidden" name="tri" value={filtres.tri ?? "recentes"} />
+        <input type="hidden" name="f" value="1" />
         <Bouton type="submit" className="w-full">Appliquer les filtres</Bouton>
       </div>
     </form>

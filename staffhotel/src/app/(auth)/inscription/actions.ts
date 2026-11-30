@@ -8,7 +8,7 @@ import { normaliserTelephone } from "@/lib/format";
 import { envoyerCode } from "@/lib/verification";
 import { notifierAgence } from "@/lib/notifications";
 
-export type EtatInscription = { erreurs?: Record<string, string>; global?: string; valeurs?: Record<string, string> };
+export type EtatInscription = { erreurs?: Record<string, string>; global?: string; valeurs?: Record<string, string>; n?: number };
 
 const telephone = z
   .string()
@@ -61,10 +61,10 @@ export async function inscrireCandidat(_: EtatInscription, fd: FormData): Promis
   const brut = Object.fromEntries(fd) as Record<string, string>;
   const { motDePasse: _mdp, ...valeurs } = brut;
   const r = schemaCandidat.safeParse(brut);
-  if (!r.success) return { erreurs: erreursDe(r.error), valeurs };
+  if (!r.success) return { erreurs: erreursDe(r.error), valeurs, n: Date.now() };
   const d = r.data;
   const dbl = await doublon(d.telephone, d.email || undefined);
-  if (dbl) return { erreurs: dbl, valeurs };
+  if (dbl) return { erreurs: dbl, valeurs, n: Date.now() };
 
   const metier = await prisma.metier.findUnique({ where: { id: d.metierId } });
   const user = await prisma.user.create({
@@ -94,13 +94,13 @@ export async function inscrireEmployeur(_: EtatInscription, fd: FormData): Promi
   const brut = Object.fromEntries(fd) as Record<string, string>;
   const { motDePasse: _mdp, ...valeurs } = brut;
   const r = schemaEmployeur.safeParse(brut);
-  if (!r.success) return { erreurs: erreursDe(r.error), valeurs };
+  if (!r.success) return { erreurs: erreursDe(r.error), valeurs, n: Date.now() };
   const d = r.data;
   const dbl = await doublon(d.telephone, d.email);
-  if (dbl) return { erreurs: dbl, valeurs };
+  if (dbl) return { erreurs: dbl, valeurs, n: Date.now() };
 
   const quartier = await prisma.quartier.findUnique({ where: { id: d.quartierId } });
-  if (!quartier) return { erreurs: { quartierId: "Localisation inconnue." }, valeurs };
+  if (!quartier) return { erreurs: { quartierId: "Localisation inconnue." }, valeurs, n: Date.now() };
 
   const user = await prisma.user.create({
     data: {

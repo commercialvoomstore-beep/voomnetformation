@@ -10,8 +10,37 @@ import {
   type TypeEtablissement,
 } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { calculerCompletion } from "../src/lib/completion";
 
 const prisma = new PrismaClient();
+const STOCKAGE = path.resolve(process.env.STOCKAGE_DIR ?? "./stockage-local");
+
+/** Écrit un petit PDF factice pour que les documents de démo s'ouvrent. */
+async function pdfDemo(cle: string, titre: string) {
+  const texte = titre.replace(/[()\\]/g, "");
+  const flux = `BT /F1 18 Tf 72 720 Td (${texte}) Tj 0 -28 Td /F1 11 Tf (Document de demonstration - TalentHotel CI) Tj ET`;
+  const objets = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+    `<< /Length ${flux.length} >>\nstream\n${flux}\nendstream`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets: number[] = [];
+  objets.forEach((o, i) => {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
+  });
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objets.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+  pdf += `trailer\n<< /Size ${objets.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const fichier = path.join(STOCKAGE, cle);
+  await mkdir(path.dirname(fichier), { recursive: true });
+  await writeFile(fichier, pdf);
+}
 const MOT_DE_PASSE = "Demo2025!";
 const jour = 86_400_000;
 const ilYa = (j: number, h = 10) => new Date(Date.now() - j * jour + (h - 10) * 3_600_000);
@@ -257,7 +286,7 @@ async function main() {
               ? `${c.niveau === "DEBUTANT" ? "Motivé(e) et sérieux(se)" : "Professionnel(le) expérimenté(e)"}, je recherche un poste stable dans un établissement de qualité à Abidjan.`
               : null,
             etapeProfil: complet ? 6 : 2,
-            tauxCompletion: complet ? (c.verif === "VERIFIE" ? 100 : 85) : 35,
+            tauxCompletion: 0, // recalculé en fin de seed
             statutVerification: c.verif,
             dateVerification: c.verif === "VERIFIE" ? ilYa(30 - (i % 20)) : null,
             verifieParId: c.verif === "VERIFIE" ? conseillers[i % 2] : null,
@@ -298,13 +327,14 @@ async function main() {
             candidatId: u.id,
             type,
             nomFichier: `${type.toLowerCase()}-${c.nom.toLowerCase().replace(/[^a-z]/g, "")}.pdf`,
-            fichierUrl: `demo/${u.id}/${type.toLowerCase()}.pdf`,
+            fichierUrl: `candidats/${u.id}/documents/demo-${type.toLowerCase()}.pdf`,
             tailleOctets: 240_000,
             mimeType: "application/pdf",
             statutControle: c.verif === "VERIFIE" ? "VALIDE" : "A_CONTROLER",
             controleAt: c.verif === "VERIFIE" ? ilYa(30) : null,
           },
         });
+        await pdfDemo(`candidats/${u.id}/documents/demo-${type.toLowerCase()}.pdf`, `${type === "CV" ? "CV" : "Piece d'identite"} - ${c.prenom} ${c.nom}`);
       }
     }
   }
@@ -492,6 +522,20 @@ async function main() {
       { userId: conseiller1.id, action: "CANDIDAT_VERIFIE", cibleType: "CANDIDAT", cibleId: awa, createdAt: ilYa(30) },
     ],
   });
+
+  // Taux de complétion calculé avec la même règle que l'application
+  const tous = await prisma.candidat.findMany({
+    include: { documents: true, _count: { select: { metiers: true, experiences: true, formations: true } } },
+  });
+  for (const c of tous) {
+    const { taux } = calculerCompletion({
+      ...c,
+      nbMetiers: c._count.metiers,
+      nbExperiences: c._count.experiences,
+      nbFormations: c._count.formations,
+    });
+    await prisma.candidat.update({ where: { userId: c.userId }, data: { tauxCompletion: taux } });
+  }
 
   const compte = await prisma.user.count();
   console.log(`✔ Seed terminé : ${compte} comptes, ${demandesData.length} demandes.`);

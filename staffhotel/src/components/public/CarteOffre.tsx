@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BadgeCheck, Briefcase, Bus, Calendar, Gift, House, MapPin, UtensilsCrossed } from "lucide-react";
 import type { Offre } from "@/lib/offres";
 import { CONTRAT } from "@/lib/labels";
@@ -8,7 +9,8 @@ import { MetierIcone } from "./MetierIcone";
 
 const ICONE_AVANTAGE: Record<string, typeof Gift> = { Repas: UtensilsCrossed, Transport: Bus, Logement: House };
 
-export function CarteOffre({ offre }: { offre: Offre }) {
+/** `action` remplace le bouton « Voir l'offre » (ex. formulaire « Postuler » dans l'espace candidat). */
+export function CarteOffre({ offre, action }: { offre: Offre; action?: ReactNode }) {
   const lieu = offre.quartier?.nom ?? offre.ville.nom;
   return (
     <article className="carte relative flex flex-col gap-4 p-4 transition-colors hover:border-primaire/40 sm:flex-row sm:items-center sm:p-5">
@@ -52,7 +54,11 @@ export function CarteOffre({ offre }: { offre: Offre }) {
           <div className="font-bold">{offre.salaireMax ? formatFCFA(offre.salaireMax) : "Selon profil"}</div>
           {offre.salaireMax && <div className="text-xs text-texte-doux">/ mois</div>}
         </div>
-        <span className={classesBouton("accent", "md", "relative z-10 pointer-events-none")}>Voir l'offre</span>
+        {action ? (
+          <div className="relative z-10">{action}</div>
+        ) : (
+          <span className={classesBouton("accent", "md", "pointer-events-none")}>Voir l&apos;offre</span>
+        )}
       </div>
     </article>
   );

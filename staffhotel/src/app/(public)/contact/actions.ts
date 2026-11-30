@@ -11,12 +11,13 @@ const schema = z.object({
   message: z.string().trim().min(10, "Votre message est un peu court.").max(2000),
 });
 
-export type EtatContact = { ok?: boolean; erreurs?: Record<string, string> };
+export type EtatContact = { ok?: boolean; erreurs?: Record<string, string>; valeurs?: Record<string, string>; n?: number };
 
 export async function envoyerContact(_: EtatContact, fd: FormData): Promise<EtatContact> {
-  const r = schema.safeParse(Object.fromEntries(fd));
+  const valeurs = Object.fromEntries([...fd.entries()].filter(([k, v]) => !k.startsWith("$") && typeof v === "string")) as Record<string, string>;
+  const r = schema.safeParse(valeurs);
   if (!r.success) {
-    return { erreurs: Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])) };
+    return { erreurs: Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])), valeurs, n: Date.now() };
   }
   const d = r.data;
   await notifierAgence(

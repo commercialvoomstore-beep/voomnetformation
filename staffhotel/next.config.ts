@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Le projet vit dans un sous-dossier d'un autre dépôt : on fixe la racine.
   outputFileTracingRoot: path.join(__dirname),
+  experimental: {
+    // Dépôt de documents (5 Mo max par fichier, cf. src/lib/stockage)
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   turbopack: {
     root: path.join(__dirname),
     rules: {

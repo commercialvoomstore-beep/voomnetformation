@@ -10,7 +10,6 @@ staffhotel/
 │   ├── migrations/              # générées par `prisma migrate dev`
 │   └── seed.ts                  # données de démo ivoiriennes
 ├── public/
-│   ├── uploads/                 # stockage local des documents (dev uniquement, ignoré par git)
 │   └── images/                  # logo, visuels des métiers
 ├── src/
 │   ├── app/
@@ -69,7 +68,7 @@ staffhotel/
 │   │   ├── pipeline.ts          # transitions de statut autorisées + écriture de l'historique (transaction)
 │   │   ├── completion.ts        # calcul du taux de complétion du profil
 │   │   ├── notifications.ts     # crée la notification + e-mail (journalisé en dev)
-│   │   ├── stockage/            # interface Stockage { put, get, delete } → local / S3
+│   │   ├── stockage/            # interface Stockage → disque local privé (stockage-local/) / S3 plus tard
 │   │   ├── validation/          # schémas Zod des formulaires
 │   │   └── format.ts            # FCFA, dates en fr-CI, téléphone +225
 │   ├── server/actions/          # Server Actions par domaine (candidat, employeur, admin)

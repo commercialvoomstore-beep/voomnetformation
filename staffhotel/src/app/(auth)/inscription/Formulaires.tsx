@@ -49,7 +49,7 @@ export function FormulaireCandidat({ metiers }: { metiers: Option[] }) {
   const [etat, action, enCours] = useActionState(inscrireCandidat, {});
   const err = etat.erreurs?.metierId;
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form key={etat.n} action={action} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <ChampTexte id="prenom" label="Prénom" etat={etat} autoComplete="given-name" />
         <ChampTexte id="nom" label="Nom" etat={etat} autoComplete="family-name" />
@@ -75,7 +75,7 @@ export function FormulaireEmployeur({ types, villes }: { types: Option[]; villes
   const [etat, action, enCours] = useActionState(inscrireEmployeur, {});
   const errQ = etat.erreurs?.quartierId;
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form key={etat.n} action={action} className="space-y-4" noValidate>
       <ChampTexte id="nomEtablissement" label="Nom de l'établissement" etat={etat} autoComplete="organization" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Champ id="type" label="Type d'établissement">

@@ -60,9 +60,19 @@ modifiez `envoyerEmail` dans `src/lib/notifications.ts` et `envoyerCode` dans `s
 |---|---|---|
 | 1 | Schéma Prisma, migration, seed | ✅ |
 | 2 | Pages publiques, inscription / connexion / vérification, protection des routes par rôle | ✅ |
-| 3 | Espace candidat (profil en étapes, offres, candidatures) | à venir |
+| 3 | Espace candidat : profil en 6 étapes, offres filtrées, candidature en un clic, suivi, documents | ✅ |
 | 4 | Espace employeur (demandes, candidats proposés) | à venir |
 | 5 | Back-office (validations, pipeline kanban, historique) | à venir |
+
+## Documents des candidats
+
+Les fichiers déposés (pièces d'identité, CV, photos) sont stockés **hors de `/public`**, dans `STOCKAGE_DIR`
+(par défaut `./stockage-local`, ignoré par git). Ils ne sont servis que par `/api/fichiers/...`, au candidat
+propriétaire et à l'agence. Les employeurs n'y ont jamais accès. Formats acceptés : PDF, JPG, PNG et WebP,
+5 Mo maximum. Le type réel du fichier est vérifié, pas seulement son extension.
+
+Sur Vercel, le disque n'est pas persistant : il faudra brancher un stockage S3-compatible (classe à écrire dans
+`src/lib/stockage/`, qui implémente l'interface `Stockage`).
 
 ## Organisation
 

@@ -41,5 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# documents déposés en local
-/public/uploads/
+
+# documents privés (stockage local de développement)
+/stockage-local/
