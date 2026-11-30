@@ -45,6 +45,8 @@ const MOT_DE_PASSE = "Demo2025!";
 const jour = 86_400_000;
 const ilYa = (j: number, h = 10) => new Date(Date.now() - j * jour + (h - 10) * 3_600_000);
 const dans = (j: number, h = 10) => ilYa(-j, h);
+/** Date à heure ronde (Abidjan = UTC), pour des entretiens réalistes. */
+const aHeure = (d: Date, h: number) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, 0));
 
 const PIPELINE: StatutPipeline[] = [
   "DEMANDE_RECUE",
@@ -447,7 +449,7 @@ async function main() {
         await prisma.entretien.create({
           data: {
             propositionId: prop.id,
-            date: statut === "ENTRETIEN_PLANIFIE" ? dans(1, 10) : ilYa(Math.max(1, d.jours - 3), 10),
+            date: statut === "ENTRETIEN_PLANIFIE" ? aHeure(dans(1), 10) : aHeure(ilYa(Math.max(1, d.jours - 3)), 11),
             lieu: `${employeursData[d.emp][0]}, ${d.quartier}`,
             modalite: d.metier === "cuisinier" || d.metier === "patissier" ? "Essai en cuisine" : "Sur place",
             resultat: statut === "ENTRETIEN_PLANIFIE" ? "EN_ATTENTE" : "FAVORABLE",

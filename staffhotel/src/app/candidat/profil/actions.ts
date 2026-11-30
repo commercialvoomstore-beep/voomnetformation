@@ -69,7 +69,7 @@ const schemaIdentite = z.object({
     }, "Âge entre 16 et 75 ans attendu."),
   telephoneContact: telIvoirien,
   whatsapp: optionnel(telIvoirien),
-  quartierId: z.string().min(1, "Choisissez votre quartier."),
+  quartierId: z.string({ error: "Choisissez votre quartier." }).min(1, "Choisissez votre quartier."),
 });
 
 export async function enregistrerIdentite(_: EtatEtape, fd: FormData): Promise<EtatEtape> {

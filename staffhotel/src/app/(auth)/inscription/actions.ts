@@ -23,7 +23,7 @@ const schemaCandidat = z.object({
   nom: z.string().trim().min(2, "Nom requis."),
   telephone,
   email: z.union([z.literal(""), z.email("E-mail invalide.")]),
-  metierId: z.string().min(1, "Choisissez un métier."),
+  metierId: z.string({ error: "Choisissez un métier." }).min(1, "Choisissez un métier."),
   motDePasse,
   cgu,
 });
@@ -31,7 +31,7 @@ const schemaCandidat = z.object({
 const schemaEmployeur = z.object({
   nomEtablissement: z.string().trim().min(2, "Nom de l'établissement requis."),
   type: z.enum(["HOTEL", "RESTAURANT", "TRAITEUR", "EVENEMENTIEL", "BAR_LOUNGE", "RESIDENCE_HOTELIERE", "AUTRE"]),
-  quartierId: z.string().min(1, "Choisissez une localisation."),
+  quartierId: z.string({ error: "Choisissez une localisation." }).min(1, "Choisissez une localisation."),
   contactNom: z.string().trim().min(2, "Nom du contact requis."),
   contactFonction: z.string().trim().optional(),
   telephone,

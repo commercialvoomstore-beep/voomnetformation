@@ -22,6 +22,7 @@ export async function EnTeteEspace({
   sousTitre,
   prenom,
   nomFamille,
+  liensCompte = [],
 }: {
   userId: string;
   accueil: string;
@@ -30,6 +31,7 @@ export async function EnTeteEspace({
   sousTitre?: string;
   prenom?: string;
   nomFamille?: string;
+  liensCompte?: { href: string; label: string }[];
 }) {
   const [nonLues, dernieres] = await Promise.all([
     prisma.notification.count({ where: { userId, lu: false } }),
@@ -39,9 +41,9 @@ export async function EnTeteEspace({
   return (
     <header className="sticky top-0 z-30 border-b border-bordure bg-surface">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-[72px] sm:px-6">
-        <Logo href={accueil} />
+        <Logo href={accueil} compact />
 
-        <nav className="ml-6 hidden items-center gap-1 xl:flex" aria-label="Navigation de l'espace">
+        <nav className="ml-4 hidden items-center gap-1 xl:flex" aria-label="Navigation de l'espace">
           {nav.map(({ href, label, icone: I }) => (
             <NavLien key={href} href={href}>
               <I className="size-4" aria-hidden /> {label}
@@ -88,19 +90,26 @@ export async function EnTeteEspace({
             </div>
           </details>
 
-          <span className="hidden h-8 w-px bg-bordure sm:block" aria-hidden />
+          <span className="hidden h-8 w-px bg-bordure sm:block xl:hidden" aria-hidden />
 
           {/* Compte */}
           <details className="relative">
             <summary className={cx(summary, "gap-2.5 rounded-[10px] p-1 hover:bg-fond")}>
               <Avatar prenom={prenom ?? nom} nom={nomFamille} taille="sm" />
-              <span className="hidden text-left leading-tight sm:block">
+              <span className="hidden text-left leading-tight sm:block xl:hidden">
                 <span className="block max-w-44 truncate text-sm font-semibold">{nom}</span>
                 {sousTitre && <span className="block max-w-44 truncate text-xs text-texte-doux">{sousTitre}</span>}
               </span>
-              <ChevronDown className="hidden size-4 text-texte-doux sm:block" aria-hidden />
+              <ChevronDown className="hidden size-4 text-texte-doux sm:block xl:hidden" aria-hidden />
             </summary>
-            <div className={cx(menuFlottant, "w-56 p-2")}>
+            <div className={cx(menuFlottant, "w-60 p-2")}>
+              <div className="mb-1 border-b border-bordure px-3 pt-1 pb-2.5">
+                <p className="truncate text-sm font-semibold">{nom}</p>
+                {sousTitre && <p className="truncate text-xs text-texte-doux">{sousTitre}</p>}
+              </div>
+              {liensCompte.map((l) => (
+                <Link key={l.href} href={l.href} className="block rounded-md px-3 py-2 text-sm hover:bg-fond">{l.label}</Link>
+              ))}
               <Link href="/" className="block rounded-md px-3 py-2 text-sm hover:bg-fond">Site public</Link>
               <Deconnexion className="w-full rounded-md px-3 py-2 text-erreur hover:bg-erreur-50" />
             </div>

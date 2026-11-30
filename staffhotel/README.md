@@ -61,7 +61,7 @@ modifiez `envoyerEmail` dans `src/lib/notifications.ts` et `envoyerCode` dans `s
 | 1 | Schéma Prisma, migration, seed | ✅ |
 | 2 | Pages publiques, inscription / connexion / vérification, protection des routes par rôle | ✅ |
 | 3 | Espace candidat : profil en 6 étapes, offres filtrées, candidature en un clic, suivi, documents | ✅ |
-| 4 | Espace employeur (demandes, candidats proposés) | à venir |
+| 4 | Espace employeur : demandes, candidats proposés (coordonnées masquées), entretiens, factures, fiche établissement | ✅ |
 | 5 | Back-office (validations, pipeline kanban, historique) | à venir |
 
 ## Documents des candidats
@@ -80,6 +80,8 @@ Voir [`STRUCTURE.md`](./STRUCTURE.md). Points clés :
 
 - `src/proxy.ts` : redirection par rôle sur `/candidat`, `/employeur`, `/admin`. Dans Next.js 16, `middleware.ts` s'appelle `proxy.ts`. Chaque page revérifie aussi le rôle avec `exigerRole()`.
 - `src/lib/offres.ts` : une offre publique est une demande `publiee` d'un employeur **validé**, encore ouverte. Seuls des champs publics sont lus.
+- `src/lib/permissions.ts` : accès aux données côté employeur. Les coordonnées d'un candidat ne sont lues en base que pour une proposition « accordée » ; prétentions salariales, documents et notes internes ne sont jamais sélectionnés.
+- `src/lib/pipeline.ts` : seul point d'écriture des statuts (demande, proposition, placement). Chaque changement est enregistré avec sa date et son auteur dans `historique_statuts`.
 - `prisma/schema.prisma` : modèle de données complet, commenté.
 
 ## Déploiement (Vercel + Neon)
