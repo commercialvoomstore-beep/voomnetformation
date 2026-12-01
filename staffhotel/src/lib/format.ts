@@ -62,3 +62,13 @@ export function formatTelephone(tel?: string | null) {
   const m = tel.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/);
   return m ? `+225 ${m.slice(1).join(" ")}` : tel;
 }
+
+/** Nombre de jours écoulés depuis une date. */
+export function joursDepuis(d: Date | string) {
+  return Math.floor((Date.now() - new Date(d).getTime()) / 86_400_000);
+}
+
+/** Date située `n` jours dans le passé. */
+export function ilYaJours(n: number) {
+  return new Date(Date.now() - n * 86_400_000);
+}

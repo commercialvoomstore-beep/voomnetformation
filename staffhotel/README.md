@@ -62,7 +62,31 @@ modifiez `envoyerEmail` dans `src/lib/notifications.ts` et `envoyerCode` dans `s
 | 2 | Pages publiques, inscription / connexion / vérification, protection des routes par rôle | ✅ |
 | 3 | Espace candidat : profil en 6 étapes, offres filtrées, candidature en un clic, suivi, documents | ✅ |
 | 4 | Espace employeur : demandes, candidats proposés (coordonnées masquées), entretiens, factures, fiche établissement | ✅ |
-| 5 | Back-office (validations, pipeline kanban, historique) | à venir |
+| 5 | Back-office : validations, « Accorder », pipeline kanban, placements, facturation, utilisateurs, journal | ✅ |
+
+## Rôles dans le back-office
+
+| | Conseiller | Administrateur |
+|---|---|---|
+| Vérifier les profils et contrôler les documents | ✅ | ✅ |
+| Gérer les demandes, proposer, **Accorder**, confirmer les placements | ✅ | ✅ |
+| Pipeline kanban, suivi des périodes d'essai, notes internes | ✅ | ✅ |
+| Valider ou refuser les comptes employeurs | — | ✅ |
+| Facturation (enregistrer les paiements) | — | ✅ |
+| Utilisateurs et rôles, journal d'activité | — | ✅ |
+
+Un compte suspendu perd l'accès immédiatement, même s'il était connecté.
+
+## Tester les critères d'acceptation
+
+1. **Profil incomplet** : créez un compte candidat (le code s'affiche dans le terminal), ouvrez une offre et cliquez sur
+   « Postuler ». Vous êtes redirigé vers l'étape manquante du profil, puis ramené à l'offre une fois le profil complet.
+2. **Employeur non validé** : connectez-vous avec `cheztantie@resto.ci`. Le message « Compte en cours de validation »
+   s'affiche et aucune demande ne peut être publiée. Validez ensuite le compte avec `admin@talenthotel.ci` (Employeurs).
+3. **Accorder** : avec `employeur@talenthotel.ci`, ouvrez « Candidats proposés » : Mohamed D. a ses coordonnées masquées.
+   Avec `admin@talenthotel.ci`, ouvrez la demande « Cuisinier(ère) cuisine ivoirienne… » et cliquez sur « Accorder les
+   coordonnées » pour Mohamed Diabaté. Côté employeur, son nom complet et son téléphone apparaissent. Le Traiteur Délices
+   d'Afrique, à qui Mohamed est aussi proposé, ne les voit toujours pas (`delicesdafrique@traiteur.ci`).
 
 ## Documents des candidats
 

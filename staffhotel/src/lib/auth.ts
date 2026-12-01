@@ -65,7 +65,11 @@ export type Utilisateur = { id: string; role: Role };
 export async function utilisateurCourant(): Promise<Utilisateur | null> {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) return null;
-  return { id: session.user.id, role: session.user.role };
+  // Revérifié à chaque requête : un compte suspendu (ou supprimé) perd l'accès
+  // immédiatement, sans attendre l'expiration de sa session.
+  const u = await prisma.user.findUnique({ where: { id: session.user.id }, select: { statut: true, role: true } });
+  if (!u || u.statut !== "ACTIF") return null;
+  return { id: session.user.id, role: u.role };
 }
 
 /** À appeler en tête de chaque page / action protégée. */
