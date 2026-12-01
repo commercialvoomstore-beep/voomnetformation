@@ -64,6 +64,22 @@ modifiez `envoyerEmail` dans `src/lib/notifications.ts` et `envoyerCode` dans `s
 | 4 | Espace employeur : demandes, candidats proposés (coordonnées masquées), entretiens, factures, fiche établissement | ✅ |
 | 5 | Back-office : validations, « Accorder », pipeline kanban, placements, facturation, utilisateurs, journal | ✅ |
 
+## Tests automatisés
+
+Quatre scénarios de bout en bout (Playwright) rejouent les parcours dans un vrai navigateur et vérifient l'état
+de la base : pages publiques et inscription, espace candidat, espace employeur, back-office. Ils contrôlent aussi
+les règles de confidentialité : coordonnées masquées avant accord, notes internes et prétentions jamais
+visibles hors de l'agence, cloisonnement entre employeurs.
+
+```bash
+npx playwright install chromium   # une seule fois
+npm run test:e2e                  # build puis tests (environ 2 minutes)
+```
+
+⚠️ Les tests **réinitialisent la base** avec les données de démonstration. Ils refusent de démarrer si
+`DATABASE_URL` ne pointe pas vers une base locale. `psql` doit être installé (vérifications en base).
+Les captures d'écran sont enregistrées dans `test-results/captures/`.
+
 ## Rôles dans le back-office
 
 | | Conseiller | Administrateur |

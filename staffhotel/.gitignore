@@ -44,3 +44,8 @@ next-env.d.ts
 
 # documents privés (stockage local de développement)
 /stockage-local/
+
+# tests de bout en bout
+/.e2e/
+/test-results/
+/playwright-report/
