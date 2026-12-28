@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   createContext,
   useContext,
@@ -46,8 +48,8 @@ function readStoredLang(): LangCode | null {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Initialise synchronously from the saved choice to avoid a flash of French.
-  const [lang, setLangState] = useState<LangCode>(() => readStoredLang() ?? "fr");
+  // Start in French like the server HTML; the effect below applies the saved choice.
+  const [lang, setLangState] = useState<LangCode>("fr");
 
   useEffect(() => {
     let cancelled = false;

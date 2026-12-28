@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb, setCharacterSpacing, type PDFFont, type PDFPage } from "pdf-lib";
-import logoDataUrl from "../assets/logo-voomnet-pdf.png?inline";
+import logoDataUrl from "../assets/logo-pdf-data";
 import { FIELD_LABELS, candidatureFullName, formatCandidature, type Candidature } from "./candidature-format";
 
 const NAVY = rgb(3 / 255, 43 / 255, 95 / 255);

@@ -1,14 +1,25 @@
-import poleHebergementImg from '@/assets/formations/pole-hebergement.jpg';
-import directeurHotelImg from '@/assets/formations/directeur-hotel.jpg';
-import roleDirecteurRestaurantImg from '@/assets/formations/role-directeur-restaurant.jpg';
-import roleGouvernanteImg from '@/assets/formations/role-gouvernante.jpg';
-import roleMaitreHotelImg from '@/assets/formations/role-maitre-hotel.jpg';
-import roleValetFemmeChambreImg from '@/assets/formations/role-valet-femme-chambre.jpg';
-import roleBarMixologyImg from '@/assets/formations/role-bar-mixology.jpg';
-import roleServeurHotesseImg from '@/assets/formations/role-serveur-hotesse.jpg';
-import roleAuditNuitImg from '@/assets/formations/role-audit-nuit.jpg';
-import roleChefCuisineImg from '@/assets/formations/role-chef-cuisine.jpg';
-import roleAnglaisTourismeImg from '@/assets/formations/role-anglais-tourisme.jpg';
+import poleHebergementImgFile from '@/assets/formations/pole-hebergement.jpg';
+const poleHebergementImg = poleHebergementImgFile.src;
+import directeurHotelImgFile from '@/assets/formations/directeur-hotel.jpg';
+const directeurHotelImg = directeurHotelImgFile.src;
+import roleDirecteurRestaurantImgFile from '@/assets/formations/role-directeur-restaurant.jpg';
+const roleDirecteurRestaurantImg = roleDirecteurRestaurantImgFile.src;
+import roleGouvernanteImgFile from '@/assets/formations/role-gouvernante.jpg';
+const roleGouvernanteImg = roleGouvernanteImgFile.src;
+import roleMaitreHotelImgFile from '@/assets/formations/role-maitre-hotel.jpg';
+const roleMaitreHotelImg = roleMaitreHotelImgFile.src;
+import roleValetFemmeChambreImgFile from '@/assets/formations/role-valet-femme-chambre.jpg';
+const roleValetFemmeChambreImg = roleValetFemmeChambreImgFile.src;
+import roleBarMixologyImgFile from '@/assets/formations/role-bar-mixology.jpg';
+const roleBarMixologyImg = roleBarMixologyImgFile.src;
+import roleServeurHotesseImgFile from '@/assets/formations/role-serveur-hotesse.jpg';
+const roleServeurHotesseImg = roleServeurHotesseImgFile.src;
+import roleAuditNuitImgFile from '@/assets/formations/role-audit-nuit.jpg';
+const roleAuditNuitImg = roleAuditNuitImgFile.src;
+import roleChefCuisineImgFile from '@/assets/formations/role-chef-cuisine.jpg';
+const roleChefCuisineImg = roleChefCuisineImgFile.src;
+import roleAnglaisTourismeImgFile from '@/assets/formations/role-anglais-tourisme.jpg';
+const roleAnglaisTourismeImg = roleAnglaisTourismeImgFile.src;
 
 /** Catalogue unique des formations par métier. */
 
