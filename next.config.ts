@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 
-
 // The VITE_* / SUPABASE_* names of the previous setup keep working.
 const firstOf = (...names: string[]) => names.map((name) => process.env[name]).find(Boolean) ?? "";
 
