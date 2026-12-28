@@ -1,9 +1,9 @@
-FROM oven/bun:1 AS deps
+FROM oven/bun:1-alpine AS deps
 WORKDIR /app
 COPY package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile
 
-FROM node:22-slim AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 # Public values, inlined into the browser bundle. They override .env when set.
 ARG NEXT_PUBLIC_SUPABASE_URL
@@ -14,7 +14,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:22-slim
+# Alpine ships wget, which Coolify's healthcheck needs.
+FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/public ./public

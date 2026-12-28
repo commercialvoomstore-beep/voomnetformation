@@ -4,7 +4,7 @@ Cette branche est la version **Next.js** du site.
 
 ## Créer l'application
 
-1. Coolify → **New Resource** → dépôt GitHub `voomnetformation`, branche `claude/vigilant-pasteur-e9xqsr`.
+1. Coolify → **New Resource** → dépôt GitHub `voomnetformation`, branche `main`.
 2. **Build Pack** : `Dockerfile`.
 3. **Ports Exposes** : `3000`.
 4. **Domains** : `https://www.voomnetformation.ci,https://voomnetformation.ci`
