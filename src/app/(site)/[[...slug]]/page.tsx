@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-// @ts-expect-error - JSX component without type declarations
-import SiteApp from "@/components/SiteApp.jsx";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { SHARED_METADATA } from "@/lib/seo";
 // @ts-expect-error - JS data module without type declarations
 import { FAQS } from "@/components/faq-data";
 // @ts-expect-error - JS data module without type declarations
@@ -28,7 +28,8 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     title: "École de Formation Hôtellerie : Tous nos Programmes à Abidjan",
     description:
       "Nos formations en hôtellerie et restauration à Abidjan, Côte d'Ivoire : cuisine, service, réception, hébergement, management. Demandez le programme.",
-    keywords: "formation certifiante hôtellerie, pôle de formation, cours hôtellerie Côte d'Ivoire, stage garanti",
+    keywords:
+      "formation certifiante hôtellerie, pôle de formation, cours hôtellerie Côte d'Ivoire, stage garanti",
   },
   "/metiers": {
     title: "Nos formations en Métier d'Hôtellerie & Restauration en Côte d'Ivoire",
@@ -41,19 +42,22 @@ const TITLES: Record<string, { title: string; description: string; keywords: str
     title: "École de Formation Management et Direction à Abidjan",
     description:
       "Accédez aux postes de management et de direction en hôtellerie-restauration à Abidjan, Côte d'Ivoire. Parcours en leadership et gestion d'exploitation.",
-    keywords: "management hôtelier Côte d'Ivoire, formation direction hôtel, leadership restauration Abidjan",
+    keywords:
+      "management hôtelier Côte d'Ivoire, formation direction hôtel, leadership restauration Abidjan",
   },
   "/metiers/agents-maitrise": {
     title: "École de Formation Agent de Maîtrise Hôtelier à Abidjan",
     description:
       "Devenez agent de maîtrise ou technicien en hôtellerie-restauration à Abidjan, Côte d'Ivoire. Formation pratique : encadrement, techniques métier, stage.",
-    keywords: "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
+    keywords:
+      "agent de maîtrise hôtellerie, technicien hôtelier Abidjan, formation encadrement restauration",
   },
   "/metiers/langues-communication": {
     title: "Formations Anglais à Abidjan | VOOMNET FORMATION",
     description:
       "Découvrez trois formations d’anglais : débutant, intermédiaire et anglais professionnel du tourisme et de l’hôtellerie, dès 199 000 FCFA.",
-    keywords: "formation anglais Abidjan, anglais débutant Côte d'Ivoire, anglais tourisme hôtellerie, anglais professionnel",
+    keywords:
+      "formation anglais Abidjan, anglais débutant Côte d'Ivoire, anglais tourisme hôtellerie, anglais professionnel",
   },
   "/tarifs": {
     title: "École de Formation Hôtelière à Abidjan : Coût et Tarifs",
@@ -117,7 +121,8 @@ function metaFor(pathname: string) {
     if (pole) {
       return {
         title: pole.seoTitle ?? `${pole.title} — VOOMNET FORMATION`,
-        description: pole.seoDescription ?? `${pole.description} Métiers formés : ${pole.roles.join(", ")}.`,
+        description:
+          pole.seoDescription ?? `${pole.description} Métiers formés : ${pole.roles.join(", ")}.`,
         keywords: pole.keywords ?? DEFAULT_KEYWORDS,
       };
     }
@@ -130,7 +135,8 @@ function metaFor(pathname: string) {
       return {
         title: metier.seoTitle ?? `${metier.title} — VOOMNET FORMATION`,
         description:
-          metier.seoDescription ?? `${metier.shortDesc} Formation certifiante du ${metier.pole} chez VOOMNET FORMATION, Abidjan.`,
+          metier.seoDescription ??
+          `${metier.shortDesc} Formation certifiante du ${metier.pole} chez VOOMNET FORMATION, Abidjan.`,
         keywords: metier.keywords ?? DEFAULT_KEYWORDS,
       };
     }
@@ -146,23 +152,20 @@ function metaFor(pathname: string) {
 
 function schemasFor(pathname: string) {
   const clean = pathname.replace(/\/+$/, "") || "/";
-  const scripts: Array<{ type: string; children: string }> = [];
+  const schemas: object[] = [];
 
   if (clean === "/faq") {
-    scripts.push({
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: FAQS.map((faq: { question: string; answer: string }) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      }),
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((faq: { question: string; answer: string }) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
     });
   }
 
@@ -170,76 +173,83 @@ function schemasFor(pathname: string) {
     const slug = clean.slice("/metier/".length);
     const metier = METIER_SEO[slug];
     if (metier) {
-      scripts.push({
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Course",
-          name: `Formation ${metier.title}`,
-          description: metier.shortDesc,
-          provider: { "@id": ORG_ID },
-          about: metier.pole,
-          inLanguage: "fr",
-          ...(metier.price
-            ? {
-                offers: {
-                  "@type": "Offer",
-                  price: metier.price,
-                  priceCurrency: "XOF",
-                  availability: "https://schema.org/InStock",
-                  url: `${SITE_URL}${clean}`,
-                },
-              }
-            : {}),
-          hasCourseInstance: {
-            "@type": "CourseInstance",
-            courseMode: "onsite",
-            location: {
-              "@type": "Place",
-              name: "VOOMNET FORMATION, Abidjan",
-              address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
-            },
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: `Formation ${metier.title}`,
+        description: metier.shortDesc,
+        provider: { "@id": ORG_ID },
+        about: metier.pole,
+        inLanguage: "fr",
+        ...(metier.price
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: metier.price,
+                priceCurrency: "XOF",
+                availability: "https://schema.org/InStock",
+                url: `${SITE_URL}${clean}`,
+              },
+            }
+          : {}),
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: "onsite",
+          location: {
+            "@type": "Place",
+            name: "VOOMNET FORMATION, Abidjan",
+            address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
           },
-        }),
+        },
       });
-      scripts.push({
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Métiers", item: `${SITE_URL}/metiers` },
-            { "@type": "ListItem", position: 3, name: metier.title, item: `${SITE_URL}${clean}` },
-          ],
-        }),
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Métiers", item: `${SITE_URL}/metiers` },
+          { "@type": "ListItem", position: 3, name: metier.title, item: `${SITE_URL}${clean}` },
+        ],
       });
     }
   }
 
-  return scripts;
+  return schemas;
 }
 
-export const Route = createFileRoute("/$")({
-  head: ({ match }) => {
-    const { title, description, keywords } = metaFor(match.pathname);
-    const canonical = `${SITE_URL}${match.pathname.replace(/\/+$/, "") || "/"}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { name: "keywords", content: keywords },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: canonical },
-        { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
-      ],
-      links: [{ rel: "canonical", href: canonical }],
-      scripts: schemasFor(match.pathname),
-    };
-  },
-  component: SiteApp,
-});
+type Props = { params: Promise<{ slug?: string[] }> };
+
+// Rendered on each request: the pages show today's date (rendez-vous form, footer year).
+export const dynamic = "force-dynamic";
+
+const pathOf = (slug?: string[]) => `/${(slug ?? []).join("/")}`;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const pathname = pathOf((await params).slug);
+  const { title, description, keywords } = metaFor(pathname);
+  const canonical = pathname === "/" ? SITE_URL : `${SITE_URL}${pathname}`;
+  return {
+    title,
+    description,
+    keywords,
+    alternates: { canonical },
+    openGraph: {
+      ...SHARED_METADATA.openGraph,
+      title,
+      description,
+      url: canonical,
+      images: [`${SITE_URL}/og-image.jpg`],
+    },
+    twitter: {
+      ...SHARED_METADATA.twitter,
+      title,
+      description,
+      images: [`${SITE_URL}/og-image.jpg`],
+    },
+  };
+}
+
+export default async function SitePage({ params }: Props) {
+  const schemas = schemasFor(pathOf((await params).slug));
+  return schemas.map((schema, index) => <JsonLd key={index} data={schema} />);
+}

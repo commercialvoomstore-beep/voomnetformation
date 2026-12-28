@@ -1,13 +1,11 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  STATUTS,
-  listCandidatures,
-  updateCandidatureStatut,
-  type Candidature,
-} from "@/lib/candidatures.functions";
+import { STATUTS, type Candidature } from "@/lib/candidature-types";
+import { listCandidatures, updateCandidatureStatut } from "@/lib/candidatures.functions";
 
 const SPECIALISATION_LABELS: Record<string, string> = {
   hebergement: "Hébergement",
@@ -16,32 +14,10 @@ const SPECIALISATION_LABELS: Record<string, string> = {
   langues: "Langues",
 };
 
-export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({
-    meta: [
-      { title: "Tableau de bord des candidatures | Voomnet Formation" },
-      {
-        name: "description",
-        content:
-          "Suivi des candidatures reçues via le formulaire d'inscription : statistiques, filtres et gestion des statuts.",
-      },
-      { property: "og:title", content: "Tableau de bord des candidatures" },
-      {
-        property: "og:description",
-        content: "Statistiques et suivi des candidatures Voomnet Formation.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: AdminDashboard,
-  errorComponent: ({ error }) => (
-    <div className="min-h-screen flex items-center justify-center p-8 text-center">
-      <p className="text-sm text-gray-600">{(error as Error).message}</p>
-    </div>
-  ),
-});
+async function getAccessToken() {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token ?? "";
+}
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("fr-FR", {
@@ -51,8 +27,8 @@ function formatDate(value: string) {
   });
 }
 
-function AdminDashboard() {
-  const navigate = useNavigate();
+export default function AdminDashboard() {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [statutFilter, setStatutFilter] = useState("tous");
@@ -60,7 +36,7 @@ function AdminDashboard() {
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["candidatures"],
-    queryFn: () => listCandidatures(),
+    queryFn: async () => listCandidatures({ accessToken: await getAccessToken() }),
     retry: false,
   });
 
@@ -89,15 +65,16 @@ function AdminDashboard() {
     const q = search.trim().toLowerCase();
     const matchSearch =
       !q ||
-      `${r.nom} ${r.prenoms} ${r.email} ${r.telephone} ${r.ville ?? ""}`
-        .toLowerCase()
-        .includes(q);
+      `${r.nom} ${r.prenoms} ${r.email} ${r.telephone} ${r.ville ?? ""}`.toLowerCase().includes(q);
     return matchStatut && matchSearch;
   });
 
   const updateStatut = async (id: string, statut: string) => {
     try {
-      await updateCandidatureStatut({ data: { id, statut: statut as (typeof STATUTS)[number] } });
+      await updateCandidatureStatut({
+        accessToken: await getAccessToken(),
+        data: { id, statut },
+      });
       queryClient.invalidateQueries({ queryKey: ["candidatures"] });
     } catch (updateError) {
       console.error("Status update failed:", updateError);
@@ -142,7 +119,7 @@ function AdminDashboard() {
 
   const signOut = async () => {
     await supabase.auth.signOut();
-    navigate({ to: "/auth" });
+    router.push("/auth");
   };
 
   return (
@@ -190,7 +167,9 @@ function AdminDashboard() {
 
         {parPole.length > 0 && (
           <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-lg font-bold text-[#032b5f] mb-4">Candidatures par spécialisation</h2>
+            <h2 className="text-lg font-bold text-[#032b5f] mb-4">
+              Candidatures par spécialisation
+            </h2>
             <div className="space-y-3">
               {parPole.map(([pole, count]) => (
                 <div key={pole} className="flex items-center gap-4">
@@ -323,7 +302,10 @@ function AdminDashboard() {
                 ["Lieu de naissance", selected.lieu_naissance],
                 ["Nationalité", selected.nationalite],
                 ["Niveau d'études", selected.niveau_etude],
-                ["Sexe", selected.sexe === "M" ? "Masculin" : selected.sexe === "F" ? "Féminin" : null],
+                [
+                  "Sexe",
+                  selected.sexe === "M" ? "Masculin" : selected.sexe === "F" ? "Féminin" : null,
+                ],
                 ["Adresse", selected.adresse],
                 ["Ville", selected.ville],
                 ["E-mail", selected.email],
@@ -336,7 +318,10 @@ function AdminDashboard() {
                 ["Statut", selected.statut],
                 ["Reçue le", formatDate(selected.created_at)],
               ].map(([label, value]) => (
-                <div key={label as string} className="flex justify-between gap-6 border-b border-gray-100 pb-2">
+                <div
+                  key={label as string}
+                  className="flex justify-between gap-6 border-b border-gray-100 pb-2"
+                >
                   <dt className="text-gray-500">{label}</dt>
                   <dd className="font-semibold text-[#032b5f] text-right">{value || "—"}</dd>
                 </div>

@@ -1,6 +1,6 @@
 // Shared rendering for trainer-application emails (Outlook-safe tables) and the archive PDF.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import logoDataUrl from "../assets/logo-voomnet-pdf.png?inline";
+import logoDataUrl from "../assets/logo-pdf-data";
 import { bookingTheme as c, VOOMNET_ADDRESS, VOOMNET_MAPS_URL } from "./booking-document";
 
 export type FormateurApplication = {

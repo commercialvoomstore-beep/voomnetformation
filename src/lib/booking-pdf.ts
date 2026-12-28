@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import logoDataUrl from "../assets/logo-voomnet-pdf.png?inline";
+import logoDataUrl from "../assets/logo-pdf-data";
 import { bookingDetails, bookingTheme, VOOMNET_ADDRESS, type BookingNotification } from "./booking-document";
 
 const color = (hex: string) => rgb(parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255);
